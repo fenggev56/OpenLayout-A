@@ -8,7 +8,9 @@ OpenLayout-A 是一个由多个 LLM 智能体协作完成模拟 / 混合信号�
 生成通过 DRC、LVS 和版图后仿真检查的 GDS。全部使用开源工具：Magic、netgen、KLayout、ngspice，数字子模块使用
 Yosys + OpenROAD。
 
-![示例 PLL 的完成版图](demo/signoff.png)
+![演示：智能体完成一个 350 MHz PLL 的版图，从单个模块到整个设计的签核](demo/pll_shi2007_demo.webp)
+
+*演示会自动播放（约 1.5 分钟，循环）。同样内容的视频文件：[`demo/pll_shi2007_demo.mp4`](demo/pll_shi2007_demo.mp4)。*
 
 ## 工作方式
 
@@ -29,12 +31,13 @@ Yosys + OpenROAD。
 
 ## 演示
 
-[`demo/pll_shi2007_demo.mp4`](demo/pll_shi2007_demo.mp4)（约 1.5 分钟，无声音）展示了一个 350 MHz PLL 的版图过程：
-一个模块的逐步完成、综合得到的分频器、全部模块、顶层布图规划、顶层布线和签核。视频中的每张图和每个数字都来自这次运行本身。
+页面顶部的动画展示了一个 350 MHz PLL 的版图过程：一个模块的逐步完成、综合得到的分频器、全部模块、顶层布图规划、
+顶层布线和签核。其中的每张图和每个数字都来自这次运行本身。视频文件
+[`demo/pll_shi2007_demo.mp4`](demo/pll_shi2007_demo.mp4) 内容相同、过渡更平滑；请下载后播放（浏览器无法直接播放这种格式）。
 
-| 布线后的一个模块 | 顶层布图规划 |
-|---|---|
-| ![模块](demo/block_routing.png) | ![顶层布图规划](demo/top_floorplan.png) |
+完成的版图：
+
+![示例 PLL 的完成版图](demo/signoff.png)
 
 这次运行达到的结果：DRC 为 0（Magic 和 KLayout）、LVS 匹配，并且提取后的版图在闭环仿真中锁定在 350 MHz。
 没有达到的：在固定控制电压下，提取后的振荡器比原理图慢 22% 到 27%，超出了流程自身 20% 的限制。

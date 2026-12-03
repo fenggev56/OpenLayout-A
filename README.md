@@ -8,7 +8,9 @@ OpenLayout-A is a system in which a team of LLM agents draws analog and mixed-si
 process, from a SPICE netlist to a GDS file that is checked by DRC, LVS and post-layout simulation. It uses open tools only:
 Magic, netgen, KLayout, ngspice, and Yosys + OpenROAD for digital sub-blocks.
 
-![The finished layout of the example PLL](demo/signoff.png)
+![Demo: the agents lay out a 350 MHz PLL, from one block to the sign-off of the whole design](demo/pll_shi2007_demo.webp)
+
+*The demo plays by itself (1.5 minutes, then it starts again). The same as a video file: [`demo/pll_shi2007_demo.mp4`](demo/pll_shi2007_demo.mp4).*
 
 ## How it works
 
@@ -30,13 +32,14 @@ While a run goes on it prints its stages, the verdict of each review round and t
 
 ## Demo
 
-[`demo/pll_shi2007_demo.mp4`](demo/pll_shi2007_demo.mp4) (1.5 minutes, no sound) shows the work on a 350 MHz PLL: one block
-step by step, the synthesized divider, all blocks, the top floorplan, the top routing and the sign-off. Every picture and
-number in it comes from the run itself.
+The animation at the top of this page shows the work on a 350 MHz PLL: one block step by step, the synthesized divider, all
+blocks, the top floorplan, the top routing and the sign-off. Every picture and number in it comes from the run itself. The
+video file [`demo/pll_shi2007_demo.mp4`](demo/pll_shi2007_demo.mp4) has the same content with smooth transitions; download it
+to play it (a browser does not play this file format).
 
-| A block after routing | Top floorplan |
-|---|---|
-| ![block](demo/block_routing.png) | ![top floorplan](demo/top_floorplan.png) |
+The finished layout:
+
+![The finished layout of the example PLL](demo/signoff.png)
 
 What that run reached: DRC 0 (Magic and KLayout), LVS match, and the PLL locks at 350 MHz in a closed-loop simulation of the
 extracted layout. What it did not reach: at a fixed control voltage the extracted oscillator is 22 to 27 % slower than the

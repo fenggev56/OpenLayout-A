@@ -11,7 +11,7 @@ OUT="$ROOT/release/OpenLayout-A"
 DESIGNS="${DESIGNS:-opamp_miller pll_shi2007 adc_prefasi2009}"
 VIDEO="${VIDEO:-$ROOT/results/demo_video/pll_shi2007_demo_github.mp4}"
 mkdir -p "$OUT"
-find "$OUT" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+find "$OUT" -mindepth 1 -maxdepth 1 ! -name .git ! -name LICENSE -exec rm -rf {} +      # the licence was added on GitHub: it stays
 cd "$ROOT"
 for d in ola scripts tests skills principles pdk knowledge constraints_pll serve; do
   rsync -a --exclude '__pycache__' --exclude '*.pyc' --exclude '.tmp_*' --exclude '*.key' --exclude '.env*' "$d" "$OUT/"
@@ -22,6 +22,8 @@ for d in $DESIGNS; do rsync -aL --exclude '__pycache__' "designs/$d" "$OUT/desig
 cp README.md "$OUT/docs/DEVELOPMENT_LOG.md"
 cp docs/github/README.md docs/github/README_zh.md "$OUT/"
 [ -f "$VIDEO" ] && cp "$VIDEO" "$OUT/demo/pll_shi2007_demo.mp4"
+ANIM="${ANIM:-$ROOT/results/demo_video/pll_shi2007_demo_anim.webp}"      # the animated picture the README shows (scripts/demo_animation.py)
+[ -f "$ANIM" ] && cp "$ANIM" "$OUT/demo/pll_shi2007_demo.webp"
 S="$ROOT/results/demo_video/stills"
 [ -f "$S/12_signoff.png" ] && cp "$S/12_signoff.png" "$OUT/demo/signoff.png"
 [ -f "$S/07_block_routing.png" ] && cp "$S/07_block_routing.png" "$OUT/demo/block_routing.png"
