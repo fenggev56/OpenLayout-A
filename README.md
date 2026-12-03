@@ -97,4 +97,4 @@ review, and a report.
 
 - No API key is stored in this repository. The code reads a key from `$OLA_API_KEY` or from a file outside the project folder.
 - Paths that contained a user name were replaced by `/home/USER` and `/data/USER`.
-- No licence has been chosen yet.
+- Licence: MIT, see `LICENSE`.

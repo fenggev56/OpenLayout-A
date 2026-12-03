@@ -91,4 +91,4 @@ $OLA_PY run_pll.py pll_shi2007
 
 - 本仓库不保存任何 API 密钥。代码从 `$OLA_API_KEY` 或项目目录之外的文件读取密钥。
 - 原先包含用户名的路径已替换为 `/home/USER` 和 `/data/USER`。
-- 尚未选定开源许可证。
+- 许可证：MIT，见 `LICENSE`。
