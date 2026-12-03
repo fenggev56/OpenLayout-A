@@ -96,8 +96,3 @@ $OLA_PY run_pll.py pll_shi2007
 A run writes everything to `runs/<design>/<time stamp>/`: the layout (GDS), the check reports, every prompt, tool call and
 review, and a report.
 
-## Notes
-
-- No API key is stored in this repository. The code reads a key from `$OLA_API_KEY` or from a file outside the project folder.
-- Paths that contained a user name were replaced by `/home/USER` and `/data/USER`.
-- Licence: MIT, see `LICENSE`.
