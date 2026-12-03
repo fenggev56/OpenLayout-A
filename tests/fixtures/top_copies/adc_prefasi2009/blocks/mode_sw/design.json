@@ -1,0 +1,316 @@
+{
+ "name": "adc_prefasi2009__mode_sw",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block mode_sw of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[mode_sw] HB / HR mode switch of the resonator feedback R_a: two low-Vt transmission gates (RA -> X1) driven by MODE (OFF) and its local inverse ON; closed in HB (MODE = 0).",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: matched_switch (MNP, MPP, MNN, MPN, cell mode_sw): Their on-resistance (~600 ohm) is part of R_a (13 kohm): P and N gates identical and mirrored; the X1 side (BP / BN) diffusion is a direct load on the virtual ground, so the switch sits right at the OA1 input. | digital (MIP, MIN, cell mode_sw): Static inverter OFF -> ON; next to the switches, outside the X1 shield. Guard rings wanted: p+ ring to VSS, n-well ring to VDDA: Switch diffusions are on X1. Place in the ADC: Integrator 1: C_i1 columns directly above OA1, mode switch at the OA1 input (X1); OA1 in its own ring.\n\nLabels given from outside for this block; they are part of the requirement:\n- SW1 (matched_switch; XMNP, XMPP, XMNN, XMPN): matching: match: identical units, interdigitated or mirrored about the output node; dummies: dummy finger at both ends; protection: shared guard ring; routing: control signals as an equal-length pair; the switched node short; description: Their on-resistance (~600 ohm) is part of R_a (13 kohm): P and N gates identical and mirrored; the X1 side (BP / BN) diffusion is a direct load on the virtual ground, so the switch sits right at the OA1 input.\n- INV1 (digital; XMIP, XMIN): matching: standard-cell style: one N row, one P row, in signal order; dummies: none; protection: own guard ring; n-well and substrate taps along the rows (latch-up); away from analog blocks; routing: clock enters at the first stage that uses it; keep clocks off sensitive nets, cross them at right angles; description: Static inverter OFF -> ON; next to the switches, outside the X1 shield.",
+  "targets": {}
+ },
+ "pins": [
+  "VDD",
+  "VSS",
+  "AN",
+  "AP",
+  "BN",
+  "BP",
+  "OFF"
+ ],
+ "netlist": ".subckt adc_prefasi2009__mode_sw VDD VSS AN AP BN BP OFF\nXMIP ON OFF VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXMIN ON OFF VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXMNP AP ON BP VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=1\nXMPP AP OFF BP VDD sky130_fd_pr__pfet_01v8_lvt W=8 L=0.35 m=1\nXMNN AN ON BN VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=1\nXMPN AN OFF BN VDD sky130_fd_pr__pfet_01v8_lvt W=8 L=0.35 m=1\n.ends\n",
+ "devices": {
+  "XMIP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "ON",
+   "G": "OFF",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "SWA",
+    "MIP"
+   ],
+   "cell": "mode_sw"
+  },
+  "XMIN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "ON",
+   "G": "OFF",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "SWA",
+    "MIN"
+   ],
+   "cell": "mode_sw"
+  },
+  "XMNP": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "AP",
+   "G": "ON",
+   "S": "BP",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "SWA",
+    "MNP"
+   ],
+   "cell": "mode_sw"
+  },
+  "XMPP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "AP",
+   "G": "OFF",
+   "S": "BP",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.35,
+   "m": 1,
+   "path": [
+    "SWA",
+    "MPP"
+   ],
+   "cell": "mode_sw"
+  },
+  "XMNN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "AN",
+   "G": "ON",
+   "S": "BN",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "SWA",
+    "MNN"
+   ],
+   "cell": "mode_sw"
+  },
+  "XMPN": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "AN",
+   "G": "OFF",
+   "S": "BN",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.35,
+   "m": 1,
+   "path": [
+    "SWA",
+    "MPN"
+   ],
+   "cell": "mode_sw"
+  }
+ },
+ "notes": {
+  "matching": [],
+  "matched_net_pairs": [
+   [
+    "BP",
+    "BN"
+   ]
+  ],
+  "sensitive_nets": [
+   "AN",
+   "AP",
+   "BN",
+   "BP"
+  ],
+  "supply_nets": [
+   "VDD",
+   "VSS"
+  ],
+  "bias_nets": [],
+  "noisy_nets": [],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "SW1",
+    "kind": "matched_switch",
+    "devices": [
+     "XMNP",
+     "XMPP",
+     "XMNN",
+     "XMPN"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: identical units, interdigitated or mirrored about the output node; dummies: dummy finger at both ends; protection: shared guard ring; routing: control signals as an equal-length pair; the switched node short; description: Their on-resistance (~600 ohm) is part of R_a (13 kohm): P and N gates identical and mirrored; the X1 side (BP / BN) diffusion is a direct load on the virtual ground, so the switch sits right at the OA1 input.",
+    "shield": false
+   },
+   {
+    "tag": "INV1",
+    "kind": "digital",
+    "devices": [
+     "XMIP",
+     "XMIN"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: standard-cell style: one N row, one P row, in signal order; dummies: none; protection: own guard ring; n-well and substrate taps along the rows (latch-up); away from analog blocks; routing: clock enters at the first stage that uses it; keep clocks off sensitive nets, cross them at right angles; description: Static inverter OFF -> ON; next to the switches, outside the X1 shield.",
+    "shield": true
+   }
+  ]
+ },
+ "nets": {
+  "ON": {
+   "connections": [
+    "XMIP.D",
+    "XMIN.D",
+    "XMNP.G",
+    "XMNN.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Static local inverse. | Static local inverse. | Static local inverse."
+  },
+  "OFF": {
+   "connections": [
+    "XMIP.G",
+    "XMIN.G",
+    "XMPP.G",
+    "XMPN.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Static HB / HR select: digital DC. | Static HB / HR select: digital DC line outside the array. | Static HB / HR select: digital DC line outside the array. | Static MODE line: digital DC, away from X1. | Static HB / HR select: digital DC. | Static HB / HR select: digital DC."
+  },
+  "VDD": {
+   "connections": [
+    "XMIP.S",
+    "XMIP.B",
+    "XMPP.B",
+    "XMPN.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VSS": {
+   "connections": [
+    "XMIN.S",
+    "XMIN.B",
+    "XMNP.B",
+    "XMNN.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "AP": {
+   "connections": [
+    "XMNP.D",
+    "XMPP.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "sensitive",
+   "designer_rule": "Mirror of RAP. | Mirror of RAP. | R_a end (top-level RAN): short stub to the RA strip. | Mirror of RAP. | Mirror of RAP."
+  },
+  "BP": {
+   "connections": [
+    "XMNP.S",
+    "XMPP.S"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "BN",
+   "designer_class": "sensitive",
+   "designer_rule": "Mirror of X1P. | Mirror of X1P (equal length and C). | Top plates (c0, capm) of all units = the virtual ground X of the integrator: met4 grid inside the array, one short exit straight to the op-amp input; VSS shield ring; nothing switching above or beside it. | X1N side of the switch: part of the virtual ground, minimum diffusion and wire. | Mirror of INP. | Mirror of X1P. | Mirror of X1P."
+  },
+  "AN": {
+   "connections": [
+    "XMNN.D",
+    "XMPN.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "sensitive",
+   "designer_rule": "R_a -> mode switch: few-um stub at X1. | R_a end at the mode switch: electrically an extension of X1 (switch on in HB). Stub of a few um only, switch placed at the X1 end; shielded like X1. | R_a end (top-level RAP): mirror of AP. | R_a -> mode switch: few-um stub at X1. | R_a -> mode switch: few-um stub at X1."
+  },
+  "BN": {
+   "connections": [
+    "XMNN.S",
+    "XMPN.S"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "BP",
+   "designer_class": "sensitive",
+   "designer_rule": "Opamp1 virtual ground: R1, R_f, R_a switch, C_i1 top plates and the OA1 gate within one short, VSS-shielded star; no D1 / clock / trim line crossing; equal to X1N. | Virtual ground of Opamp1 (R1N, RFBP, C_i1, R_a, OA1 input meet here). Shortest path to the OA1 input gate, VSS shields both sides, no clock / DAC line crossing; equal C with X1N. | Top plates (c0, capm) of all units = the virtual ground X of the integrator: met4 grid inside the array, one short exit straight to the op-amp input; VSS shield ring; nothing switching above or beside it. | X1P side, mirror of BP. | Virtual ground (X1P / X2P / X3P): gate wire to the M3 fingers short and equal to INN, VSS shield both sides, no crossing of OUT / clock / DAC lines. | Opamp1 virtual ground: R1, R_f, R_a switch, C_i1 top plates and the OA1 gate within one short, VSS-shielded star; no D1 / clock / trim line crossing; equal to X1N. | Opamp1 virtual ground: R1, R_f, R_a switch, C_i1 top plates and the OA1 gate within one short, VSS-shielded star; no D1 / clock / trim line crossing; equal to X1N."
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "mode_sw",
+  "kind": "cell",
+  "cell": "mode_sw",
+  "floorplan_tag": "F3",
+  "instances": [
+   "SWA"
+  ]
+ },
+ "images": [
+  {
+   "file": "mode_sw.png",
+   "kind": "schematic",
+   "cell": "mode_sw",
+   "title": "adc_prefasi2009: schematic sheet of cell mode_sw",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    838
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/mode_sw.png"
+  }
+ ]
+}

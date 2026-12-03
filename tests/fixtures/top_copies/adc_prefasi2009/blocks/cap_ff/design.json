@@ -1,0 +1,354 @@
+{
+ "name": "adc_prefasi2009__cap_ff",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block cap_ff of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[cap_ff] Capacitive feed-forward into the summing node of Opamp3: C_a1 (2 x 333 fF, O1 -> X3), C_a2 (2 x 708 fF, O2 -> X3) and C_fbe (2 x 286 fF, MQ -> X3). With C_i3 they set the coefficients a1, a2 and fbe as capacitor ratios.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: matched_cap (CA1P, CA1N, cell cap_ff): a1 = C_a1 / C_i3: P / N plates of one size (12.75 um square), adjacent. | matched_cap (CA2P, CA2N, cell cap_ff): a2 = C_a2 / C_i3 (18.66 um square): the largest plates, at the array edge next to OA2 / O2 routing. | matched_cap (CFBEP, CFBEN, cell cap_ff): fbe = C_fbe / C_i3 (11.79 um square): driven from MQ, so it sits at the side of the array nearest to the C_f banks. | matched_array (CA1P, CA1N, CA2P, CA2N, CFBEP, CFBEN, cell cap_ff): All six plates in one array next to the C_i3 banks (CI3P / CI3N) with a shared ring of dummy plates, so the ratio to C_i3 sees the same fringing and oxide gradient. The plates are single squares of different size (not the 3.38 um C_i3 unit): keep them square as drawn; the residual perimeter error is a coefficient error of ~1 %, which the single-bit loop tolerates. Place in the ADC: Integrator 3 / summing node: C_i3 + feed-forward plates in one array above OA3, R3 / R_DAC2 column left of OA3; X3 is the most compact node of the chip.\n\nLabels given from outside for this block; they are part of the requirement:\n- MC1 (matched_cap; XCA1P, XCA1N): matching: match: unit capacitors, common centroid; dummies: dummy units around the array (they are shorted capacitors in this flow); NOT on a node of the oscillator; protection: p+ ring on ground; routing: top plate (less stray capacitance) on the sensitive node; equal wire to each unit; description: a1 = C_a1 / C_i3: P / N plates of one size (12.75 um square), adjacent.\n- MC2 (matched_cap; XCA2P, XCA2N): matching: match: unit capacitors, common centroid; dummies: dummy units around the array (they are shorted capacitors in this flow); NOT on a node of the oscillator; protection: p+ ring on ground; routing: top plate (less stray capacitance) on the sensitive node; equal wire to each unit; description: a2 = C_a2 / C_i3 (18.66 um square): the largest plates, at the array edge next to OA2 / O2 routing.\n- MC3 (matched_cap; XCFBEP, XCFBEN): matching: match: unit capacitors, common centroid; dummies: dummy units around the array (they are shorted capacitors in this flow); NOT on a node of the oscillator; protection: p+ ring on ground; routing: top plate (less stray capacitance) on the sensitive node; equal wire to each unit; description: fbe = C_fbe / C_i3 (11.79 um square): driven from MQ, so it sits at the side of the array nearest to the C_f banks.\n- MA1 (group; XCA1P, XCA1N, XCA2P, XCA2N, XCFBEP, XCFBEN): matching: see the note; dummies: -; protection: -; routing: -; description: All six plates in one array next to the C_i3 banks (CI3P / CI3N) with a shared ring of dummy plates, so the ratio to C_i3 sees the same fringing and oxide gradient. The plates are single squares of different size (not the 3.38 um C_i3 unit): keep them square as drawn; the residual perimeter error is a coefficient error of ~1 %, which the single-bit loop tolerates.",
+  "targets": {}
+ },
+ "pins": [
+  "VSS",
+  "MQN",
+  "MQP",
+  "O1N",
+  "O1P",
+  "O2N",
+  "O2P",
+  "X3N",
+  "X3P"
+ ],
+ "netlist": ".subckt adc_prefasi2009__cap_ff VSS MQN MQP O1N O1P O2N O2P X3N X3P\nXCA1N X3N O1P sky130_fd_pr__cap_mim_m3_1 W=12.75 L=12.75 m=1\nXCA1P X3P O1N sky130_fd_pr__cap_mim_m3_1 W=12.75 L=12.75 m=1\nXCA2N X3N O2N sky130_fd_pr__cap_mim_m3_1 W=18.66 L=18.66 m=1\nXCA2P X3P O2P sky130_fd_pr__cap_mim_m3_1 W=18.66 L=18.66 m=1\nXCFBEN X3N MQP sky130_fd_pr__cap_mim_m3_1 W=11.79 L=11.79 m=1\nXCFBEP X3P MQN sky130_fd_pr__cap_mim_m3_1 W=11.79 L=11.79 m=1\n.ends\n",
+ "devices": {
+  "XCA1N": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "X3N",
+   "BOT": "O1P",
+   "w": 12.75,
+   "l": 12.75,
+   "m": 1,
+   "path": [
+    "CFF",
+    "CA1N"
+   ],
+   "cell": "cap_ff"
+  },
+  "XCA1P": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "X3P",
+   "BOT": "O1N",
+   "w": 12.75,
+   "l": 12.75,
+   "m": 1,
+   "path": [
+    "CFF",
+    "CA1P"
+   ],
+   "cell": "cap_ff"
+  },
+  "XCA2N": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "X3N",
+   "BOT": "O2N",
+   "w": 18.66,
+   "l": 18.66,
+   "m": 1,
+   "path": [
+    "CFF",
+    "CA2N"
+   ],
+   "cell": "cap_ff"
+  },
+  "XCA2P": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "X3P",
+   "BOT": "O2P",
+   "w": 18.66,
+   "l": 18.66,
+   "m": 1,
+   "path": [
+    "CFF",
+    "CA2P"
+   ],
+   "cell": "cap_ff"
+  },
+  "XCFBEN": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "X3N",
+   "BOT": "MQP",
+   "w": 11.79,
+   "l": 11.79,
+   "m": 1,
+   "path": [
+    "CFF",
+    "CFBEN"
+   ],
+   "cell": "cap_ff"
+  },
+  "XCFBEP": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "X3P",
+   "BOT": "MQN",
+   "w": 11.79,
+   "l": 11.79,
+   "m": 1,
+   "path": [
+    "CFF",
+    "CFBEP"
+   ],
+   "cell": "cap_ff"
+  }
+ },
+ "notes": {
+  "matching": [
+   {
+    "devices": [
+     "XCA1P",
+     "XCA1N"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCA2P",
+     "XCA2N"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCFBEP",
+     "XCFBEN"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   }
+  ],
+  "matched_net_pairs": [
+   [
+    "O1N",
+    "O1P"
+   ],
+   [
+    "O2N",
+    "O2P"
+   ],
+   [
+    "X3N",
+    "X3P"
+   ]
+  ],
+  "sensitive_nets": [
+   "X3N",
+   "X3P"
+  ],
+  "supply_nets": [
+   "VSS"
+  ],
+  "bias_nets": [],
+  "noisy_nets": [],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "MC1",
+    "kind": "matched_cap",
+    "devices": [
+     "XCA1P",
+     "XCA1N"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: unit capacitors, common centroid; dummies: dummy units around the array (they are shorted capacitors in this flow); NOT on a node of the oscillator; protection: p+ ring on ground; routing: top plate (less stray capacitance) on the sensitive node; equal wire to each unit; description: a1 = C_a1 / C_i3: P / N plates of one size (12.75 um square), adjacent.",
+    "shield": false
+   },
+   {
+    "tag": "MC2",
+    "kind": "matched_cap",
+    "devices": [
+     "XCA2P",
+     "XCA2N"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: unit capacitors, common centroid; dummies: dummy units around the array (they are shorted capacitors in this flow); NOT on a node of the oscillator; protection: p+ ring on ground; routing: top plate (less stray capacitance) on the sensitive node; equal wire to each unit; description: a2 = C_a2 / C_i3 (18.66 um square): the largest plates, at the array edge next to OA2 / O2 routing.",
+    "shield": false
+   },
+   {
+    "tag": "MC3",
+    "kind": "matched_cap",
+    "devices": [
+     "XCFBEP",
+     "XCFBEN"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: unit capacitors, common centroid; dummies: dummy units around the array (they are shorted capacitors in this flow); NOT on a node of the oscillator; protection: p+ ring on ground; routing: top plate (less stray capacitance) on the sensitive node; equal wire to each unit; description: fbe = C_fbe / C_i3 (11.79 um square): driven from MQ, so it sits at the side of the array nearest to the C_f banks.",
+    "shield": false
+   },
+   {
+    "tag": "MA1",
+    "kind": "group",
+    "devices": [
+     "XCA1P",
+     "XCA1N",
+     "XCA2P",
+     "XCA2N",
+     "XCFBEP",
+     "XCFBEN"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: All six plates in one array next to the C_i3 banks (CI3P / CI3N) with a shared ring of dummy plates, so the ratio to C_i3 sees the same fringing and oxide gradient. The plates are single squares of different size (not the 3.38 um C_i3 unit): keep them square as drawn; the residual perimeter error is a coefficient error of ~1 %, which the single-bit loop tolerates.",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "X3N": {
+   "connections": [
+    "XCA1N.TOP",
+    "XCA2N.TOP",
+    "XCFBEN.TOP"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "X3P",
+   "designer_class": "sensitive",
+   "designer_rule": "Mirror of X3P. | Mirror of X3P. | Mirror of X3P. | Top plates (c0, capm) of all units = the virtual ground X of the integrator: met4 grid inside the array, one short exit straight to the op-amp input; VSS shield ring; nothing switching above or beside it. | Mirror of INP. | Mirror of X3P. | Mirror of X3P."
+  },
+  "O1P": {
+   "connections": [
+    "XCA1N.BOT"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "O1N"
+  },
+  "X3P": {
+   "connections": [
+    "XCA1P.TOP",
+    "XCA2P.TOP",
+    "XCFBEP.TOP"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "X3N",
+   "designer_class": "sensitive",
+   "designer_rule": "Opamp3 summing node (R3, R_DAC2, C_a1, C_a2, C_fbe, C_i3): smallest possible C (feedback factor 0.25 sets loop-2 bandwidth), top plates only, shielded, equal to X3N. | Summing node of Opamp3 (R3, R_DAC2, C_a1, C_a2, C_fbe, C_i3): every fF to ground lowers the OA3 feedback factor (0.25) and the loop-2 bandwidth. Minimum length, top-plate side only, VSS-shielded, equal to X3N. | Top plates of CA1P / CA2P / CFBEP: joined on met4 right at the OA3 input; nothing else on met4 above the array; VSS shield around. | Top plates (c0, capm) of all units = the virtual ground X of the integrator: met4 grid inside the array, one short exit straight to the op-amp input; VSS shield ring; nothing switching above or beside it. | Virtual ground (X1P / X2P / X3P): gate wire to the M3 fingers short and equal to INN, VSS shield both sides, no crossing of OUT / clock / DAC lines. | Opamp3 summing node (R3, R_DAC2, C_a1, C_a2, C_fbe, C_i3): smallest possible C (feedback factor 0.25 sets loop-2 bandwidth), top plates only, shielded, equal to X3N. | Opamp3 summing node (R3, R_DAC2, C_a1, C_a2, C_fbe, C_i3): smallest possible C (feedback factor 0.25 sets loop-2 bandwidth), top plates only, shielded, equal to X3N."
+  },
+  "O1N": {
+   "connections": [
+    "XCA1P.BOT"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "O1P"
+  },
+  "O2N": {
+   "connections": [
+    "XCA2N.BOT"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "O2P"
+  },
+  "O2P": {
+   "connections": [
+    "XCA2P.BOT"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "O2N"
+  },
+  "MQP": {
+   "connections": [
+    "XCFBEN.BOT"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "MQN": {
+   "connections": [
+    "XCFBEP.BOT"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VSS": {
+   "connections": [],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "cap_ff",
+  "kind": "cell",
+  "cell": "cap_ff",
+  "floorplan_tag": "F6",
+  "instances": [
+   "CFF"
+  ]
+ },
+ "images": [
+  {
+   "file": "cap_ff.png",
+   "kind": "schematic",
+   "cell": "cap_ff",
+   "title": "adc_prefasi2009: schematic sheet of cell cap_ff",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    316
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/cap_ff.png"
+  }
+ ]
+}

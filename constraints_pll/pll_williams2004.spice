@@ -1,0 +1,632 @@
+* pll_williams2004: schematic netlist with layout labels (scripts/layout_guide.py). Lines starting with '*' are labels.
+* Per group: [TAG KIND] devices | matching | dummies | protection | placement and routing | designer's note
+*
+* GENERAL: Sizing variant base of williams2004: same topology, device names and layout rules as the base design (0 leaf devices resized; per-group sizes on each
+* GENERAL: sheet). Base labels: paper_designs/williams2004/layout/.
+* GENERAL: SKY130A, 1.8 V devices only. One gate orientation per cell (poly vertical); matched devices in equal fingers of <= 8 um, one unit W per matched group.
+* GENERAL: Two supply domains: the ring VCO (vstage x5, vstage6) runs on VREG (1.6 V, regulated, ideal here) while everything else is on VDD 1.8 V. The ring PMOS
+* GENERAL: (M1, body = VREG) sit in their own n-well(s) tied to VREG, separated from VDD n-wells with full well-to-well spacing and a p+ ring to VSS between
+* GENERAL: them. IC (first CMOS inverter, VDD) is the domain crossing and sits at the VCO edge.
+* GENERAL: Supply groups (GROUPS in designs/williams2004.py): pfd, cp (CP + LF), gm, vcobuf (VCO), buf (OB1/OB2), div. Own VDD/VSS rail pair each, star-joined at
+* GENERAL: the pads; VREG is its own pad / rail used only by the ring and C3.
+* GENERAL: Dual control path: V_FINE (VF, low gain 15 MHz/V, CP + R1 C1 // C2) drives the MCV varactors; V_COARSE (VC, high gain ~680 MHz/V, gm-C integrator)
+* GENERAL: drives the M1 current sources. VC is the most sensitive node (45x the gain of VF): 1 mV of coupled noise on VC = 0.7 MHz.
+* GENERAL: C3 (150 pF, 83 MIM units) is connected between VC and VREG on purpose: VREG noise then appears equally on the M1 gate and source (common to Vgs). Its
+* GENERAL: VREG plate must be tied to the same VREG trunk that feeds the ring, at the ring (Kelvin), not to a separate VREG branch.
+* GENERAL: Big passives: C3 (83 units), C1 (29 units), C2, the five CL: place last. No clock or digital routing over them.
+* GENERAL: External pins: REF, OUT (clocks); VREF (gm reference, sets the CP output voltage in lock), VBG (IBG 2 uA bias current input), VN1 (CP current bias),
+* GENERAL: VREG (ring supply), VF and VC (observation). VREF, VN1, VBG: ESD + shielded on-chip trace + decap at the block; VF / VC pins: low-leakage ESD, short
+* GENERAL: stub, bond only for test.
+* GENERAL: Substrate / well taps every <= 15 um; dummies gate-tied off (NMOS to VSS, PMOS to VDD or VREG in the ring well).
+*
+*==============================================================================================================
+* CELL inv1   class: digital   used as: IR1, DRV/IU1, DRV/ID1, DB1, DV/IN3, DV/IO1
+* ROLE: Inverter x1.
+* [A1 INVERTER / LOGIC STAGE] MN MP
+*    MATCHING:   no matching; N device below its P device, the common gate on one poly line (one stage cell)
+*    DUMMIES:    none
+*    PROTECTION: inside the guard ring of its block
+*    ROUTING:    output strap short; input from the side of the previous stage
+*    NOTE:       Gate A, output Y. Found in the netlist; the designer's notes do not list it.
+.subckt inv1 VDD VSS A Y
+XMP Y A VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+XMN Y A VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=0.5 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+.ends
+
+*==============================================================================================================
+* CELL inv2   class: digital   used as: IR2, VCO/IC, DB2, DV/IO2
+* ROLE: Inverter x2 (also the ring CMOS converter IC).
+* [A1 RING STAGE] MN MP
+*    MATCHING:   one stage = one cell (N below P, gates on shared poly); stages in ring order, the last next to the first; all stages identical
+*    DUMMIES:    none on node capacitors; a dummy stage only when the designer asks
+*    PROTECTION: double guard ring around the whole ring (p+ inner, n-well outer)
+*    ROUTING:    every ring node the same short wire; supply and control wires wide, several vias (supply path under 0.02 x V / I)
+*    NOTE:       One stage of the ring (4 identical copies). Gate A, output Y. Found in the netlist; the designer's notes do not list it.
+.subckt inv2 VDD VSS A Y
+XMP Y A VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=2 nf=1 m=1   $ A1:RING STAGE
+XMN Y A VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1   $ A1:RING STAGE
+.ends
+
+*==============================================================================================================
+* CELL tspc_ff   class: digital   used as: PFD/FU, PFD/FD
+* ROLE: TSPC flip-flop with reset (PFD).
+* [A1 INVERTER / LOGIC STAGE] MNQ MPQ
+*    MATCHING:   no matching; N device below its P device, the common gate on one poly line (one stage cell)
+*    DUMMIES:    none
+*    PROTECTION: inside the guard ring of its block
+*    ROUTING:    output strap short; input from the side of the previous stage
+*    NOTE:       Gate QB, output Q. Found in the netlist; the designer's notes do not list it.
+.subckt tspc_ff VDD VSS CK RST Q
+XMP1 Y CK VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1
+XMNR Y RST VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=2 nf=1 m=1
+XMP2 QB Y VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1
+XMN1 QB CK NE VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1
+XMN2 NE Y VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1
+XMPQ Q QB VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=2 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+XMNQ Q QB VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+.ends
+
+*==============================================================================================================
+* CELL and2   class: digital   used as: PFD/A
+* ROLE: AND (PFD reset).
+* [A1 INVERTER / LOGIC STAGE] MNA MPA MPB MNB
+*    MATCHING:   no matching; N device below its P device, the common gate on one poly line (one stage cell)
+*    DUMMIES:    none
+*    PROTECTION: inside the guard ring of its block
+*    ROUTING:    output strap short; input from the side of the previous stage
+*    NOTE:       Stacked / current-controlled stage: Gate A, output NB. Found in the netlist; the designer's notes do not list it.
+* [A2 INVERTER / LOGIC STAGE] MNI MPI
+*    MATCHING:   no matching; N device below its P device, the common gate on one poly line (one stage cell)
+*    DUMMIES:    none
+*    PROTECTION: inside the guard ring of its block
+*    ROUTING:    output strap short; input from the side of the previous stage
+*    NOTE:       Gate NB, output Y. Found in the netlist; the designer's notes do not list it.
+.subckt and2 VDD VSS A B Y
+XMPA NB A VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+XMPB NB B VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+XMNA NB A NS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+XMNB NS B VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+XMPI Y NB VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1   $ A2:INVERTER / LOGIC STAGE
+XMNI Y NB VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=0.5 nf=1 m=1   $ A2:INVERTER / LOGIC STAGE
+.ends
+
+*==============================================================================================================
+* CELL dinv   class: digital   used as: PFD/D1/I1, PFD/D1/I2
+* ROLE: Long-L (0.5) delay inverter of the PFD reset delay.
+* [A1 INVERTER / LOGIC STAGE] MN MP
+*    MATCHING:   no matching; N device below its P device, the common gate on one poly line (one stage cell)
+*    DUMMIES:    none
+*    PROTECTION: inside the guard ring of its block
+*    ROUTING:    output strap short; input from the side of the previous stage
+*    NOTE:       Gate A, output Y. Found in the netlist; the designer's notes do not list it.
+.subckt dinv VDD VSS A Y
+XMP Y A VDD VDD sky130_fd_pr__pfet_01v8 l=0.5 w=1 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+XMN Y A VSS VSS sky130_fd_pr__nfet_01v8 l=0.5 w=0.5 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+.ends
+
+*==============================================================================================================
+* CELL dcell   class: struct   used as: PFD/D1
+* ROLE: Reset delay cell: two dinv.
+.subckt dcell VDD VSS A Y
+XI1 VDD VSS A M dinv 
+XI2 VDD VSS M Y dinv 
+.ends
+
+*==============================================================================================================
+* CELL pfd   class: struct   used as: PFD
+* ROLE: Tri-state PFD: two TSPC flip-flops, AND reset with long-L delay cell (410 ps overlap).
+* [M1 MATCHED PAIR] FU FD
+*    MATCHING:   match: identical units side by side (mirrored) or interdigitated, same orientation
+*    DUMMIES:    dummy finger at both ends
+*    PROTECTION: shared guard ring
+*    ROUTING:    equal wire length, layers and neighbours to both
+*    NOTE:       Identical REF / DIV flip-flops (static phase offset).
+* [NET UP] cp_ctrl: Equal length with DN.
+* [NET DN] cp_ctrl: Equal length with UP.
+.subckt pfd VDD VSS REF DIV UP DN
+XFU VDD VSS REF RST UP tspc_ff    $ M1:MATCHED PAIR
+XFD VDD VSS DIV RST DN tspc_ff    $ M1:MATCHED PAIR
+XA VDD VSS UP DN T0 and2 
+XD1 VDD VSS T0 RST dcell 
+.ends
+
+*==============================================================================================================
+* CELL inv4   class: digital   used as: DRV/IU2, OB1
+* ROLE: Inverter x4 (output pre-driver).
+* [A1 INVERTER / LOGIC STAGE] MN MP
+*    MATCHING:   no matching; N device below its P device, the common gate on one poly line (one stage cell)
+*    DUMMIES:    none
+*    PROTECTION: inside the guard ring of its block
+*    ROUTING:    output strap short; input from the side of the previous stage
+*    NOTE:       Gate A, output Y. Found in the netlist; the designer's notes do not list it.
+.subckt inv4 VDD VSS A Y
+XMP Y A VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=4 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+XMN Y A VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=2 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+.ends
+
+*==============================================================================================================
+* CELL invu3   class: digital   used as: DRV/IU3
+* ROLE: UP switch driver (W 16 / 8).
+* [A1 INVERTER / LOGIC STAGE] MN MP
+*    MATCHING:   no matching; N device below its P device, the common gate on one poly line (one stage cell)
+*    DUMMIES:    none
+*    PROTECTION: inside the guard ring of its block
+*    ROUTING:    output strap short; input from the side of the previous stage
+*    NOTE:       Gate A, output Y. Found in the netlist; the designer's notes do not list it.
+.subckt invu3 VDD VSS A Y
+XMP Y A VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=16 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+XMN Y A VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+.ends
+
+*==============================================================================================================
+* CELL tg2   class: digital   used as: DRV/TD
+* ROLE: Always-on transmission gate (DN-path delay equaliser).
+.subckt tg2 VDD VSS A Y EN ENB
+XMN Y EN A VSS sky130_fd_pr__nfet_01v8 l=0.15 w=2 nf=1 m=1
+XMP Y ENB A VDD sky130_fd_pr__pfet_01v8 l=0.15 w=4 nf=1 m=1
+.ends
+
+*==============================================================================================================
+* CELL invd3   class: digital   used as: DRV/ID3
+* ROLE: DN switch driver (W 4 / 6).
+* [A1 INVERTER / LOGIC STAGE] MN MP
+*    MATCHING:   no matching; N device below its P device, the common gate on one poly line (one stage cell)
+*    DUMMIES:    none
+*    PROTECTION: inside the guard ring of its block
+*    ROUTING:    output strap short; input from the side of the previous stage
+*    NOTE:       Gate A, output Y. Found in the netlist; the designer's notes do not list it.
+.subckt invd3 VDD VSS A Y
+XMP Y A VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=4 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+XMN Y A VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=6 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+.ends
+
+*==============================================================================================================
+* CELL cpdrv   class: digital   used as: DRV
+* ROLE: CP switch drivers: UP path inv1 + inv4 + invu3 (-> UPB), DN path inv1 + always-on TG + invd3 (-> DNS); output inverters sized so source and sink on-
+* ROLE: times match (1.4 ps offset).
+* [D1 DELAY-MATCHED BUFFERS] IU1 IU2 IU3 ID1 TD ID3
+*    MATCHING:   identical cells, same orientation
+*    DUMMIES:    none
+*    PROTECTION: inside the guard ring of the digital block
+*    ROUTING:    equal wire length and load on the matched branches
+*    NOTE:       The sizing balances UPB / DNS edges; unequal wiring would undo it (static phase offset).
+* [NET UPB] cp_ctrl: Equal length with DNS.
+* [NET DNS] cp_ctrl: Equal length with UPB.
+.subckt cpdrv VDD VSS UP DN UPB DNS
+XIU1 VDD VSS UP U1 inv1    $ D1:DELAY-MATCHED BUFFERS
+XIU2 VDD VSS U1 U2 inv4    $ D1:DELAY-MATCHED BUFFERS
+XIU3 VDD VSS U2 UPB invu3    $ D1:DELAY-MATCHED BUFFERS
+XID1 VDD VSS DN D1 inv1    $ D1:DELAY-MATCHED BUFFERS
+XTD VDD VSS D1 D2 VDD VSS tg2    $ D1:DELAY-MATCHED BUFFERS
+XID3 VDD VSS D2 DNS invd3    $ D1:DELAY-MATCHED BUFFERS
+.ends
+
+*==============================================================================================================
+* CELL cp   class: analog   used as: CP
+* ROLE: Fine-path charge pump (CP of the paper's Fig. 3, transistor level added here): output branch MP7 (UP switch, UPB) + MP8 (PMOS current source, VP1) and
+* ROLE: MN8 (NMOS current source, VN1) + MN7 (DN switch, DNS) drive VOUT = VF. Replica branch MP1 (always-on copy of MP7) + MP2 (diode, VP1) + MN2 (VN1) + MN1
+* ROLE: (always-on copy of MN7) sets VP1 so the UP current equals the DN current (ICP 193 uA).
+* [CM1 CURRENT MIRROR] MP2 MP8
+*    MATCHING:   match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction
+*    DUMMIES:    dummy finger at both ends
+*    PROTECTION: guard ring around the mirror
+*    ROUTING:    sources on one wide strap (equal IR drop); gate net short, away from clocks
+*    NOTE:       UP source mirror (lvt, W 40). Ratio error = UP/DN mismatch = static phase offset and reference spur.
+* [CM2 CURRENT MIRROR] MN2 MN8
+*    MATCHING:   match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction
+*    DUMMIES:    dummy finger at both ends
+*    PROTECTION: guard ring around the mirror
+*    ROUTING:    sources on one wide strap (equal IR drop); gate net short, away from clocks
+*    NOTE:       DN sink and replica sink on VN1.
+* [RP1 REPLICA] MP1 MP7
+*    MATCHING:   match to its original: same unit, same orientation, same surroundings, placed next to it
+*    DUMMIES:    same dummies as the original
+*    PROTECTION: inside the same guard ring as the original
+*    ROUTING:    the same wire load on the replica node as on the original node
+*    NOTE:       MP1 (gate VSS) replicates the on-state UP switch so VP1 includes the switch drop. Abut each switch to its source device (S1 / S7 shared
+*    NOTE:       diffusion).
+* [RP2 REPLICA] MN1 MN7
+*    MATCHING:   match to its original: same unit, same orientation, same surroundings, placed next to it
+*    DUMMIES:    same dummies as the original
+*    PROTECTION: inside the same guard ring as the original
+*    ROUTING:    the same wire load on the replica node as on the original node
+*    NOTE:       MN1 (gate VDD) replicates the on-state DN switch.
+* [SW1 MATCHED SWITCHES] MP7 MN7
+*    MATCHING:   match: identical units, interdigitated or mirrored about the output node
+*    DUMMIES:    dummy finger at both ends
+*    PROTECTION: shared guard ring
+*    ROUTING:    control signals as an equal-length pair; the switched node short
+*    NOTE:       UP / DN switches (MP7 between VDD and MP8, MN7 between MN8 and VSS). The internal nodes S7 / S8 are charged / discharged at every switching
+*    NOTE:       event; their diffusion and wiring must be minimal (this charge is a residual spur source). Driver sizing balances the on-times: keep the
+*    NOTE:       gate wires equal.
+* [GUARD RING] around *: p+ ring to VSS around NMOS, n-well ring to VDD around PMOS. CP: VF is a high-impedance node of the low-gain path; keep PFD / divider substrate noise out.
+* [NET VOUT] sensitive: VF output: one short wide trunk from the MP8 / MN8 drains into LF, shielded.
+* [NET VP1] bias: Replica diode gate to MP8: short, symmetric, decouple to VDD if space allows.
+* [NET VN1] bias: Equal-length taps to MN2 and MN8.
+* [NET UPB] cp_ctrl: MP7 gate: equal length with DNS.
+* [NET DNS] cp_ctrl: MN7 gate: equal length with UPB.
+* [NET S7] sensitive: Switch / source node: minimal diffusion and metal.
+* [NET S8] sensitive: Switch / source node: minimal.
+.subckt cp VDD VSS UPB DNS VOUT VN1 VP1
+XMP1 S1 VSS VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=20 nf=1 m=1   $ RP1:REPLICA
+XMP2 VP1 VP1 S1 VDD sky130_fd_pr__pfet_01v8_lvt l=0.5 w=40 nf=1 m=1   $ CM1:CURRENT MIRROR
+XMN2 VP1 VN1 S2 VSS sky130_fd_pr__nfet_01v8 l=0.5 w=24 nf=1 m=1   $ CM2:CURRENT MIRROR
+XMN1 S2 VDD VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=12 nf=1 m=1   $ RP2:REPLICA
+XMP7 S7 UPB VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=20 nf=1 m=1   $ RP1:REPLICA SW1:MATCHED SWITCHES
+XMP8 VOUT VP1 S7 VDD sky130_fd_pr__pfet_01v8_lvt l=0.5 w=40 nf=1 m=1   $ CM1:CURRENT MIRROR
+XMN8 VOUT VN1 S8 VSS sky130_fd_pr__nfet_01v8 l=0.5 w=24 nf=1 m=1   $ CM2:CURRENT MIRROR
+XMN7 S8 DNS VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=12 nf=1 m=1   $ RP2:REPLICA SW1:MATCHED SWITCHES
+.ends
+
+*==============================================================================================================
+* CELL lf   class: passive   used as: LF
+* ROLE: Fine-path loop filter: R1 22.4 kOhm (x-high poly) to C1 51.2 pF (29 MIM units, node VC1), C2 1.6 pF on VF.
+* [LF1 LOOP FILTER] C1
+*    MATCHING:   no matching needed; large capacitor as a block of its own
+*    DUMMIES:    none
+*    PROTECTION: p+ ring on ground; no clock wire over or beside it
+*    ROUTING:    control node quiet: capacitance to ground harmless, coupling harmful; resistor and small capacitor at the control node
+*    NOTE:       Bottom plate (met3) to VSS; place last, between CP and GM (VC1 feeds the gm OTA).
+* [LF2 RESISTOR] R1
+*    MATCHING:   unit stripes of one width and length, serpentine in one direction
+*    DUMMIES:    dummy stripe on each side
+*    PROTECTION: p+ ring on ground
+*    ROUTING:    both ends away from clocks; contacts doubled
+*    NOTE:       Zero resistor: vertical, shield above, two contacts each end.
+* [LF3 CAPACITOR BANK] C2
+*    MATCHING:   identical unit capacitors, every member built from the same unit
+*    DUMMIES:    dummy units only when the members must match; none on an oscillator node
+*    PROTECTION: p+ ring on ground
+*    ROUTING:    each capacitor against the node it hangs on; wire on an oscillator node under about a tenth of the node's device capacitance
+*    NOTE:       On VF at the VCO side.
+* [GUARD RING] around *: p+ ring to VSS. Quiet ground under the filter.
+* [NET VF] sensitive: Shielded.
+* [NET VC1] sensitive: C1 node to GM: shielded.
+.subckt lf VSS VF VC1
+XR1 VF VC1 VSS sky130_fd_pr__res_xhigh_po_0p35 l=3.81 mult=1 m=1   $ LF2:RESISTOR
+XC1 VC1 VSS sky130_fd_pr__cap_mim_m3_1 w=29.55 l=29.55 m=29   $ LF1:LOOP FILTER
+XC2 VF VSS sky130_fd_pr__cap_mim_m3_1 w=28.12 l=28.12 m=1   $ LF3:CAPACITOR BANK
+.ends
+
+*==============================================================================================================
+* CELL gmota   class: analog   used as: GM/OTA
+* ROLE: Transconductor of the coarse path: degenerated split-tail NMOS pair (M1 / M2, tails MT1 / MT2, RDEG 240 kOhm between the sources), PMOS diodes M3 / M4
+* ROLE: (m 8) mirrored 8:1 into M5 / M6, NMOS mirror M7 / M8; MB is the bias diode on VBN (IBG). Gm ~0.74 uS, near-ideal integrator with C3.
+* [DP1 DIFF PAIR] M1 M2
+*    MATCHING:   match: common centroid (ABBA / BAAB), same orientation, same finger width
+*    DUMMIES:    dummy finger at both ends of every row
+*    PROTECTION: own guard ring; own well when the body is tied to the tail
+*    ROUTING:    drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them
+*    NOTE:       Input pair; offset shifts the locked VF away from VREF (fine-path headroom).
+* [CM1 MATCHED BIAS] MB MT1 MT2
+*    MATCHING:   match: unit devices interdigitated
+*    DUMMIES:    dummy finger at both ends
+*    PROTECTION: guard ring; away from switching blocks
+*    ROUTING:    bias net short and shielded by distance; sources on one strap
+*    NOTE:       Split tails: their mismatch is an input offset (current through RDEG).
+* [CM2 CURRENT MIRROR] M3 M5
+*    MATCHING:   match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction
+*    DUMMIES:    dummy finger at both ends
+*    PROTECTION: guard ring around the mirror
+*    ROUTING:    sources on one wide strap (equal IR drop); gate net short, away from clocks
+*    NOTE:       8:1 left mirror; the 8:1 division sets Gm.
+* [CM3 CURRENT MIRROR] M4 M6
+*    MATCHING:   match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction
+*    DUMMIES:    dummy finger at both ends
+*    PROTECTION: guard ring around the mirror
+*    ROUTING:    sources on one wide strap (equal IR drop); gate net short, away from clocks
+*    NOTE:       8:1 right mirror; CM2 and CM3 must match each other or the OTA output current has an offset (VF error in lock).
+* [CM4 CURRENT MIRROR] M7 M8
+*    MATCHING:   match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction
+*    DUMMIES:    dummy finger at both ends
+*    PROTECTION: guard ring around the mirror
+*    ROUTING:    sources on one wide strap (equal IR drop); gate net short, away from clocks
+*    NOTE:       Output NMOS mirror.
+* [R1 RESISTOR] RDEG
+*    MATCHING:   unit stripes of one width and length, serpentine in one direction
+*    DUMMIES:    dummy stripe on each side
+*    PROTECTION: p+ ring on ground
+*    ROUTING:    both ends away from clocks; contacts doubled
+*    NOTE:       Degeneration (240 k, long x-high poly) sets Gm: symmetric connection to S1 / S2, shield above.
+* [GUARD RING] around *: p+ ring to VSS. gm block; its output VC is the most sensitive node.
+* [NET INP] sensitive: VC1: shielded, symmetric with INN.
+* [NET INN] sensitive: VREF: shielded, symmetric with INP.
+* [NET OUT] sensitive: VC (integrator output, nA-level current): short, shielded, to C3.
+* [NET VBN] bias: Tail bias.
+.subckt gmota VDD VSS INP INN OUT VBN
+XMT1 S1 VBN VSS VSS sky130_fd_pr__nfet_01v8 l=4 w=2 nf=1 m=1   $ CM1:MATCHED BIAS
+XMT2 S2 VBN VSS VSS sky130_fd_pr__nfet_01v8 l=4 w=2 nf=1 m=1   $ CM1:MATCHED BIAS
+XRDEG S1 S2 VSS sky130_fd_pr__res_xhigh_po_0p35 l=41.93 mult=1 m=1   $ R1:RESISTOR
+XM1 D1 INN S1 VSS sky130_fd_pr__nfet_01v8 l=1 w=4 nf=1 m=1   $ DP1:DIFF PAIR
+XM2 D2 INP S2 VSS sky130_fd_pr__nfet_01v8 l=1 w=4 nf=1 m=1   $ DP1:DIFF PAIR
+XM3 D1 D1 VDD VDD sky130_fd_pr__pfet_01v8 l=4 w=1 nf=1 m=8   $ CM2:CURRENT MIRROR
+XM4 D2 D2 VDD VDD sky130_fd_pr__pfet_01v8 l=4 w=1 nf=1 m=8   $ CM3:CURRENT MIRROR
+XM5 D5 D1 VDD VDD sky130_fd_pr__pfet_01v8 l=4 w=1 nf=1 m=1   $ CM2:CURRENT MIRROR
+XM6 OUT D2 VDD VDD sky130_fd_pr__pfet_01v8 l=4 w=1 nf=1 m=1   $ CM3:CURRENT MIRROR
+XM7 D5 D5 VSS VSS sky130_fd_pr__nfet_01v8 l=4 w=1 nf=1 m=1   $ CM4:CURRENT MIRROR
+XM8 OUT D5 VSS VSS sky130_fd_pr__nfet_01v8 l=4 w=1 nf=1 m=1   $ CM4:CURRENT MIRROR
+XMB VBN VBN VSS VSS sky130_fd_pr__nfet_01v8 l=4 w=2 nf=1 m=1   $ CM1:MATCHED BIAS
+.ends
+
+*==============================================================================================================
+* CELL c3cap   class: passive   used as: GM/C3
+* ROLE: C3 (150 pF, 83 MIM units) between VC and VREG: integrating capacitor of the coarse path.
+* [C1 LOOP FILTER] C3
+*    MATCHING:   no matching needed; large capacitor as a block of its own
+*    DUMMIES:    none
+*    PROTECTION: p+ ring on ground; no clock wire over or beside it
+*    ROUTING:    control node quiet: capacitance to ground harmless, coupling harmful; resistor and small capacitor at the control node
+*    NOTE:       Bottom plate (met3, larger substrate parasitic) on VREG, top plate on VC; VREG plate strapped to the ring VREG trunk at the VCO. Place last,
+*    NOTE:       between GM and VCO.
+* [NET A] sensitive: VC plate: short to the VCO entry.
+* [NET B] supply: VREG plate: wide strap to the ring VREG.
+.subckt c3cap VSS A B
+XC3 A B sky130_fd_pr__cap_mim_m3_1 w=29.9 l=29.9 m=83   $ C1:LOOP FILTER
+.ends
+
+*==============================================================================================================
+* CELL gmc   class: struct   used as: GM
+* ROLE: gm-C integrator: gmota + C3.
+* [A1 CAPACITOR BANK] C3
+*    MATCHING:   identical unit capacitors, every member built from the same unit
+*    DUMMIES:    dummy units only when the members must match; none on an oscillator node
+*    PROTECTION: p+ ring on ground
+*    ROUTING:    each capacitor against the node it hangs on; wire on an oscillator node under about a tenth of the node's device capacitance
+*    NOTE:       Capacitors of this cell. Found in the netlist; the designer's notes do not list it.
+* [NET VCO_C] sensitive: OTA output to C3 and the VCO: shielded.
+.subckt gmc VDD VSS VREG VC1 VREF VCO_C VBN
+XOTA VDD VSS VC1 VREF VCO_C VBN gmota 
+XC3 VSS VCO_C VREG c3cap    $ A1:CAPACITOR BANK
+.ends
+
+*==============================================================================================================
+* CELL vstage   class: analog   used as: VCO/S1, VCO/S2, VCO/S3, VCO/S4, VCO/S5
+* ROLE: Ramp ring stage (paper Fig. 5): PMOS current source M1 (V_COARSE) charges CL + varactor MCV (gate V_FINE), M2 resets, diode-stacked clamp M3 + M4
+* ROLE: limits the swing.
+* [RS1 RING STAGE] M1 M2 MCV CL M3 M4
+*    MATCHING:   one stage = one cell (N below P, gates on shared poly); stages in ring order, the last next to the first; all stages identical
+*    DUMMIES:    none on node capacitors; a dummy stage only when the designer asks
+*    PROTECTION: double guard ring around the whole ring (p+ inner, n-well outer)
+*    ROUTING:    every ring node the same short wire; supply and control wires wide, several vias (supply path under 0.02 x V / I)
+*    NOTE:       Every stage a copy (orientation, wiring, CL position) so the six delays are equal and the ring has no systematic duty / phase error.
+* [B1 SENSITIVE DEVICE] M1
+*    MATCHING:   no matching partner
+*    DUMMIES:    dummy at both ends when it sits in a row with others
+*    PROTECTION: own guard ring
+*    ROUTING:    short gate and drain wires, away from clocks and the supply of digital blocks
+*    NOTE:       Coarse current source: its 1/f and thermal noise dominate the ring jitter; large area, gate on VC. Antenna diode on the long VC gate wire.
+* [V1 SENSITIVE DEVICE] MCV
+*    MATCHING:   no matching partner
+*    DUMMIES:    dummy at both ends when it sits in a row with others
+*    PROTECTION: own guard ring
+*    ROUTING:    short gate and drain wires, away from clocks and the supply of digital blocks
+*    NOTE:       Inversion-mode varactor (gate VF, S/D on OUT): sets K_FINE; place next to CL on the OUT node.
+* [C1 CAPACITOR BANK] CL
+*    MATCHING:   identical unit capacitors, every member built from the same unit
+*    DUMMIES:    dummy units only when the members must match; none on an oscillator node
+*    PROTECTION: p+ ring on ground
+*    ROUTING:    each capacitor against the node it hangs on; wire on an oscillator node under about a tenth of the node's device capacitance
+*    NOTE:       0.6 pF ramp cap, bottom plate VSS.
+* [GUARD RING] around M1: n-well tied to VREG. Body = VREG (1.6 V), not VDD: separate well from any VDD PMOS.
+* [NET VC] sensitive: Gate of M1: shielded.
+* [NET VF] sensitive: Varactor gate: shielded.
+* [NET OUT] clock: Ramp node: short to the next stage.
+.subckt vstage VDD VSS IN OUT VC VF
+XM1 OUT VC VDD VDD sky130_fd_pr__pfet_01v8_lvt l=1 w=60 nf=1 m=1   $ RS1:RING STAGE B1:SENSITIVE DEVICE
+XM2 OUT IN VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=30 nf=1 m=1   $ RS1:RING STAGE
+XMCV OUT VF OUT VSS sky130_fd_pr__nfet_01v8 l=1 w=6 nf=1 m=1   $ RS1:RING STAGE V1:SENSITIVE DEVICE
+XCL OUT VSS sky130_fd_pr__cap_mim_m3_1 w=17.16 l=17.16 m=1   $ RS1:RING STAGE C1:CAPACITOR BANK
+XM3 OUT OUT N34 VSS sky130_fd_pr__nfet_01v8_lvt l=0.15 w=16 nf=1 m=1   $ RS1:RING STAGE
+XM4 N34 N34 VSS VSS sky130_fd_pr__nfet_01v8_lvt l=0.15 w=16 nf=1 m=1   $ RS1:RING STAGE
+.ends
+
+*==============================================================================================================
+* CELL vstage6   class: analog   used as: VCO/S6
+* ROLE: Sixth (smaller) ring stage without varactor / CL: makes a sharp edge for the CMOS converter IC.
+* [RS1 RING STAGE] M1 M2 M3 M4
+*    MATCHING:   one stage = one cell (N below P, gates on shared poly); stages in ring order, the last next to the first; all stages identical
+*    DUMMIES:    none on node capacitors; a dummy stage only when the designer asks
+*    PROTECTION: double guard ring around the whole ring (p+ inner, n-well outer)
+*    ROUTING:    every ring node the same short wire; supply and control wires wide, several vias (supply path under 0.02 x V / I)
+*    NOTE:       Same structure and orientation as vstage; at the end of the ring next to IC.
+* [GUARD RING] around M1: n-well tied to VREG. Body = VREG.
+* [NET VC] sensitive: Shielded.
+.subckt vstage6 VDD VSS IN OUT VC
+XM1 OUT VC VDD VDD sky130_fd_pr__pfet_01v8_lvt l=1 w=8 nf=1 m=1   $ RS1:RING STAGE
+XM2 OUT IN VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=6 nf=1 m=1   $ RS1:RING STAGE
+XM3 OUT OUT N34 VSS sky130_fd_pr__nfet_01v8_lvt l=0.15 w=4 nf=1 m=1   $ RS1:RING STAGE
+XM4 N34 N34 VSS VSS sky130_fd_pr__nfet_01v8_lvt l=0.15 w=4 nf=1 m=1   $ RS1:RING STAGE
+.ends
+
+*==============================================================================================================
+* CELL vco   class: struct   used as: VCO
+* ROLE: Six-stage ramp ring on VREG (five vstage + vstage6) with CMOS converter IC (VDD).
+* [R1 RING STAGE] S1 S2 S3 S4 S5
+*    MATCHING:   one stage = one cell (N below P, gates on shared poly); stages in ring order, the last next to the first; all stages identical
+*    DUMMIES:    none on node capacitors; a dummy stage only when the designer asks
+*    PROTECTION: double guard ring around the whole ring (p+ inner, n-well outer)
+*    ROUTING:    every ring node the same short wire; supply and control wires wide, several vias (supply path under 0.02 x V / I)
+*    NOTE:       Equal stage-to-stage wires including S5 -> S1 (via O5, also to S6).
+* [GUARD RING] around *: double: p+ to VSS inner, n-well to VDD outer. VCO island (F1); VREG wells inside.
+* [NET VC] sensitive: Star to the six M1 gates, shielded.
+* [NET VF] sensitive: Star to the five varactor gates, shielded.
+* [NET VREG] supply: Wide ring supply; C3 plate joins here.
+* [NET O1] clock: Equal length with O2..O5.
+* [NET O2] clock: Equal length.
+* [NET O3] clock: Equal length.
+* [NET O4] clock: Equal length.
+* [NET O5] clock: Equal length (also to S6).
+* [NET CK] clock: VDD-domain output: leaves the island on the clock side.
+.subckt vco VDD VSS VREG VF VC CK
+XS1 VREG VSS O5 O1 VC VF vstage    $ R1:RING STAGE
+XS2 VREG VSS O1 O2 VC VF vstage    $ R1:RING STAGE
+XS3 VREG VSS O2 O3 VC VF vstage    $ R1:RING STAGE
+XS4 VREG VSS O3 O4 VC VF vstage    $ R1:RING STAGE
+XS5 VREG VSS O4 O5 VC VF vstage    $ R1:RING STAGE
+XS6 VREG VSS O5 O6 VC vstage6 
+XIC VDD VSS O6 CK inv2 
+.ends
+
+*==============================================================================================================
+* CELL inv16   class: digital   used as: OB2
+* ROLE: Inverter x16 (output pad driver).
+* [A1 INVERTER / LOGIC STAGE] MN MP
+*    MATCHING:   no matching; N device below its P device, the common gate on one poly line (one stage cell)
+*    DUMMIES:    none
+*    PROTECTION: inside the guard ring of its block
+*    ROUTING:    output strap short; input from the side of the previous stage
+*    NOTE:       Gate A, output Y. Found in the netlist; the designer's notes do not list it.
+.subckt inv16 VDD VSS A Y
+XMP Y A VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=16 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+XMN Y A VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+.ends
+
+*==============================================================================================================
+* CELL tspc_dff   class: digital   used as: DV/F1, DV/F2, DV/F3
+* ROLE: TSPC D flip-flop (divider counter).
+.subckt tspc_dff VDD VSS CK D QB
+XMP1 NA D VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1
+XMP2 NX CK NA VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1
+XMN1 NX D VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=0.5 nf=1 m=1
+XMP3 NY CK VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1.5 nf=1 m=1
+XMN2 NY NX NB VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1
+XMN3 NB CK VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1
+XMP4 QB NY VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1.5 nf=1 m=1
+XMN4 QB CK NC VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1
+XMN5 NC NY VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1
+.ends
+
+*==============================================================================================================
+* CELL nand2   class: digital   used as: DV/ND
+* ROLE: NAND (/5 feedback).
+* [A1 INVERTER / LOGIC STAGE] MNA MPA MNB
+*    MATCHING:   no matching; N device below its P device, the common gate on one poly line (one stage cell)
+*    DUMMIES:    none
+*    PROTECTION: inside the guard ring of its block
+*    ROUTING:    output strap short; input from the side of the previous stage
+*    NOTE:       Stacked / current-controlled stage: Gate A, output Y. Found in the netlist; the designer's notes do not list it.
+* [A2 CURRENT SOURCE] MPB
+*    MATCHING:   match to the mirror that sets its gate voltage when there is one (same unit finger)
+*    DUMMIES:    dummy finger at both ends
+*    PROTECTION: guard ring; away from switching blocks
+*    ROUTING:    source on a wide strap to the supply; gate net short and quiet
+*    NOTE:       Gate on the bias net B. Found in the netlist; the designer's notes do not list it.
+.subckt nand2 VDD VSS A B Y
+XMPA Y A VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+XMPB Y B VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1   $ A2:CURRENT SOURCE
+XMNA Y A NS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+XMNB NS B VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1   $ A1:INVERTER / LOGIC STAGE
+.ends
+
+*==============================================================================================================
+* CELL tspc_div2   class: digital   used as: DV/T2
+* ROLE: TSPC divide-by-2.
+.subckt tspc_div2 VDD VSS CK Q
+XMP1 NA Q VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1
+XMP2 NX CK NA VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1 nf=1 m=1
+XMN1 NX Q VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=0.5 nf=1 m=1
+XMP3 NY CK VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1.5 nf=1 m=1
+XMN2 NY NX NB VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1
+XMN3 NB CK VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1
+XMP4 Q NY VDD VDD sky130_fd_pr__pfet_01v8 l=0.15 w=1.5 nf=1 m=1
+XMN4 Q CK NC VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1
+XMN5 NC NY VSS VSS sky130_fd_pr__nfet_01v8 l=0.15 w=1 nf=1 m=1
+.ends
+
+*==============================================================================================================
+* CELL div10   class: struct   used as: DV
+* ROLE: TSPC divide-by-10: /5 counter (F1..F3, NAND, inverter) + /2 (T2) + output buffer.
+* [D1 DIGITAL] F1 F2 F3
+*    MATCHING:   standard-cell style: one N row, one P row, in signal order
+*    DUMMIES:    none
+*    PROTECTION: own guard ring; n-well and substrate taps along the rows (latch-up); away from analog blocks
+*    ROUTING:    clock enters at the first stage that uses it; keep clocks off sensitive nets, cross them at right angles
+*    NOTE:       Clocked at 270 MHz: CK tree equal length to F1..F3.
+* [GUARD RING] around *: p+ ring to VSS (div supply). Divider switching noise.
+* [NET CK] clock: 270 MHz, short.
+* [NET DIV] clock: To the PFD, equal length with REFI.
+.subckt div10 VDD VSS CK DIV
+XF1 VDD VSS CK D1 X1 tspc_dff    $ D1:DIGITAL
+XF2 VDD VSS CK X1 X2 tspc_dff    $ D1:DIGITAL
+XF3 VDD VSS CK X2 X3 tspc_dff    $ D1:DIGITAL
+XIN3 VDD VSS X3 X3B inv1 
+XND VDD VSS X2 X3B D1 nand2 
+XT2 VDD VSS X1 Q tspc_div2 
+XIO1 VDD VSS Q QB inv1 
+XIO2 VDD VSS QB DIV inv2 
+.ends
+
+*==============================================================================================================
+* CELL pll   class: struct   used as: top
+* ROLE: Top level: 270 MHz ring-oscillator CP PLL (fref 27 MHz, M = 10) with a dual control path: CP + R1 C1 // C2 -> V_FINE varactors, gm-C integrator of
+* ROLE: V_C1 against V_REF -> V_COARSE current sources. Ring on VREG.
+* [D1 DELAY-MATCHED BUFFERS] DB1 DB2 OB1
+*    MATCHING:   identical cells, same orientation
+*    DUMMIES:    none
+*    PROTECTION: inside the guard ring of the digital block
+*    ROUTING:    equal wire length and load on the matched branches
+*    NOTE:       CK fans out to the divider buffer and the output buffer: keep the two branches short; OB2 (inv16) must not load the ring CK node directly.
+* [NET VC] sensitive: V_COARSE: GM / C3 -> VCO M1 gates, shortest path, VSS shields both sides, no clock nearby (high-gain control).
+* [NET VF] sensitive: V_FINE: CP -> LF -> VCO varactor gates, shielded, no clock crossing.
+* [NET VC1] sensitive: C1 node into the gm OTA: short, shielded.
+* [NET VREF] bias: Reference for the gm stage (sets VF in lock): shielded, decoupled at GM.
+* [NET VN1] bias: CP current bias: shielded, decoupled to VSS at the CP.
+* [NET VBG] bias: 2 uA bias into gmota MB: shielded.
+* [NET VREG] supply: Ring supply: own pad, wide trunk to the VCO island; C3 tap at the ring.
+* [NET REF] clock: Pin to IR1.
+* [NET REFI] clock: Equal length with DIV.
+* [NET DIV] clock: Equal length with REFI.
+* [NET CK] clock: 270 MHz: short to DB1 and OB1.
+* [NET CKD] clock: Divider clock: short.
+* [NET OUT] clock: Pad driver output: wide, short.
+* [NET UP] cp_ctrl: Equal length with DN.
+* [NET DN] cp_ctrl: Equal length with UP.
+* [NET UPB] cp_ctrl: DRV -> MP7: equal length with DNS.
+* [NET DNS] cp_ctrl: DRV -> MN7: equal length with UPB.
+.subckt pll VDD VSS VREG REF VREF VN1 VBG OUT VF VC
+XIR1 VDD VSS REF REFB inv1 
+XIR2 VDD VSS REFB REFI inv2 
+XPFD VDD VSS REFI DIV UP DN pfd 
+XDRV VDD VSS DN UP UPB DNS cpdrv 
+XCP VDD VSS UPB DNS VF VN1 VP1 cp 
+XLF VSS VF VC1 lf 
+XGM VDD VSS VREG VC1 VREF VC VBG gmc 
+XVCO VDD VSS VREG VF VC CK vco 
+XOB1 VDD VSS CK CKB inv4    $ D1:DELAY-MATCHED BUFFERS
+XOB2 VDD VSS CKB OUT inv16 
+XDB1 VDD VSS CK CKDB inv1    $ D1:DELAY-MATCHED BUFFERS
+XDB2 VDD VSS CKDB CKD inv2    $ D1:DELAY-MATCHED BUFFERS
+XDV VDD VSS CKD DIV div10 
+.ends
+
+*==============================================================================================================
+* NETS OF THE WHOLE DESIGN that need care (class: rule)
+* [NET REF] clock: Pin to IR1.
+* [NET REFI] clock, matched with DIV: Equal length with DIV.
+* [NET UP] cp_ctrl, matched with DN: Equal length with DN.
+* [NET DIV] clock, matched with REFI: Equal length with REFI.
+* [NET DN] cp_ctrl, matched with UP: Equal length with UP.
+* [NET UPB] cp_ctrl, matched with DNS: DRV -> MP7: equal length with DNS.
+* [NET DNS] cp_ctrl, matched with UPB: DRV -> MN7: equal length with UPB.
+* [NET CP_S1] differential_pair, matched with CP_S7, SENSITIVE: current
+* [NET VP1] bias, SENSITIVE: Replica diode gate to MP8: short, symmetric, decouple to VDD if space allows.
+* [NET VN1] bias: CP current bias: shielded, decoupled to VSS at the CP.
+* [NET CP_S2] differential_pair, matched with CP_S8, SENSITIVE: current
+* [NET CP_S7] sensitive, matched with CP_S1, SENSITIVE: Switch / source node: minimal diffusion and metal.
+* [NET VF] sensitive, SENSITIVE: V_FINE: CP -> LF -> VCO varactor gates, shielded, no clock crossing.
+* [NET CP_S8] sensitive, matched with CP_S2, SENSITIVE: Switch / source node: minimal.
+* [NET VC1] sensitive, SENSITIVE: C1 node into the gm OTA: short, shielded.
+* [NET VBG] bias: 2 uA bias into gmota MB: shielded.
+* [NET GM_OTA_D1] differential_pair, matched with GM_OTA_D2, SENSITIVE: voltage
+* [NET VREF] bias: Reference for the gm stage (sets VF in lock): shielded, decoupled at GM.
+* [NET GM_OTA_D2] differential_pair, matched with GM_OTA_D1, SENSITIVE: voltage
+* [NET VC] sensitive, SENSITIVE: V_COARSE: GM / C3 -> VCO M1 gates, shortest path, VSS shields both sides, no clock nearby (high-gain control).
+* [NET VREG] supply: Ring supply: own pad, wide trunk to the VCO island; C3 tap at the ring.
+* [NET VCO_O1] clock, matched with VCO_O2: Equal length with O2..O5.
+* [NET VCO_O5] clock: Equal length (also to S6).
+* [NET VCO_O2] clock, matched with VCO_O1: Equal length.
+* [NET VCO_O3] clock: Equal length.
+* [NET VCO_O4] clock: Equal length.
+* [NET CK] clock: 270 MHz: short to DB1 and OB1.
+* [NET OUT] clock: Pad driver output: wide, short.
+* [NET CKD] clock: Divider clock: short.

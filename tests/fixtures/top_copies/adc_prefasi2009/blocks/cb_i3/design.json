@@ -1,0 +1,720 @@
+{
+ "name": "adc_prefasi2009__cb_i3",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block cb_i3 of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[cb_i3] Integrator-3 capacitor bank C_i3 (0.50 pF): 12 fixed + 15 switched units of 3.38 um MIM between X3 (A) and O3 (B, no zero resistor), 4-bit trim. Its unit is the ratio reference for the feed-forward plates C_a1 / C_a2 / C_fbe.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: cap_bank (C0, C0S, C1S, C2S, C3S, cell cb_i3): 27 units of ONE square MIM (3.38 um): 12 fixed + 1 / 2 / 4 / 8 switched. The bank trims the RC time constant (+-40 % process spread); the bit weights only set the trim step (1 unit = 3.7 %), so what really matters is that the P and N instances of the bank are identical. The point-symmetric map keeps each bit centred on the bank; a contiguous-per-bit layout is acceptable if the T-bus routing gets too dense. | matched_switch (MN0, MP0, MN1, MP1, MN2, MP2, MN3, MP3, cell cb_i3): Low-Vt transmission gates on the bottom-plate (op-amp-output) side; their on-resistance is in series with R_z and carries the capacitor current, so N and P of each gate sit side by side and the gates of a bit are identical in the P and N bank instances. Switch fingers scale with the bit (MN0/MN1 1, MN2 2, MN3 4 fingers). | digital (MIP0, MIN0, MIP1, MIN1, MIP2, MIN2, MIP3, MIN3, cell cb_i3): Static gate-drive inverters for the PMOS of each TG (S -> SB); std-cell style next to the switch row, outside the dummy ring. Guard rings wanted: p+ ring to VSS around the switch / inverter row, n-well ring to VDDA around the PMOS: The TG row is the only active part of the bank; keeps its junctions and the trim-line edges from the array and the virtual ground. Place in the ADC: Integrator 3 / summing node: C_i3 + feed-forward plates in one array above OA3, R3 / R_DAC2 column left of OA3; X3 is the most compact node of the chip. This layout is used 2 times in the ADC (CI3P, CI3N), so it must work with any neighbour.\n\nLabels given from outside for this block; they are part of the requirement:\n- CB1 (cap_bank; XC0, XC0S, XC1S, XC2S, XC3S): matching: identical unit capacitors, every member built from the same unit; dummies: dummy units only when the members must match; none on an oscillator node; protection: p+ ring on ground; routing: each capacitor against the node it hangs on; wire on an oscillator node under about a tenth of the node's device capacitance; description: 27 units of ONE square MIM (3.38 um): 12 fixed + 1 / 2 / 4 / 8 switched. The bank trims the RC time constant (+-40 % process spread); the bit weights only set the trim step (1 unit = 3.7 %), so what really matters is that the P and N instances of the bank are identical. The point-symmetric map keeps each bit centred on the bank; a contiguous-per-bit layout is acceptable if the T-bus routing gets too dense.\n- SW1 (matched_switch; XMN0, XMP0, XMN1, XMP1, XMN2, XMP2, XMN3, XMP3): matching: match: identical units, interdigitated or mirrored about the output node; dummies: dummy finger at both ends; protection: shared guard ring; routing: control signals as an equal-length pair; the switched node short; description: Low-Vt transmission gates on the bottom-plate (op-amp-output) side; their on-resistance is in series with R_z and carries the capacitor current, so N and P of each gate sit side by side and the gates of a bit are identical in the P and N bank instances. Switch fingers scale with the bit (MN0/MN1 1, MN2 2, MN3 4 fingers).\n- INV1 (digital; XMIP0, XMIN0, XMIP1, XMIN1, XMIP2, XMIN2, XMIP3, XMIN3): matching: standard-cell style: one N row, one P row, in signal order; dummies: none; protection: own guard ring; n-well and substrate taps along the rows (latch-up); away from analog blocks; routing: clock enters at the first stage that uses it; keep clocks off sensitive nets, cross them at right angles; description: Static gate-drive inverters for the PMOS of each TG (S -> SB); std-cell style next to the switch row, outside the dummy ring.",
+  "targets": {}
+ },
+ "pins": [
+  "VDD",
+  "VSS",
+  "A",
+  "B",
+  "S0",
+  "S1",
+  "S2",
+  "S3"
+ ],
+ "netlist": ".subckt adc_prefasi2009__cb_i3 VDD VSS A B S0 S1 S2 S3\nXC0 A B sky130_fd_pr__cap_mim_m3_1 W=3.38 L=3.38 m=12\nXC0S A T0 sky130_fd_pr__cap_mim_m3_1 W=3.38 L=3.38 m=1\nXMN0 T0 S0 B VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=1\nXMP0 T0 SB0 B VDD sky130_fd_pr__pfet_01v8_lvt W=8 L=0.35 m=1\nXMIP0 SB0 S0 VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXMIN0 SB0 S0 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXC1S A T1 sky130_fd_pr__cap_mim_m3_1 W=3.38 L=3.38 m=2\nXMN1 T1 S1 B VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=1\nXMP1 T1 SB1 B VDD sky130_fd_pr__pfet_01v8_lvt W=8 L=0.35 m=1\nXMIP1 SB1 S1 VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXMIN1 SB1 S1 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXC2S A T2 sky130_fd_pr__cap_mim_m3_1 W=3.38 L=3.38 m=4\nXMN2 T2 S2 B VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=2\nXMP2 T2 SB2 B VDD sky130_fd_pr__pfet_01v8_lvt W=8 L=0.35 m=2\nXMIP2 SB2 S2 VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXMIN2 SB2 S2 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXC3S A T3 sky130_fd_pr__cap_mim_m3_1 W=3.38 L=3.38 m=8\nXMN3 T3 S3 B VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=4\nXMP3 T3 SB3 B VDD sky130_fd_pr__pfet_01v8_lvt W=8 L=0.35 m=4\nXMIP3 SB3 S3 VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXMIN3 SB3 S3 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\n.ends\n",
+ "devices": {
+  "XC0": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "A",
+   "BOT": "B",
+   "w": 3.38,
+   "l": 3.38,
+   "m": 12,
+   "path": [
+    "CI3P",
+    "C0"
+   ],
+   "cell": "cb_i3"
+  },
+  "XC0S": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "A",
+   "BOT": "T0",
+   "w": 3.38,
+   "l": 3.38,
+   "m": 1,
+   "path": [
+    "CI3P",
+    "C0S"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMN0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "T0",
+   "G": "S0",
+   "S": "B",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CI3P",
+    "MN0"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMP0": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "T0",
+   "G": "SB0",
+   "S": "B",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.35,
+   "m": 1,
+   "path": [
+    "CI3P",
+    "MP0"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMIP0": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "SB0",
+   "G": "S0",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CI3P",
+    "MIP0"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMIN0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "SB0",
+   "G": "S0",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CI3P",
+    "MIN0"
+   ],
+   "cell": "cb_i3"
+  },
+  "XC1S": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "A",
+   "BOT": "T1",
+   "w": 3.38,
+   "l": 3.38,
+   "m": 2,
+   "path": [
+    "CI3P",
+    "C1S"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "T1",
+   "G": "S1",
+   "S": "B",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CI3P",
+    "MN1"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "T1",
+   "G": "SB1",
+   "S": "B",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.35,
+   "m": 1,
+   "path": [
+    "CI3P",
+    "MP1"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMIP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "SB1",
+   "G": "S1",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CI3P",
+    "MIP1"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMIN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "SB1",
+   "G": "S1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CI3P",
+    "MIN1"
+   ],
+   "cell": "cb_i3"
+  },
+  "XC2S": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "A",
+   "BOT": "T2",
+   "w": 3.38,
+   "l": 3.38,
+   "m": 4,
+   "path": [
+    "CI3P",
+    "C2S"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMN2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "T2",
+   "G": "S2",
+   "S": "B",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "CI3P",
+    "MN2"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMP2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "T2",
+   "G": "SB2",
+   "S": "B",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.35,
+   "m": 2,
+   "path": [
+    "CI3P",
+    "MP2"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMIP2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "SB2",
+   "G": "S2",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CI3P",
+    "MIP2"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMIN2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "SB2",
+   "G": "S2",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CI3P",
+    "MIN2"
+   ],
+   "cell": "cb_i3"
+  },
+  "XC3S": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "A",
+   "BOT": "T3",
+   "w": 3.38,
+   "l": 3.38,
+   "m": 8,
+   "path": [
+    "CI3P",
+    "C3S"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMN3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "T3",
+   "G": "S3",
+   "S": "B",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 4,
+   "path": [
+    "CI3P",
+    "MN3"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMP3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "T3",
+   "G": "SB3",
+   "S": "B",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.35,
+   "m": 4,
+   "path": [
+    "CI3P",
+    "MP3"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMIP3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "SB3",
+   "G": "S3",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CI3P",
+    "MIP3"
+   ],
+   "cell": "cb_i3"
+  },
+  "XMIN3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "SB3",
+   "G": "S3",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CI3P",
+    "MIN3"
+   ],
+   "cell": "cb_i3"
+  }
+ },
+ "notes": {
+  "matching": [
+   {
+    "devices": [
+     "XC0",
+     "XC0S"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XC0",
+     "XC1S"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XC0",
+     "XC2S"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XC0",
+     "XC3S"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   }
+  ],
+  "matched_net_pairs": [],
+  "sensitive_nets": [
+   "A"
+  ],
+  "supply_nets": [
+   "VDD",
+   "VSS"
+  ],
+  "bias_nets": [],
+  "noisy_nets": [],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "CB1",
+    "kind": "cap_bank",
+    "devices": [
+     "XC0",
+     "XC0S",
+     "XC1S",
+     "XC2S",
+     "XC3S"
+    ],
+    "match": false,
+    "dummies": true,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: identical unit capacitors, every member built from the same unit; dummies: dummy units only when the members must match; none on an oscillator node; protection: p+ ring on ground; routing: each capacitor against the node it hangs on; wire on an oscillator node under about a tenth of the node's device capacitance; description: 27 units of ONE square MIM (3.38 um): 12 fixed + 1 / 2 / 4 / 8 switched. The bank trims the RC time constant (+-40 % process spread); the bit weights only set the trim step (1 unit = 3.7 %), so what really matters is that the P and N instances of the bank are identical. The point-symmetric map keeps each bit centred on the bank; a contiguous-per-bit layout is acceptable if the T-bus routing gets too dense.",
+    "shield": false
+   },
+   {
+    "tag": "SW1",
+    "kind": "matched_switch",
+    "devices": [
+     "XMN0",
+     "XMP0",
+     "XMN1",
+     "XMP1",
+     "XMN2",
+     "XMP2",
+     "XMN3",
+     "XMP3"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: identical units, interdigitated or mirrored about the output node; dummies: dummy finger at both ends; protection: shared guard ring; routing: control signals as an equal-length pair; the switched node short; description: Low-Vt transmission gates on the bottom-plate (op-amp-output) side; their on-resistance is in series with R_z and carries the capacitor current, so N and P of each gate sit side by side and the gates of a bit are identical in the P and N bank instances. Switch fingers scale with the bit (MN0/MN1 1, MN2 2, MN3 4 fingers).",
+    "shield": false
+   },
+   {
+    "tag": "INV1",
+    "kind": "digital",
+    "devices": [
+     "XMIP0",
+     "XMIN0",
+     "XMIP1",
+     "XMIN1",
+     "XMIP2",
+     "XMIN2",
+     "XMIP3",
+     "XMIN3"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: standard-cell style: one N row, one P row, in signal order; dummies: none; protection: own guard ring; n-well and substrate taps along the rows (latch-up); away from analog blocks; routing: clock enters at the first stage that uses it; keep clocks off sensitive nets, cross them at right angles; description: Static gate-drive inverters for the PMOS of each TG (S -> SB); std-cell style next to the switch row, outside the dummy ring.",
+    "shield": true
+   }
+  ]
+ },
+ "nets": {
+  "A": {
+   "connections": [
+    "XC0.TOP",
+    "XC0S.TOP",
+    "XC1S.TOP",
+    "XC2S.TOP",
+    "XC3S.TOP"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "sensitive",
+   "designer_rule": "Mirror of X3P. | Mirror of X3P. | Mirror of X3P. | Top plates (c0, capm) of all units = the virtual ground X of the integrator: met4 grid inside the array, one short exit straight to the op-amp input; VSS shield ring; nothing switching above or beside it. | Mirror of INP. | Mirror of X3P. | Mirror of X3P."
+  },
+  "B": {
+   "connections": [
+    "XC0.BOT",
+    "XMN0.S",
+    "XMP0.S",
+    "XMN1.S",
+    "XMP1.S",
+    "XMN2.S",
+    "XMP2.S",
+    "XMN3.S",
+    "XMP3.S"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "T0": {
+   "connections": [
+    "XC0S.BOT",
+    "XMN0.D",
+    "XMP0.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "S0": {
+   "connections": [
+    "XMN0.G",
+    "XMIP0.G",
+    "XMIN0.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Static trim bits T0..T3 (all banks): digital DC lines along the switch side of the bank row, never over the top-plate grids. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bits T0..T3 (all banks): digital DC lines along the switch side of the bank row, never over the top-plate grids. | Static trim bits T0..T3 (all banks): digital DC lines along the switch side of the bank row, never over the top-plate grids."
+  },
+  "VSS": {
+   "connections": [
+    "XMN0.B",
+    "XMIN0.S",
+    "XMIN0.B",
+    "XMN1.B",
+    "XMIN1.S",
+    "XMIN1.B",
+    "XMN2.B",
+    "XMIN2.S",
+    "XMIN2.B",
+    "XMN3.B",
+    "XMIN3.S",
+    "XMIN3.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "SB0": {
+   "connections": [
+    "XMP0.G",
+    "XMIP0.D",
+    "XMIN0.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VDD": {
+   "connections": [
+    "XMP0.B",
+    "XMIP0.S",
+    "XMIP0.B",
+    "XMP1.B",
+    "XMIP1.S",
+    "XMIP1.B",
+    "XMP2.B",
+    "XMIP2.S",
+    "XMIP2.B",
+    "XMP3.B",
+    "XMIP3.S",
+    "XMIP3.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "T1": {
+   "connections": [
+    "XC1S.BOT",
+    "XMN1.D",
+    "XMP1.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "S1": {
+   "connections": [
+    "XMN1.G",
+    "XMIP1.G",
+    "XMIN1.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0."
+  },
+  "SB1": {
+   "connections": [
+    "XMP1.G",
+    "XMIP1.D",
+    "XMIN1.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "T2": {
+   "connections": [
+    "XC2S.BOT",
+    "XMN2.D",
+    "XMP2.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "S2": {
+   "connections": [
+    "XMN2.G",
+    "XMIP2.G",
+    "XMIN2.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0."
+  },
+  "SB2": {
+   "connections": [
+    "XMP2.G",
+    "XMIP2.D",
+    "XMIN2.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "T3": {
+   "connections": [
+    "XC3S.BOT",
+    "XMN3.D",
+    "XMP3.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "S3": {
+   "connections": [
+    "XMN3.G",
+    "XMIP3.G",
+    "XMIN3.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0."
+  },
+  "SB3": {
+   "connections": [
+    "XMP3.G",
+    "XMIP3.D",
+    "XMIN3.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "cb_i3",
+  "kind": "cell",
+  "cell": "cb_i3",
+  "floorplan_tag": "F6",
+  "instances": [
+   "CI3P",
+   "CI3N"
+  ]
+ },
+ "images": [
+  {
+   "file": "cb_i3.png",
+   "kind": "schematic",
+   "cell": "cb_i3",
+   "title": "adc_prefasi2009: schematic sheet of cell cb_i3",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1990,
+    1507
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/cb_i3.png"
+  }
+ ]
+}

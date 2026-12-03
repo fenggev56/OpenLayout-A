@@ -1,0 +1,584 @@
+{
+ "design": "adc_prefasi2009",
+ "images": [
+  {
+   "file": "architecture.png",
+   "kind": "architecture",
+   "cell": "adc",
+   "title": "adc_prefasi2009: third-order CT sigma-delta ADC with time-encoding quantizer (JSSC 2009) - architecture (blocks, every connection, layout notes)",
+   "how_to_read": "One box per function block with its devices, device area and supply domain; a line is a net between blocks (red = analog, dashed green = clock, grey = digital, dotted purple = bias) with its name; the dash-dotted line is the symmetry axis of the differential signal path; dashed frames are loops. The notes below the drawing name the matching groups, the critical nets and the loops. `boxes` maps every box to the block instances of the netlist.",
+   "size_px": [
+    2352,
+    2024
+   ],
+   "boxes": {
+    "R1 2 x 5 k RC filter R_f 4 x 2.5 k": [
+     "XRIN"
+    ],
+    "C_f: 2 half banks 7.49 pF (+12.40 pF HR)": [
+     "XCFA",
+     "XCFB"
+    ],
+    "C_i1 banks P / N 2 x 1.57 pF, 4 b": [
+     "XCI1P",
+     "XCI1N"
+    ],
+    "Opamp1 (Fig. 8) 2-stage Miller + CMFB": [
+     "XOA1"
+    ],
+    "R2, R_a + mode sw. R_z1, R_z2": [
+     "XR12",
+     "XSWA"
+    ],
+    "C_i2 banks P / N 2 x 1.60 pF, 4 b": [
+     "XCI2P",
+     "XCI2N"
+    ],
+    "Opamp2 (Fig. 8) = Opamp1": [
+     "XOA2"
+    ],
+    "C_a1, C_a2, C_fbe (MIM)": [
+     "XCFF"
+    ],
+    "R3 R_DAC2": [
+     "XR3D"
+    ],
+    "C_i3 banks P / N 2 x 0.50 pF, 4 b": [
+     "XCI3P",
+     "XCI3N"
+    ],
+    "Opamp3 (Fig. 8) wide band": [
+     "XOA3"
+    ],
+    "TEQ comparator (Fig. 9) pre-amp + latch M1-M14 + SR latch": [
+     "XCMP"
+    ],
+    "CML delay line 5 inv + mux + drv + CML-to-CMOS": [
+     "XDL",
+     "XCNV"
+    ],
+    "VDAC2 P / N inverters x1, x2.7, x7.29": [
+     "XDA2P",
+     "XDA2N"
+    ],
+    "Retiming DFF x2": [
+     "XFFP",
+     "XFFN"
+    ],
+    "VDAC1 P / N inverters x1, x2.7, x7.29": [
+     "XDA1P",
+     "XDA1N"
+    ],
+    "Bias: VBP mirror, VBN diode": [
+     "XOAB",
+     "XBT"
+    ],
+    "Clock: CML amp + converter + drivers": [
+     "XCKB"
+    ],
+    "1:4 output interface": [
+     "XDES"
+    ]
+   }
+  },
+  {
+   "file": "paper_fig7_adc_core_schematic.png",
+   "kind": "paper_figure",
+   "cell": "adc",
+   "figure": "fig7_adc_core_schematic",
+   "title": "adc_prefasi2009: figure of the paper, adc core schematic",
+   "how_to_read": "A figure of the paper this design is taken from: the circuit as its authors drew it (signal path, loops, which block feeds which). Names are the paper's, not the netlist's; sizes and the exact connections are in the netlist.",
+   "size_px": [
+    2400,
+    1184
+   ]
+  },
+  {
+   "file": "paper_fig3_teq_block_diagram.png",
+   "kind": "paper_figure",
+   "cell": "adc",
+   "figure": "fig3_teq_block_diagram",
+   "title": "adc_prefasi2009: figure of the paper, teq block diagram",
+   "how_to_read": "A figure of the paper this design is taken from: the circuit as its authors drew it (signal path, loops, which block feeds which). Names are the paper's, not the netlist's; sizes and the exact connections are in the netlist.",
+   "size_px": [
+    1299,
+    693
+   ]
+  },
+  {
+   "file": "paper_fig1_multibit_vs_teq_concept.png",
+   "kind": "paper_figure",
+   "cell": "adc",
+   "figure": "fig1_multibit_vs_teq_concept",
+   "title": "adc_prefasi2009: figure of the paper, multibit vs teq concept",
+   "how_to_read": "A figure of the paper this design is taken from: the circuit as its authors drew it (signal path, loops, which block feeds which). Names are the paper's, not the netlist's; sizes and the exact connections are in the netlist.",
+   "size_px": [
+    1444,
+    924
+   ]
+  },
+  {
+   "file": "paper_fig2_reference_modulator.png",
+   "kind": "paper_figure",
+   "cell": "adc",
+   "figure": "fig2_reference_modulator",
+   "title": "adc_prefasi2009: figure of the paper, reference modulator",
+   "how_to_read": "A figure of the paper this design is taken from: the circuit as its authors drew it (signal path, loops, which block feeds which). Names are the paper's, not the netlist's; sizes and the exact connections are in the netlist.",
+   "size_px": [
+    2311,
+    962
+   ]
+  },
+  {
+   "file": "paper_fig4_modulator_with_teq.png",
+   "kind": "paper_figure",
+   "cell": "adc",
+   "figure": "fig4_modulator_with_teq",
+   "title": "adc_prefasi2009: figure of the paper, modulator with teq",
+   "how_to_read": "A figure of the paper this design is taken from: the circuit as its authors drew it (signal path, loops, which block feeds which). Names are the paper's, not the netlist's; sizes and the exact connections are in the netlist.",
+   "size_px": [
+    2311,
+    924
+   ]
+  },
+  {
+   "file": "paper_fig8_miller_opamp.png",
+   "kind": "paper_figure",
+   "cell": "adc",
+   "figure": "fig8_miller_opamp",
+   "title": "adc_prefasi2009: figure of the paper, miller opamp",
+   "how_to_read": "A figure of the paper this design is taken from: the circuit as its authors drew it (signal path, loops, which block feeds which). Names are the paper's, not the netlist's; sizes and the exact connections are in the netlist.",
+   "size_px": [
+    2400,
+    927
+   ]
+  },
+  {
+   "file": "paper_fig9_teq_comparator_vdac2.png",
+   "kind": "paper_figure",
+   "cell": "adc",
+   "figure": "fig9_teq_comparator_vdac2",
+   "title": "adc_prefasi2009: figure of the paper, teq comparator vdac2",
+   "how_to_read": "A figure of the paper this design is taken from: the circuit as its authors drew it (signal path, loops, which block feeds which). Names are the paper's, not the netlist's; sizes and the exact connections are in the netlist.",
+   "size_px": [
+    1733,
+    1309
+   ]
+  },
+  {
+   "file": "top_block_diagram.png",
+   "kind": "block_diagram",
+   "cell": "adc",
+   "title": "adc_prefasi2009: top-level block diagram (blocks, connections, signal flow)",
+   "how_to_read": "One box per block instance (name, cell, number of devices, role). An arrow is a net between two blocks and points from the driver to the reader; dashed arrows under the diagram are the feedback path. Orange = clock, red = sensitive, blue = bias, magenta = matched pair. Blocks are in columns in the order the signal passes them, left to right.",
+   "signal_flow": "XRIN/XR12/XCFF/XCI1P/XCI1N/XCI2P/XCI2N/XCI3P/XCI3N/XCFA/XCFB/XSWA/XOA1/XOA2/XOAB/XBT/XCKB -> XCMP/XFFP/XFFN/XDES -> XDL/XDA1P/XDA1N -> XCNV -> XDA2P/XDA2N -> XR3D -> XOA3",
+   "blocks": {
+    "XRIN": "res_in",
+    "XR12": "res_12",
+    "XR3D": "res_3",
+    "XCFF": "cap_ff",
+    "XCI1P": "cb_i1",
+    "XCI1N": "cb_i1",
+    "XCI2P": "cb_i2",
+    "XCI2N": "cb_i2",
+    "XCI3P": "cb_i3",
+    "XCI3N": "cb_i3",
+    "XCFA": "cb_f",
+    "XCFB": "cb_f",
+    "XSWA": "mode_sw",
+    "XOA1": "opamp12",
+    "XOA2": "opamp12",
+    "XOA3": "opamp3",
+    "XOAB": "oa_biasp",
+    "XCMP": "teq_comp",
+    "XDL": "cml_dline",
+    "XCNV": "cml2cmos",
+    "XDA2P": "vdac1b",
+    "XDA2N": "vdac1b",
+    "XBT": "cml_bias",
+    "XFFP": "dff_rt",
+    "XFFN": "dff_rt",
+    "XDA1P": "vdac1b",
+    "XDA1N": "vdac1b",
+    "XCKB": "clkbuf",
+    "XDES": "deser4"
+   },
+   "size_px": [
+    1572,
+    2400
+   ]
+  },
+  {
+   "file": "cap_ff.png",
+   "kind": "schematic",
+   "cell": "cap_ff",
+   "title": "adc_prefasi2009: schematic sheet of cell cap_ff",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    316
+   ]
+  },
+  {
+   "file": "cb_f.png",
+   "kind": "schematic",
+   "cell": "cb_f",
+   "title": "adc_prefasi2009: schematic sheet of cell cb_f",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2375,
+    1842
+   ]
+  },
+  {
+   "file": "cb_i1.png",
+   "kind": "schematic",
+   "cell": "cb_i1",
+   "title": "adc_prefasi2009: schematic sheet of cell cb_i1",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1990,
+    1507
+   ]
+  },
+  {
+   "file": "cb_i2.png",
+   "kind": "schematic",
+   "cell": "cb_i2",
+   "title": "adc_prefasi2009: schematic sheet of cell cb_i2",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1990,
+    1507
+   ]
+  },
+  {
+   "file": "cb_i3.png",
+   "kind": "schematic",
+   "cell": "cb_i3",
+   "title": "adc_prefasi2009: schematic sheet of cell cb_i3",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1990,
+    1507
+   ]
+  },
+  {
+   "file": "ck_amp.png",
+   "kind": "schematic",
+   "cell": "ck_amp",
+   "title": "adc_prefasi2009: schematic sheet of cell ck_amp",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1427,
+    1171
+   ]
+  },
+  {
+   "file": "ck_conv.png",
+   "kind": "schematic",
+   "cell": "ck_conv",
+   "title": "adc_prefasi2009: schematic sheet of cell ck_conv",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    732
+   ]
+  },
+  {
+   "file": "ck_drv.png",
+   "kind": "schematic",
+   "cell": "ck_drv",
+   "title": "adc_prefasi2009: schematic sheet of cell ck_drv",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1899,
+    916
+   ]
+  },
+  {
+   "file": "clkbuf.png",
+   "kind": "schematic",
+   "cell": "clkbuf",
+   "title": "adc_prefasi2009: schematic sheet of cell clkbuf",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1870,
+    743
+   ]
+  },
+  {
+   "file": "cml2cmos.png",
+   "kind": "schematic",
+   "cell": "cml2cmos",
+   "title": "adc_prefasi2009: schematic sheet of cell cml2cmos",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    732
+   ]
+  },
+  {
+   "file": "cml_bias.png",
+   "kind": "schematic",
+   "cell": "cml_bias",
+   "title": "adc_prefasi2009: schematic sheet of cell cml_bias",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1881,
+    460
+   ]
+  },
+  {
+   "file": "cml_ddrv.png",
+   "kind": "schematic",
+   "cell": "cml_ddrv",
+   "title": "adc_prefasi2009: schematic sheet of cell cml_ddrv",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1446,
+    1171
+   ]
+  },
+  {
+   "file": "cml_dinv.png",
+   "kind": "schematic",
+   "cell": "cml_dinv",
+   "title": "adc_prefasi2009: schematic sheet of cell cml_dinv",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    973
+   ]
+  },
+  {
+   "file": "cml_dline.png",
+   "kind": "schematic",
+   "cell": "cml_dline",
+   "title": "adc_prefasi2009: schematic sheet of cell cml_dline",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    1142
+   ]
+  },
+  {
+   "file": "cml_dmux.png",
+   "kind": "schematic",
+   "cell": "cml_dmux",
+   "title": "adc_prefasi2009: schematic sheet of cell cml_dmux",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    771
+   ]
+  },
+  {
+   "file": "deser4.png",
+   "kind": "schematic",
+   "cell": "deser4",
+   "title": "adc_prefasi2009: schematic sheet of cell deser4",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    968
+   ]
+  },
+  {
+   "file": "dff_rt.png",
+   "kind": "schematic",
+   "cell": "dff_rt",
+   "title": "adc_prefasi2009: schematic sheet of cell dff_rt",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    843
+   ]
+  },
+  {
+   "file": "dffn_d.png",
+   "kind": "schematic",
+   "cell": "dffn_d",
+   "title": "adc_prefasi2009: schematic sheet of cell dffn_d",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    843
+   ]
+  },
+  {
+   "file": "mode_sw.png",
+   "kind": "schematic",
+   "cell": "mode_sw",
+   "title": "adc_prefasi2009: schematic sheet of cell mode_sw",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    838
+   ]
+  },
+  {
+   "file": "oa_biasp.png",
+   "kind": "schematic",
+   "cell": "oa_biasp",
+   "title": "adc_prefasi2009: schematic sheet of cell oa_biasp",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1882,
+    899
+   ]
+  },
+  {
+   "file": "obuf_d.png",
+   "kind": "schematic",
+   "cell": "obuf_d",
+   "title": "adc_prefasi2009: schematic sheet of cell obuf_d",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1903,
+    916
+   ]
+  },
+  {
+   "file": "opamp12.png",
+   "kind": "schematic",
+   "cell": "opamp12",
+   "title": "adc_prefasi2009: schematic sheet of cell opamp12",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    460
+   ]
+  },
+  {
+   "file": "opamp3.png",
+   "kind": "schematic",
+   "cell": "opamp3",
+   "title": "adc_prefasi2009: schematic sheet of cell opamp3",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    460
+   ]
+  },
+  {
+   "file": "res_12.png",
+   "kind": "schematic",
+   "cell": "res_12",
+   "title": "adc_prefasi2009: schematic sheet of cell res_12",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    691
+   ]
+  },
+  {
+   "file": "res_3.png",
+   "kind": "schematic",
+   "cell": "res_3",
+   "title": "adc_prefasi2009: schematic sheet of cell res_3",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    425
+   ]
+  },
+  {
+   "file": "res_in.png",
+   "kind": "schematic",
+   "cell": "res_in",
+   "title": "adc_prefasi2009: schematic sheet of cell res_in",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    691
+   ]
+  },
+  {
+   "file": "teq_comp.png",
+   "kind": "schematic",
+   "cell": "teq_comp",
+   "title": "adc_prefasi2009: schematic sheet of cell teq_comp",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1880,
+    778
+   ]
+  },
+  {
+   "file": "teq_latch.png",
+   "kind": "schematic",
+   "cell": "teq_latch",
+   "title": "adc_prefasi2009: schematic sheet of cell teq_latch",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1890,
+    1133
+   ]
+  },
+  {
+   "file": "teq_preamp.png",
+   "kind": "schematic",
+   "cell": "teq_preamp",
+   "title": "adc_prefasi2009: schematic sheet of cell teq_preamp",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    973
+   ]
+  },
+  {
+   "file": "teq_sr.png",
+   "kind": "schematic",
+   "cell": "teq_sr",
+   "title": "adc_prefasi2009: schematic sheet of cell teq_sr",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    761
+   ]
+  },
+  {
+   "file": "vdac1b.png",
+   "kind": "schematic",
+   "cell": "vdac1b",
+   "title": "adc_prefasi2009: schematic sheet of cell vdac1b",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    835
+   ]
+  }
+ ]
+}

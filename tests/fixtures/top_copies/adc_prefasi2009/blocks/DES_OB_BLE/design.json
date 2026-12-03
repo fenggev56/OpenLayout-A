@@ -1,0 +1,753 @@
+{
+ "name": "adc_prefasi2009__DES_OB_BLE",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block DES_OB_BLE of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[obuf_d] Output buffer (two inverters) driving DO0..3 and LE to the pads.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: driver (MP0, MN0, MP1, MN1, cell obuf_d): Pad driver: at the pad edge. Place in the ADC: Output interface at the right / bottom edge next to the DO pads, farthest from X1 / X3; own VDDD branch.\n\nLabels given from outside for this block; they are part of the requirement:\n- DRV1 (group; XDES_BLE_MP0, XDES_BLE_MN0, XDES_BLE_MP1, XDES_BLE_MN1): matching: see the note; dummies: -; protection: -; routing: -; description: Pad driver: at the pad edge.\n- DRV1 (group; XDES_OB0_MP0, XDES_OB0_MN0, XDES_OB0_MP1, XDES_OB0_MN1): matching: see the note; dummies: -; protection: -; routing: -; description: Pad driver: at the pad edge.\n- DRV1 (group; XDES_OB1_MP0, XDES_OB1_MN0, XDES_OB1_MP1, XDES_OB1_MN1): matching: see the note; dummies: -; protection: -; routing: -; description: Pad driver: at the pad edge.\n- DRV1 (group; XDES_OB2_MP0, XDES_OB2_MN0, XDES_OB2_MP1, XDES_OB2_MN1): matching: see the note; dummies: -; protection: -; routing: -; description: Pad driver: at the pad edge.\n- DRV1 (group; XDES_OB3_MP0, XDES_OB3_MN0, XDES_OB3_MP1, XDES_OB3_MN1): matching: see the note; dummies: -; protection: -; routing: -; description: Pad driver: at the pad edge.",
+  "targets": {}
+ },
+ "pins": [
+  "VDDD",
+  "VSS",
+  "DES_J1",
+  "DES_R0",
+  "DES_R1",
+  "DES_R2",
+  "DES_R3",
+  "DO0",
+  "DO1",
+  "DO2",
+  "DO3",
+  "LE"
+ ],
+ "netlist": ".subckt adc_prefasi2009__DES_OB_BLE VDDD VSS DES_J1 DES_R0 DES_R1 DES_R2 DES_R3 DO0 DO1 DO2 DO3 LE\nXDES_OB0_MP0 DES_OB0_N0 DES_R0 VDDD VDDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXDES_OB0_MN0 DES_OB0_N0 DES_R0 VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDES_OB0_MP1 DO0 DES_OB0_N0 VDDD VDDD sky130_fd_pr__pfet_01v8 W=4 L=0.15 m=2\nXDES_OB0_MN1 DO0 DES_OB0_N0 VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=2\nXDES_OB1_MP0 DES_OB1_N0 DES_R1 VDDD VDDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXDES_OB1_MN0 DES_OB1_N0 DES_R1 VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDES_OB1_MP1 DO1 DES_OB1_N0 VDDD VDDD sky130_fd_pr__pfet_01v8 W=4 L=0.15 m=2\nXDES_OB1_MN1 DO1 DES_OB1_N0 VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=2\nXDES_OB2_MP0 DES_OB2_N0 DES_R2 VDDD VDDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXDES_OB2_MN0 DES_OB2_N0 DES_R2 VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDES_OB2_MP1 DO2 DES_OB2_N0 VDDD VDDD sky130_fd_pr__pfet_01v8 W=4 L=0.15 m=2\nXDES_OB2_MN1 DO2 DES_OB2_N0 VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=2\nXDES_OB3_MP0 DES_OB3_N0 DES_R3 VDDD VDDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXDES_OB3_MN0 DES_OB3_N0 DES_R3 VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDES_OB3_MP1 DO3 DES_OB3_N0 VDDD VDDD sky130_fd_pr__pfet_01v8 W=4 L=0.15 m=2\nXDES_OB3_MN1 DO3 DES_OB3_N0 VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=2\nXDES_BLE_MP0 DES_BLE_N0 DES_J1 VDDD VDDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXDES_BLE_MN0 DES_BLE_N0 DES_J1 VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDES_BLE_MP1 LE DES_BLE_N0 VDDD VDDD sky130_fd_pr__pfet_01v8 W=4 L=0.15 m=2\nXDES_BLE_MN1 LE DES_BLE_N0 VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=2\n.ends\n",
+ "devices": {
+  "XDES_OB0_MP0": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DES_OB0_N0",
+   "G": "DES_R0",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "OB0",
+    "MP0"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB0_MN0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DES_OB0_N0",
+   "G": "DES_R0",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "OB0",
+    "MN0"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB0_MP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DO0",
+   "G": "DES_OB0_N0",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "DES",
+    "OB0",
+    "MP1"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB0_MN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DO0",
+   "G": "DES_OB0_N0",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "DES",
+    "OB0",
+    "MN1"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB1_MP0": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DES_OB1_N0",
+   "G": "DES_R1",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "OB1",
+    "MP0"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB1_MN0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DES_OB1_N0",
+   "G": "DES_R1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "OB1",
+    "MN0"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB1_MP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DO1",
+   "G": "DES_OB1_N0",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "DES",
+    "OB1",
+    "MP1"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB1_MN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DO1",
+   "G": "DES_OB1_N0",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "DES",
+    "OB1",
+    "MN1"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB2_MP0": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DES_OB2_N0",
+   "G": "DES_R2",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "OB2",
+    "MP0"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB2_MN0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DES_OB2_N0",
+   "G": "DES_R2",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "OB2",
+    "MN0"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB2_MP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DO2",
+   "G": "DES_OB2_N0",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "DES",
+    "OB2",
+    "MP1"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB2_MN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DO2",
+   "G": "DES_OB2_N0",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "DES",
+    "OB2",
+    "MN1"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB3_MP0": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DES_OB3_N0",
+   "G": "DES_R3",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "OB3",
+    "MP0"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB3_MN0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DES_OB3_N0",
+   "G": "DES_R3",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "OB3",
+    "MN0"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB3_MP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DO3",
+   "G": "DES_OB3_N0",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "DES",
+    "OB3",
+    "MP1"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_OB3_MN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DO3",
+   "G": "DES_OB3_N0",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "DES",
+    "OB3",
+    "MN1"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_BLE_MP0": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DES_BLE_N0",
+   "G": "DES_J1",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "BLE",
+    "MP0"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_BLE_MN0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DES_BLE_N0",
+   "G": "DES_J1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "BLE",
+    "MN0"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_BLE_MP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "LE",
+   "G": "DES_BLE_N0",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "DES",
+    "BLE",
+    "MP1"
+   ],
+   "cell": "obuf_d"
+  },
+  "XDES_BLE_MN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "LE",
+   "G": "DES_BLE_N0",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "DES",
+    "BLE",
+    "MN1"
+   ],
+   "cell": "obuf_d"
+  }
+ },
+ "notes": {
+  "matching": [],
+  "matched_net_pairs": [],
+  "sensitive_nets": [],
+  "supply_nets": [
+   "VDDD",
+   "VSS"
+  ],
+  "bias_nets": [],
+  "noisy_nets": [],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "DRV1",
+    "kind": "group",
+    "devices": [
+     "XDES_BLE_MP0",
+     "XDES_BLE_MN0",
+     "XDES_BLE_MP1",
+     "XDES_BLE_MN1"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Pad driver: at the pad edge.",
+    "shield": false
+   },
+   {
+    "tag": "DRV1",
+    "kind": "group",
+    "devices": [
+     "XDES_OB0_MP0",
+     "XDES_OB0_MN0",
+     "XDES_OB0_MP1",
+     "XDES_OB0_MN1"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Pad driver: at the pad edge.",
+    "shield": false
+   },
+   {
+    "tag": "DRV1",
+    "kind": "group",
+    "devices": [
+     "XDES_OB1_MP0",
+     "XDES_OB1_MN0",
+     "XDES_OB1_MP1",
+     "XDES_OB1_MN1"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Pad driver: at the pad edge.",
+    "shield": false
+   },
+   {
+    "tag": "DRV1",
+    "kind": "group",
+    "devices": [
+     "XDES_OB2_MP0",
+     "XDES_OB2_MN0",
+     "XDES_OB2_MP1",
+     "XDES_OB2_MN1"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Pad driver: at the pad edge.",
+    "shield": false
+   },
+   {
+    "tag": "DRV1",
+    "kind": "group",
+    "devices": [
+     "XDES_OB3_MP0",
+     "XDES_OB3_MN0",
+     "XDES_OB3_MP1",
+     "XDES_OB3_MN1"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Pad driver: at the pad edge.",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "DES_OB0_N0": {
+   "connections": [
+    "XDES_OB0_MP0.D",
+    "XDES_OB0_MN0.D",
+    "XDES_OB0_MP1.G",
+    "XDES_OB0_MN1.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DES_R0": {
+   "connections": [
+    "XDES_OB0_MP0.G",
+    "XDES_OB0_MN0.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VDDD": {
+   "connections": [
+    "XDES_OB0_MP0.S",
+    "XDES_OB0_MP0.B",
+    "XDES_OB0_MP1.S",
+    "XDES_OB0_MP1.B",
+    "XDES_OB1_MP0.S",
+    "XDES_OB1_MP0.B",
+    "XDES_OB1_MP1.S",
+    "XDES_OB1_MP1.B",
+    "XDES_OB2_MP0.S",
+    "XDES_OB2_MP0.B",
+    "XDES_OB2_MP1.S",
+    "XDES_OB2_MP1.B",
+    "XDES_OB3_MP0.S",
+    "XDES_OB3_MP0.B",
+    "XDES_OB3_MP1.S",
+    "XDES_OB3_MP1.B",
+    "XDES_BLE_MP0.S",
+    "XDES_BLE_MP0.B",
+    "XDES_BLE_MP1.S",
+    "XDES_BLE_MP1.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VSS": {
+   "connections": [
+    "XDES_OB0_MN0.S",
+    "XDES_OB0_MN0.B",
+    "XDES_OB0_MN1.S",
+    "XDES_OB0_MN1.B",
+    "XDES_OB1_MN0.S",
+    "XDES_OB1_MN0.B",
+    "XDES_OB1_MN1.S",
+    "XDES_OB1_MN1.B",
+    "XDES_OB2_MN0.S",
+    "XDES_OB2_MN0.B",
+    "XDES_OB2_MN1.S",
+    "XDES_OB2_MN1.B",
+    "XDES_OB3_MN0.S",
+    "XDES_OB3_MN0.B",
+    "XDES_OB3_MN1.S",
+    "XDES_OB3_MN1.B",
+    "XDES_BLE_MN0.S",
+    "XDES_BLE_MN0.B",
+    "XDES_BLE_MN1.S",
+    "XDES_BLE_MN1.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DO0": {
+   "connections": [
+    "XDES_OB0_MP1.D",
+    "XDES_OB0_MN1.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Output pads DO0..3 / LE: right edge. | To the pad: wide, short. | Output pads DO0..3 / LE: right edge. | Output pads DO0..3 / LE: right edge."
+  },
+  "DES_OB1_N0": {
+   "connections": [
+    "XDES_OB1_MP0.D",
+    "XDES_OB1_MN0.D",
+    "XDES_OB1_MP1.G",
+    "XDES_OB1_MN1.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DES_R1": {
+   "connections": [
+    "XDES_OB1_MP0.G",
+    "XDES_OB1_MN0.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DO1": {
+   "connections": [
+    "XDES_OB1_MP1.D",
+    "XDES_OB1_MN1.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "To the pad: wide, short. | To the pad: wide, short. | To the pad: wide, short."
+  },
+  "DES_OB2_N0": {
+   "connections": [
+    "XDES_OB2_MP0.D",
+    "XDES_OB2_MN0.D",
+    "XDES_OB2_MP1.G",
+    "XDES_OB2_MN1.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DES_R2": {
+   "connections": [
+    "XDES_OB2_MP0.G",
+    "XDES_OB2_MN0.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DO2": {
+   "connections": [
+    "XDES_OB2_MP1.D",
+    "XDES_OB2_MN1.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "To the pad: wide, short. | To the pad: wide, short. | To the pad: wide, short."
+  },
+  "DES_OB3_N0": {
+   "connections": [
+    "XDES_OB3_MP0.D",
+    "XDES_OB3_MN0.D",
+    "XDES_OB3_MP1.G",
+    "XDES_OB3_MN1.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DES_R3": {
+   "connections": [
+    "XDES_OB3_MP0.G",
+    "XDES_OB3_MN0.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DO3": {
+   "connections": [
+    "XDES_OB3_MP1.D",
+    "XDES_OB3_MN1.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "To the pad: wide, short. | To the pad: wide, short. | To the pad: wide, short."
+  },
+  "DES_BLE_N0": {
+   "connections": [
+    "XDES_BLE_MP0.D",
+    "XDES_BLE_MN0.D",
+    "XDES_BLE_MP1.G",
+    "XDES_BLE_MN1.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DES_J1": {
+   "connections": [
+    "XDES_BLE_MP0.G",
+    "XDES_BLE_MN0.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "LE": {
+   "connections": [
+    "XDES_BLE_MP1.D",
+    "XDES_BLE_MN1.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Load enable / word clock. | CLK / CKB / LE: digital clock, minimum width, inside the interface. | CLK / CKB / LE: digital clock, minimum width, inside the interface. | CLK / CKB / LE: digital clock, minimum width, inside the interface. | CLK / CKB / LE: digital clock, minimum width, inside the interface. | To the pad: wide, short. | Load enable / word clock. | Load enable / word clock."
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "DES_OB_BLE",
+  "kind": "group",
+  "cell": null,
+  "floorplan_tag": "F13",
+  "instances": [
+   "DES_OB_BLE"
+  ]
+ },
+ "images": [
+  {
+   "file": "obuf_d.png",
+   "kind": "schematic",
+   "cell": "obuf_d",
+   "title": "adc_prefasi2009: schematic sheet of cell obuf_d",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1903,
+    916
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/obuf_d.png"
+  },
+  {
+   "file": "deser4.png",
+   "kind": "schematic",
+   "cell": "deser4",
+   "title": "adc_prefasi2009: schematic sheet of cell deser4",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    968
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/deser4.png"
+  }
+ ]
+}

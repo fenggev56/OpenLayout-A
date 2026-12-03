@@ -1,0 +1,772 @@
+{
+ "name": "adc_prefasi2009__res_12",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block res_12 of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[res_12] Second-integrator input resistors R2 (2 x 16 kohm, O1 -> X2, cross-coupled), resonator feedback R_a (2 x 13 kohm incl. the mode switch, O2 -> RA -> X1) and the stabilising-zero resistors R_z1 / R_z2 (506 / 499 ohm, 6 parallel strips each) in series with C_i1 / C_i2.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: matched_res (RAP, RAN, cell res_12): R_a sets the NTF notch (7.0 MHz, HB only). P / N equal; place the RA strips between OA2 and OA1 with their RA ends at the mode switch next to X1, so the long wire is on the low-impedance O2 side. | matched_res (R2P, R2N, cell res_12): Integrator-2 gain c2 = 1 / (R2 C_i2): P / N equal for symmetric integrator gains. | matched_res (RZ1Pp1, RZ1Pp2, RZ1Pp3, RZ1Pp4, RZ1Pp5, RZ1Pp6, RZ1Np1, RZ1Np2, RZ1Np3, RZ1Np4, RZ1Np5, RZ1Np6, cell res_12): R_z1 (6 strips of 2.2 um per side) in series with C_i1: zero at 200 MHz that stabilises the loop. Interdigitate the 12 strips; keep the Z1 ends next to the C_i1 bank switch side (B) and the O1 ends next to OA1 output. | matched_res (RZ2Pp1, RZ2Pp2, RZ2Pp3, RZ2Pp4, RZ2Pp5, RZ2Pp6, RZ2Np1, RZ2Np2, RZ2Np3, RZ2Np4, RZ2Np5, RZ2Np6, cell res_12): R_z2 (6 strips of 2.15 um per side) in series with C_i2, same rules as MR3. Guard rings wanted: p+ substrate ring to VSS: Resistors on the X1 / X2 virtual grounds: quiet substrate. Place in the ADC: R2 / R_a / R_z column between OA1 and OA2.\n\nLabels given from outside for this block; they are part of the requirement:\n- MR1 (group; XRAP, XRAN): matching: see the note; dummies: -; protection: -; routing: -; description: R_a sets the NTF notch (7.0 MHz, HB only). P / N equal; place the RA strips between OA2 and OA1 with their RA ends at the mode switch next to X1, so the long wire is on the low-impedance O2 side.\n- MR2 (group; XR2P, XR2N): matching: see the note; dummies: -; protection: -; routing: -; description: Integrator-2 gain c2 = 1 / (R2 C_i2): P / N equal for symmetric integrator gains.\n- MR3 (group; XRZ1Pp1, XRZ1Pp2, XRZ1Pp3, XRZ1Pp4, XRZ1Pp5, XRZ1Pp6, XRZ1Np1, XRZ1Np2, XRZ1Np3, XRZ1Np4, XRZ1Np5, XRZ1Np6): matching: see the note; dummies: -; protection: -; routing: -; description: R_z1 (6 strips of 2.2 um per side) in series with C_i1: zero at 200 MHz that stabilises the loop. Interdigitate the 12 strips; keep the Z1 ends next to the C_i1 bank switch side (B) and the O1 ends next to OA1 output.\n- MR4 (group; XRZ2Pp1, XRZ2Pp2, XRZ2Pp3, XRZ2Pp4, XRZ2Pp5, XRZ2Pp6, XRZ2Np1, XRZ2Np2, XRZ2Np3, XRZ2Np4, XRZ2Np5, XRZ2Np6): matching: see the note; dummies: -; protection: -; routing: -; description: R_z2 (6 strips of 2.15 um per side) in series with C_i2, same rules as MR3.",
+  "targets": {}
+ },
+ "pins": [
+  "VSS",
+  "O1N",
+  "O1P",
+  "O2N",
+  "O2P",
+  "RAN",
+  "RAP",
+  "X2N",
+  "X2P",
+  "Z1N",
+  "Z1P",
+  "Z2N",
+  "Z2P"
+ ],
+ "netlist": ".subckt adc_prefasi2009__res_12 VSS O1N O1P O2N O2P RAN RAP X2N X2P Z1N Z1P Z2N Z2P\nXRAN O2N RAN VSS sky130_fd_pr__res_high_po_0p35 L=10.67 mult=1 m=1\nXRAP O2P RAP VSS sky130_fd_pr__res_high_po_0p35 L=10.67 mult=1 m=1\nXR2N O1P X2N VSS sky130_fd_pr__res_high_po_0p35 L=13.93 mult=1 m=1\nXR2P O1N X2P VSS sky130_fd_pr__res_high_po_0p35 L=13.93 mult=1 m=1\nXRZ1Pp1 Z1P O1P VSS sky130_fd_pr__res_high_po_0p35 L=2.2 mult=1 m=1\nXRZ1Pp2 Z1P O1P VSS sky130_fd_pr__res_high_po_0p35 L=2.2 mult=1 m=1\nXRZ1Pp3 Z1P O1P VSS sky130_fd_pr__res_high_po_0p35 L=2.2 mult=1 m=1\nXRZ1Pp4 Z1P O1P VSS sky130_fd_pr__res_high_po_0p35 L=2.2 mult=1 m=1\nXRZ1Pp5 Z1P O1P VSS sky130_fd_pr__res_high_po_0p35 L=2.2 mult=1 m=1\nXRZ1Pp6 Z1P O1P VSS sky130_fd_pr__res_high_po_0p35 L=2.2 mult=1 m=1\nXRZ1Np1 Z1N O1N VSS sky130_fd_pr__res_high_po_0p35 L=2.2 mult=1 m=1\nXRZ1Np2 Z1N O1N VSS sky130_fd_pr__res_high_po_0p35 L=2.2 mult=1 m=1\nXRZ1Np3 Z1N O1N VSS sky130_fd_pr__res_high_po_0p35 L=2.2 mult=1 m=1\nXRZ1Np4 Z1N O1N VSS sky130_fd_pr__res_high_po_0p35 L=2.2 mult=1 m=1\nXRZ1Np5 Z1N O1N VSS sky130_fd_pr__res_high_po_0p35 L=2.2 mult=1 m=1\nXRZ1Np6 Z1N O1N VSS sky130_fd_pr__res_high_po_0p35 L=2.2 mult=1 m=1\nXRZ2Pp1 Z2P O2P VSS sky130_fd_pr__res_high_po_0p35 L=2.15 mult=1 m=1\nXRZ2Pp2 Z2P O2P VSS sky130_fd_pr__res_high_po_0p35 L=2.15 mult=1 m=1\nXRZ2Pp3 Z2P O2P VSS sky130_fd_pr__res_high_po_0p35 L=2.15 mult=1 m=1\nXRZ2Pp4 Z2P O2P VSS sky130_fd_pr__res_high_po_0p35 L=2.15 mult=1 m=1\nXRZ2Pp5 Z2P O2P VSS sky130_fd_pr__res_high_po_0p35 L=2.15 mult=1 m=1\nXRZ2Pp6 Z2P O2P VSS sky130_fd_pr__res_high_po_0p35 L=2.15 mult=1 m=1\nXRZ2Np1 Z2N O2N VSS sky130_fd_pr__res_high_po_0p35 L=2.15 mult=1 m=1\nXRZ2Np2 Z2N O2N VSS sky130_fd_pr__res_high_po_0p35 L=2.15 mult=1 m=1\nXRZ2Np3 Z2N O2N VSS sky130_fd_pr__res_high_po_0p35 L=2.15 mult=1 m=1\nXRZ2Np4 Z2N O2N VSS sky130_fd_pr__res_high_po_0p35 L=2.15 mult=1 m=1\nXRZ2Np5 Z2N O2N VSS sky130_fd_pr__res_high_po_0p35 L=2.15 mult=1 m=1\nXRZ2Np6 Z2N O2N VSS sky130_fd_pr__res_high_po_0p35 L=2.15 mult=1 m=1\n.ends\n",
+ "devices": {
+  "XRAN": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "O2N",
+   "B_": "RAN",
+   "SUB": "VSS",
+   "l": 10.67,
+   "m": 1,
+   "path": [
+    "R12",
+    "RAN"
+   ],
+   "cell": "res_12"
+  },
+  "XRAP": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "O2P",
+   "B_": "RAP",
+   "SUB": "VSS",
+   "l": 10.67,
+   "m": 1,
+   "path": [
+    "R12",
+    "RAP"
+   ],
+   "cell": "res_12"
+  },
+  "XR2N": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "O1P",
+   "B_": "X2N",
+   "SUB": "VSS",
+   "l": 13.93,
+   "m": 1,
+   "path": [
+    "R12",
+    "R2N"
+   ],
+   "cell": "res_12"
+  },
+  "XR2P": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "O1N",
+   "B_": "X2P",
+   "SUB": "VSS",
+   "l": 13.93,
+   "m": 1,
+   "path": [
+    "R12",
+    "R2P"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ1Pp1": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z1P",
+   "B_": "O1P",
+   "SUB": "VSS",
+   "l": 2.2,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ1Pp1"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ1Pp2": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z1P",
+   "B_": "O1P",
+   "SUB": "VSS",
+   "l": 2.2,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ1Pp2"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ1Pp3": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z1P",
+   "B_": "O1P",
+   "SUB": "VSS",
+   "l": 2.2,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ1Pp3"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ1Pp4": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z1P",
+   "B_": "O1P",
+   "SUB": "VSS",
+   "l": 2.2,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ1Pp4"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ1Pp5": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z1P",
+   "B_": "O1P",
+   "SUB": "VSS",
+   "l": 2.2,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ1Pp5"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ1Pp6": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z1P",
+   "B_": "O1P",
+   "SUB": "VSS",
+   "l": 2.2,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ1Pp6"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ1Np1": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z1N",
+   "B_": "O1N",
+   "SUB": "VSS",
+   "l": 2.2,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ1Np1"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ1Np2": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z1N",
+   "B_": "O1N",
+   "SUB": "VSS",
+   "l": 2.2,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ1Np2"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ1Np3": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z1N",
+   "B_": "O1N",
+   "SUB": "VSS",
+   "l": 2.2,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ1Np3"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ1Np4": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z1N",
+   "B_": "O1N",
+   "SUB": "VSS",
+   "l": 2.2,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ1Np4"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ1Np5": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z1N",
+   "B_": "O1N",
+   "SUB": "VSS",
+   "l": 2.2,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ1Np5"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ1Np6": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z1N",
+   "B_": "O1N",
+   "SUB": "VSS",
+   "l": 2.2,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ1Np6"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ2Pp1": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z2P",
+   "B_": "O2P",
+   "SUB": "VSS",
+   "l": 2.15,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ2Pp1"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ2Pp2": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z2P",
+   "B_": "O2P",
+   "SUB": "VSS",
+   "l": 2.15,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ2Pp2"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ2Pp3": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z2P",
+   "B_": "O2P",
+   "SUB": "VSS",
+   "l": 2.15,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ2Pp3"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ2Pp4": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z2P",
+   "B_": "O2P",
+   "SUB": "VSS",
+   "l": 2.15,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ2Pp4"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ2Pp5": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z2P",
+   "B_": "O2P",
+   "SUB": "VSS",
+   "l": 2.15,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ2Pp5"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ2Pp6": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z2P",
+   "B_": "O2P",
+   "SUB": "VSS",
+   "l": 2.15,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ2Pp6"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ2Np1": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z2N",
+   "B_": "O2N",
+   "SUB": "VSS",
+   "l": 2.15,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ2Np1"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ2Np2": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z2N",
+   "B_": "O2N",
+   "SUB": "VSS",
+   "l": 2.15,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ2Np2"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ2Np3": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z2N",
+   "B_": "O2N",
+   "SUB": "VSS",
+   "l": 2.15,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ2Np3"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ2Np4": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z2N",
+   "B_": "O2N",
+   "SUB": "VSS",
+   "l": 2.15,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ2Np4"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ2Np5": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z2N",
+   "B_": "O2N",
+   "SUB": "VSS",
+   "l": 2.15,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ2Np5"
+   ],
+   "cell": "res_12"
+  },
+  "XRZ2Np6": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z2N",
+   "B_": "O2N",
+   "SUB": "VSS",
+   "l": 2.15,
+   "m": 1,
+   "path": [
+    "R12",
+    "RZ2Np6"
+   ],
+   "cell": "res_12"
+  }
+ },
+ "notes": {
+  "matching": [],
+  "matched_net_pairs": [
+   [
+    "O1N",
+    "O1P"
+   ],
+   [
+    "X2N",
+    "X2P"
+   ],
+   [
+    "O2N",
+    "O2P"
+   ]
+  ],
+  "sensitive_nets": [
+   "RAN",
+   "RAP",
+   "X2N",
+   "X2P"
+  ],
+  "supply_nets": [
+   "VSS"
+  ],
+  "bias_nets": [],
+  "noisy_nets": [],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "MR1",
+    "kind": "group",
+    "devices": [
+     "XRAP",
+     "XRAN"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: R_a sets the NTF notch (7.0 MHz, HB only). P / N equal; place the RA strips between OA2 and OA1 with their RA ends at the mode switch next to X1, so the long wire is on the low-impedance O2 side.",
+    "shield": false
+   },
+   {
+    "tag": "MR2",
+    "kind": "group",
+    "devices": [
+     "XR2P",
+     "XR2N"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Integrator-2 gain c2 = 1 / (R2 C_i2): P / N equal for symmetric integrator gains.",
+    "shield": false
+   },
+   {
+    "tag": "MR3",
+    "kind": "group",
+    "devices": [
+     "XRZ1Pp1",
+     "XRZ1Pp2",
+     "XRZ1Pp3",
+     "XRZ1Pp4",
+     "XRZ1Pp5",
+     "XRZ1Pp6",
+     "XRZ1Np1",
+     "XRZ1Np2",
+     "XRZ1Np3",
+     "XRZ1Np4",
+     "XRZ1Np5",
+     "XRZ1Np6"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: R_z1 (6 strips of 2.2 um per side) in series with C_i1: zero at 200 MHz that stabilises the loop. Interdigitate the 12 strips; keep the Z1 ends next to the C_i1 bank switch side (B) and the O1 ends next to OA1 output.",
+    "shield": false
+   },
+   {
+    "tag": "MR4",
+    "kind": "group",
+    "devices": [
+     "XRZ2Pp1",
+     "XRZ2Pp2",
+     "XRZ2Pp3",
+     "XRZ2Pp4",
+     "XRZ2Pp5",
+     "XRZ2Pp6",
+     "XRZ2Np1",
+     "XRZ2Np2",
+     "XRZ2Np3",
+     "XRZ2Np4",
+     "XRZ2Np5",
+     "XRZ2Np6"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: R_z2 (6 strips of 2.15 um per side) in series with C_i2, same rules as MR3.",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "O2N": {
+   "connections": [
+    "XRAN.A",
+    "XRZ2Np1.B",
+    "XRZ2Np2.B",
+    "XRZ2Np3.B",
+    "XRZ2Np4.B",
+    "XRZ2Np5.B",
+    "XRZ2Np6.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "O2P"
+  },
+  "RAN": {
+   "connections": [
+    "XRAN.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "sensitive",
+   "designer_rule": "Mirror of RAP. | Mirror of RAP. | R_a end (top-level RAN): short stub to the RA strip. | Mirror of RAP. | Mirror of RAP."
+  },
+  "VSS": {
+   "connections": [
+    "XRAN.SUB",
+    "XRAP.SUB",
+    "XR2N.SUB",
+    "XR2P.SUB",
+    "XRZ1Pp1.SUB",
+    "XRZ1Pp2.SUB",
+    "XRZ1Pp3.SUB",
+    "XRZ1Pp4.SUB",
+    "XRZ1Pp5.SUB",
+    "XRZ1Pp6.SUB",
+    "XRZ1Np1.SUB",
+    "XRZ1Np2.SUB",
+    "XRZ1Np3.SUB",
+    "XRZ1Np4.SUB",
+    "XRZ1Np5.SUB",
+    "XRZ1Np6.SUB",
+    "XRZ2Pp1.SUB",
+    "XRZ2Pp2.SUB",
+    "XRZ2Pp3.SUB",
+    "XRZ2Pp4.SUB",
+    "XRZ2Pp5.SUB",
+    "XRZ2Pp6.SUB",
+    "XRZ2Np1.SUB",
+    "XRZ2Np2.SUB",
+    "XRZ2Np3.SUB",
+    "XRZ2Np4.SUB",
+    "XRZ2Np5.SUB",
+    "XRZ2Np6.SUB"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "O2P": {
+   "connections": [
+    "XRAP.A",
+    "XRZ2Pp1.B",
+    "XRZ2Pp2.B",
+    "XRZ2Pp3.B",
+    "XRZ2Pp4.B",
+    "XRZ2Pp5.B",
+    "XRZ2Pp6.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "O2N"
+  },
+  "RAP": {
+   "connections": [
+    "XRAP.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "sensitive",
+   "designer_rule": "R_a -> mode switch: few-um stub at X1. | R_a end at the mode switch: electrically an extension of X1 (switch on in HB). Stub of a few um only, switch placed at the X1 end; shielded like X1. | R_a end (top-level RAP): mirror of AP. | R_a -> mode switch: few-um stub at X1. | R_a -> mode switch: few-um stub at X1."
+  },
+  "O1P": {
+   "connections": [
+    "XR2N.A",
+    "XRZ1Pp1.B",
+    "XRZ1Pp2.B",
+    "XRZ1Pp3.B",
+    "XRZ1Pp4.B",
+    "XRZ1Pp5.B",
+    "XRZ1Pp6.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "O1N"
+  },
+  "X2N": {
+   "connections": [
+    "XR2N.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "X2P",
+   "designer_class": "sensitive",
+   "designer_rule": "Mirror of X2P. | Mirror of X2P. | Top plates (c0, capm) of all units = the virtual ground X of the integrator: met4 grid inside the array, one short exit straight to the op-amp input; VSS shield ring; nothing switching above or beside it. | Mirror of INP. | Mirror of X2P. | Mirror of X2P."
+  },
+  "O1N": {
+   "connections": [
+    "XR2P.A",
+    "XRZ1Np1.B",
+    "XRZ1Np2.B",
+    "XRZ1Np3.B",
+    "XRZ1Np4.B",
+    "XRZ1Np5.B",
+    "XRZ1Np6.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "O1P"
+  },
+  "X2P": {
+   "connections": [
+    "XR2P.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "X2N",
+   "designer_class": "sensitive",
+   "designer_rule": "Opamp2 virtual ground: R2, C_i2 top plates, OA2 gate; shielded, equal to X2N. | Virtual ground of Opamp2: short from R2P to OA2 input and the C_i2 top plates, VSS-shielded, equal to X2N. | Top plates (c0, capm) of all units = the virtual ground X of the integrator: met4 grid inside the array, one short exit straight to the op-amp input; VSS shield ring; nothing switching above or beside it. | Virtual ground (X1P / X2P / X3P): gate wire to the M3 fingers short and equal to INN, VSS shield both sides, no crossing of OUT / clock / DAC lines. | Opamp2 virtual ground: R2, C_i2 top plates, OA2 gate; shielded, equal to X2N. | Opamp2 virtual ground: R2, C_i2 top plates, OA2 gate; shielded, equal to X2N."
+  },
+  "Z1P": {
+   "connections": [
+    "XRZ1Pp1.A",
+    "XRZ1Pp2.A",
+    "XRZ1Pp3.A",
+    "XRZ1Pp4.A",
+    "XRZ1Pp5.A",
+    "XRZ1Pp6.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "Z1N": {
+   "connections": [
+    "XRZ1Np1.A",
+    "XRZ1Np2.A",
+    "XRZ1Np3.A",
+    "XRZ1Np4.A",
+    "XRZ1Np5.A",
+    "XRZ1Np6.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "Z2P": {
+   "connections": [
+    "XRZ2Pp1.A",
+    "XRZ2Pp2.A",
+    "XRZ2Pp3.A",
+    "XRZ2Pp4.A",
+    "XRZ2Pp5.A",
+    "XRZ2Pp6.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "Z2N": {
+   "connections": [
+    "XRZ2Np1.A",
+    "XRZ2Np2.A",
+    "XRZ2Np3.A",
+    "XRZ2Np4.A",
+    "XRZ2Np5.A",
+    "XRZ2Np6.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "res_12",
+  "kind": "cell",
+  "cell": "res_12",
+  "floorplan_tag": "F4",
+  "instances": [
+   "R12"
+  ]
+ },
+ "images": [
+  {
+   "file": "res_12.png",
+   "kind": "schematic",
+   "cell": "res_12",
+   "title": "adc_prefasi2009: schematic sheet of cell res_12",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    691
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/res_12.png"
+  }
+ ]
+}

@@ -1,0 +1,1436 @@
+{
+ "name": "adc_prefasi2009__teq_comp",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block teq_comp of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[teq_latch] Clocked regenerative latch (paper Fig. 9, M1 - M14): input NMOS M1 / M2 gated by M3 / M4, cross-coupled NMOS M5 / M6 and PMOS M8 / M9, a second cross-coupled NMOS pair M12 / M13 with clocked tail M14, reset PMOS M7 / M10 and the always-on equaliser M11 between Y1 and Y2. VDDD, all L = 0.15 (mixed-signal, not plain digital). [teq_preamp] Comparator pre-amplifier: two resistively loaded NMOS low-Vt differential stages (gain 15.9, -3 dB 1.42 GHz) on VDDA between Opamp3 output and the latch; isolates the filter from the latch kickback. [teq_sr] SR latch after the comparator latch: input inverters (SB -> S, RB -> R) and two cross-coupled NOR gates (Q = NOR(R, QB), QB = NOR(S, Q)); holds Q / QB for the delay line and the retiming flip-flops.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: diff_pair (M1, M2, cell teq_latch): Input devices (gates = pre-amp outputs). Single 2 um fingers: mirror pair about the latch axis. | matched_switch (M4, M3, cell teq_latch): Clock-gated series devices: equal CLK wire and diffusion sharing with M1 / M2. | cross_coupled (M6, M5, cell teq_latch): NMOS regenerative pair (sources Y1 / Y2): any C or Vt asymmetry is offset and slows the decision. Cross wires drawn symmetric (one crossing each). | cross_coupled (M8, M9, cell teq_latch): PMOS regenerative pair on VDDD. | cross_coupled (M12, M13, cell teq_latch): Second NMOS cross pair with clocked tail M14 (speeds up the regeneration). | matched_switch (M7, M10, cell teq_latch): Reset PMOS: equal CLK load on both outputs. | sensitive_device (M11, M14, cell teq_latch): On the symmetry axis: M11 (equaliser Y1 - Y2, gate VSS) with equal diffusion to both sides; M14 (clocked tail) centred under M12 / M13. | diff_pair (MA0, MB0, cell teq_preamp): First-stage pair (2 fingers 4 / 0.15 each): dominant comparator offset (sigma 9.9 mV, shaped by two integrators: 30 mV costs nothing) and noise; common centroid anyway, it is free. | diff_pair (MA1, MB1, cell teq_preamp): Second-stage pair (gates cross-connected: P0 -> MA1, N0 -> MB1). | matched_bias (MT0, MT1, cell teq_preamp): Tails on VBN (4 fingers each), one row with the pairs. | matched_res (RA0, RB0, cell teq_preamp): First-stage loads: mismatch = offset; adjacent strips. | matched_res (RA1, RB1, cell teq_preamp): Second-stage loads. | matched_pair (MP1, MP2, MN1, MN2, MP3, MP4, MN3, MN4, cell teq_sr): The two NOR halves (MP1 MP2 MN1 MN2 -> Q, MP3 MP4 MN3 MN4 -> QB) identical and mirrored: Q / QB edges must be symmetric for the delay line and DAC1 (rise / fall skew = HD2). | matched_pair (MPS, MNS, MPR, MNR, cell teq_sr): Input inverters: equal load on LN / LP (latch outputs). Guard rings wanted: p+ ring to VSS inside, n-well ring to VDDD outside (double ring): Clocked at 816 MHz on VDDD: keeps its supply / substrate kicks from the pre-amp and OA3. | p+ ring to VSS, n-well ring to VDDA: Pre-amp on VDDA next to OA3; separated from the clocked latch (VDDD) by the ring. Place in the ADC: Comparator right of OA3 (pre-amp at the OA3 side, latch towards the delay line), own double ring.\n\nLabels given from outside for this block; they are part of the requirement:\n- DP1 (diff_pair; XPRE_MA0, XPRE_MB0): matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: First-stage pair (2 fingers 4 / 0.15 each): dominant comparator offset (sigma 9.9 mV, shaped by two integrators: 30 mV costs nothing) and noise; common centroid anyway, it is free.\n- DP2 (diff_pair; XPRE_MA1, XPRE_MB1): matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: Second-stage pair (gates cross-connected: P0 -> MA1, N0 -> MB1).\n- MB1 (matched_bias; XPRE_MT0, XPRE_MT1): matching: match: unit devices interdigitated; dummies: dummy finger at both ends; protection: guard ring; away from switching blocks; routing: bias net short and shielded by distance; sources on one strap; description: Tails on VBN (4 fingers each), one row with the pairs.\n- MR1 (group; XPRE_RA0, XPRE_RB0): matching: see the note; dummies: -; protection: -; routing: -; description: First-stage loads: mismatch = offset; adjacent strips.\n- MR2 (group; XPRE_RA1, XPRE_RB1): matching: see the note; dummies: -; protection: -; routing: -; description: Second-stage loads.\n- DP1 (diff_pair; XLAT_M1, XLAT_M2): matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: Input devices (gates = pre-amp outputs). Single 2 um fingers: mirror pair about the latch axis.\n- SW1 (matched_switch; XLAT_M4, XLAT_M3): matching: match: identical units, interdigitated or mirrored about the output node; dummies: dummy finger at both ends; protection: shared guard ring; routing: control signals as an equal-length pair; the switched node short; description: Clock-gated series devices: equal CLK wire and diffusion sharing with M1 / M2.\n- XC1 (cross_coupled; XLAT_M6, XLAT_M5): matching: match: identical units mirrored about the centre line, or interdigitated; dummies: dummy finger at both ends; protection: shared guard ring; routing: the two cross connections equal in length and layers; they are the regenerative nodes: short; description: NMOS regenerative pair (sources Y1 / Y2): any C or Vt asymmetry is offset and slows the decision. Cross wires drawn symmetric (one crossing each).\n- XC2 (cross_coupled; XLAT_M8, XLAT_M9): matching: match: identical units mirrored about the centre line, or interdigitated; dummies: dummy finger at both ends; protection: shared guard ring; routing: the two cross connections equal in length and layers; they are the regenerative nodes: short; description: PMOS regenerative pair on VDDD.\n- XC3 (cross_coupled; XLAT_M12, XLAT_M13): matching: match: identical units mirrored about the centre line, or interdigitated; dummies: dummy finger at both ends; protection: shared guard ring; routing: the two cross connections equal in length and layers; they are the regenerative nodes: short; description: Second NMOS cross pair with clocked tail M14 (speeds up the regeneration).\n- RS1 (matched_switch; XLAT_M7, XLAT_M10): matching: match: identical units, interdigitated or mirrored about the output node; dummies: dummy finger at both ends; protection: shared guard ring; routing: control signals as an equal-length pair; the switched node short; description: Reset PMOS: equal CLK load on both outputs.\n- CK1 (sensitive_device; XLAT_M11, XLAT_M14): matching: no matching partner; dummies: dummy at both ends when it sits in a row with others; protection: own guard ring; routing: short gate and drain wires, away from clocks and the supply of digital blocks; description: On the symmetry axis: M11 (equaliser Y1 - Y2, gate VSS) with equal diffusion to both sides; M14 (clocked tail) centred under M12 / M13.\n- MH1 (matched_pair; XSR_MP1, XSR_MP2, XSR_MN1, XSR_MN2, XSR_MP3, XSR_MP4, XSR_MN3, XSR_MN4): matching: match: identical units side by side (mirrored) or interdigitated, same orientation; dummies: dummy finger at both ends; protection: shared guard ring; routing: equal wire length, layers and neighbours to both; description: The two NOR halves (MP1 MP2 MN1 MN2 -> Q, MP3 MP4 MN3 MN4 -> QB) identical and mirrored: Q / QB edges must be symmetric for the delay line and DAC1 (rise / fall skew = HD2).\n- MH2 (matched_pair; XSR_MPS, XSR_MNS, XSR_MPR, XSR_MNR): matching: match: identical units side by side (mirrored) or interdigitated, same orientation; dummies: dummy finger at both ends; protection: shared guard ring; routing: equal wire length, layers and neighbours to both; description: Input inverters: equal load on LN / LP (latch outputs).",
+  "targets": {}
+ },
+ "pins": [
+  "VDDA",
+  "VDDD",
+  "VSS",
+  "CLK",
+  "INN",
+  "INP",
+  "Q",
+  "QB",
+  "VBN"
+ ],
+ "netlist": ".subckt adc_prefasi2009__teq_comp VDDA VDDD VSS CLK INN INP Q QB VBN\nXPRE_MT0 PRE_S0 VBN VSS VSS sky130_fd_pr__nfet_01v8 W=4 L=0.5 m=4\nXPRE_MA0 PRE_N0 INP PRE_S0 VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=2\nXPRE_MB0 PRE_P0 INN PRE_S0 VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=2\nXPRE_RA0 VDDA PRE_N0 VSS sky130_fd_pr__res_high_po_0p35 L=4.88 mult=1 m=1\nXPRE_RB0 VDDA PRE_P0 VSS sky130_fd_pr__res_high_po_0p35 L=4.88 mult=1 m=1\nXPRE_MT1 PRE_S1 VBN VSS VSS sky130_fd_pr__nfet_01v8 W=4 L=0.5 m=4\nXPRE_MA1 AN PRE_P0 PRE_S1 VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=2\nXPRE_MB1 AP PRE_N0 PRE_S1 VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=2\nXPRE_RA1 VDDA AN VSS sky130_fd_pr__res_high_po_0p35 L=4.88 mult=1 m=1\nXPRE_RB1 VDDA AP VSS sky130_fd_pr__res_high_po_0p35 L=4.88 mult=1 m=1\nXLAT_M1 LAT_D1 AP VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXLAT_M2 LAT_D2 AN VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXLAT_M4 LAT_Y1 CLK LAT_D1 VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXLAT_M3 LAT_Y2 CLK LAT_D2 VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXLAT_M11 LAT_Y1 VSS LAT_Y2 VDDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXLAT_M6 LN LP LAT_Y1 VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXLAT_M5 LP LN LAT_Y2 VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXLAT_M7 LN CLK VDDD VDDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXLAT_M8 LN LP VDDD VDDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXLAT_M9 LP LN VDDD VDDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXLAT_M10 LP CLK VDDD VDDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXLAT_M12 LN LP LAT_ST VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXLAT_M13 LP LN LAT_ST VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXLAT_M14 LAT_ST CLK VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXSR_MPS SR_S LN VDDD VDDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXSR_MNS SR_S LN VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXSR_MPR SR_R LP VDDD VDDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXSR_MNR SR_R LP VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXSR_MP1 SR_PA SR_R VDDD VDDD sky130_fd_pr__pfet_01v8 W=3.36 L=0.15 m=1\nXSR_MP2 Q QB SR_PA VDDD sky130_fd_pr__pfet_01v8 W=3.36 L=0.15 m=1\nXSR_MN1 Q SR_R VSS VSS sky130_fd_pr__nfet_01v8 W=0.84 L=0.15 m=1\nXSR_MN2 Q QB VSS VSS sky130_fd_pr__nfet_01v8 W=0.84 L=0.15 m=1\nXSR_MP3 SR_PB SR_S VDDD VDDD sky130_fd_pr__pfet_01v8 W=3.36 L=0.15 m=1\nXSR_MP4 QB Q SR_PB VDDD sky130_fd_pr__pfet_01v8 W=3.36 L=0.15 m=1\nXSR_MN3 QB SR_S VSS VSS sky130_fd_pr__nfet_01v8 W=0.84 L=0.15 m=1\nXSR_MN4 QB Q VSS VSS sky130_fd_pr__nfet_01v8 W=0.84 L=0.15 m=1\n.ends\n",
+ "devices": {
+  "XPRE_MT0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "PRE_S0",
+   "G": "VBN",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.5,
+   "m": 4,
+   "path": [
+    "CMP",
+    "PRE",
+    "MT0"
+   ],
+   "cell": "teq_preamp"
+  },
+  "XPRE_MA0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "PRE_N0",
+   "G": "INP",
+   "S": "PRE_S0",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "CMP",
+    "PRE",
+    "MA0"
+   ],
+   "cell": "teq_preamp"
+  },
+  "XPRE_MB0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "PRE_P0",
+   "G": "INN",
+   "S": "PRE_S0",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "CMP",
+    "PRE",
+    "MB0"
+   ],
+   "cell": "teq_preamp"
+  },
+  "XPRE_RA0": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "VDDA",
+   "B_": "PRE_N0",
+   "SUB": "VSS",
+   "l": 4.88,
+   "m": 1,
+   "path": [
+    "CMP",
+    "PRE",
+    "RA0"
+   ],
+   "cell": "teq_preamp"
+  },
+  "XPRE_RB0": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "VDDA",
+   "B_": "PRE_P0",
+   "SUB": "VSS",
+   "l": 4.88,
+   "m": 1,
+   "path": [
+    "CMP",
+    "PRE",
+    "RB0"
+   ],
+   "cell": "teq_preamp"
+  },
+  "XPRE_MT1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "PRE_S1",
+   "G": "VBN",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.5,
+   "m": 4,
+   "path": [
+    "CMP",
+    "PRE",
+    "MT1"
+   ],
+   "cell": "teq_preamp"
+  },
+  "XPRE_MA1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "AN",
+   "G": "PRE_P0",
+   "S": "PRE_S1",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "CMP",
+    "PRE",
+    "MA1"
+   ],
+   "cell": "teq_preamp"
+  },
+  "XPRE_MB1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "AP",
+   "G": "PRE_N0",
+   "S": "PRE_S1",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "CMP",
+    "PRE",
+    "MB1"
+   ],
+   "cell": "teq_preamp"
+  },
+  "XPRE_RA1": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "VDDA",
+   "B_": "AN",
+   "SUB": "VSS",
+   "l": 4.88,
+   "m": 1,
+   "path": [
+    "CMP",
+    "PRE",
+    "RA1"
+   ],
+   "cell": "teq_preamp"
+  },
+  "XPRE_RB1": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "VDDA",
+   "B_": "AP",
+   "SUB": "VSS",
+   "l": 4.88,
+   "m": 1,
+   "path": [
+    "CMP",
+    "PRE",
+    "RB1"
+   ],
+   "cell": "teq_preamp"
+  },
+  "XLAT_M1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "LAT_D1",
+   "G": "AP",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M1"
+   ],
+   "cell": "teq_latch"
+  },
+  "XLAT_M2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "LAT_D2",
+   "G": "AN",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M2"
+   ],
+   "cell": "teq_latch"
+  },
+  "XLAT_M4": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "LAT_Y1",
+   "G": "CLK",
+   "S": "LAT_D1",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M4"
+   ],
+   "cell": "teq_latch"
+  },
+  "XLAT_M3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "LAT_Y2",
+   "G": "CLK",
+   "S": "LAT_D2",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M3"
+   ],
+   "cell": "teq_latch"
+  },
+  "XLAT_M11": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "LAT_Y1",
+   "G": "VSS",
+   "S": "LAT_Y2",
+   "B": "VDDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M11"
+   ],
+   "cell": "teq_latch"
+  },
+  "XLAT_M6": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "LN",
+   "G": "LP",
+   "S": "LAT_Y1",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M6"
+   ],
+   "cell": "teq_latch"
+  },
+  "XLAT_M5": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "LP",
+   "G": "LN",
+   "S": "LAT_Y2",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M5"
+   ],
+   "cell": "teq_latch"
+  },
+  "XLAT_M7": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "LN",
+   "G": "CLK",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M7"
+   ],
+   "cell": "teq_latch"
+  },
+  "XLAT_M8": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "LN",
+   "G": "LP",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M8"
+   ],
+   "cell": "teq_latch"
+  },
+  "XLAT_M9": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "LP",
+   "G": "LN",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M9"
+   ],
+   "cell": "teq_latch"
+  },
+  "XLAT_M10": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "LP",
+   "G": "CLK",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M10"
+   ],
+   "cell": "teq_latch"
+  },
+  "XLAT_M12": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "LN",
+   "G": "LP",
+   "S": "LAT_ST",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M12"
+   ],
+   "cell": "teq_latch"
+  },
+  "XLAT_M13": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "LP",
+   "G": "LN",
+   "S": "LAT_ST",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M13"
+   ],
+   "cell": "teq_latch"
+  },
+  "XLAT_M14": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "LAT_ST",
+   "G": "CLK",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "LAT",
+    "M14"
+   ],
+   "cell": "teq_latch"
+  },
+  "XSR_MPS": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "SR_S",
+   "G": "LN",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "SR",
+    "MPS"
+   ],
+   "cell": "teq_sr"
+  },
+  "XSR_MNS": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "SR_S",
+   "G": "LN",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "SR",
+    "MNS"
+   ],
+   "cell": "teq_sr"
+  },
+  "XSR_MPR": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "SR_R",
+   "G": "LP",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "SR",
+    "MPR"
+   ],
+   "cell": "teq_sr"
+  },
+  "XSR_MNR": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "SR_R",
+   "G": "LP",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "SR",
+    "MNR"
+   ],
+   "cell": "teq_sr"
+  },
+  "XSR_MP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "SR_PA",
+   "G": "SR_R",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 3.36,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "SR",
+    "MP1"
+   ],
+   "cell": "teq_sr"
+  },
+  "XSR_MP2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "Q",
+   "G": "QB",
+   "S": "SR_PA",
+   "B": "VDDD",
+   "w": 3.36,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "SR",
+    "MP2"
+   ],
+   "cell": "teq_sr"
+  },
+  "XSR_MN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "Q",
+   "G": "SR_R",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.84,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "SR",
+    "MN1"
+   ],
+   "cell": "teq_sr"
+  },
+  "XSR_MN2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "Q",
+   "G": "QB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.84,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "SR",
+    "MN2"
+   ],
+   "cell": "teq_sr"
+  },
+  "XSR_MP3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "SR_PB",
+   "G": "SR_S",
+   "S": "VDDD",
+   "B": "VDDD",
+   "w": 3.36,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "SR",
+    "MP3"
+   ],
+   "cell": "teq_sr"
+  },
+  "XSR_MP4": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "QB",
+   "G": "Q",
+   "S": "SR_PB",
+   "B": "VDDD",
+   "w": 3.36,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "SR",
+    "MP4"
+   ],
+   "cell": "teq_sr"
+  },
+  "XSR_MN3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "QB",
+   "G": "SR_S",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.84,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "SR",
+    "MN3"
+   ],
+   "cell": "teq_sr"
+  },
+  "XSR_MN4": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "QB",
+   "G": "Q",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.84,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CMP",
+    "SR",
+    "MN4"
+   ],
+   "cell": "teq_sr"
+  }
+ },
+ "notes": {
+  "matching": [
+   {
+    "devices": [
+     "XPRE_MA0",
+     "XPRE_MB0"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XPRE_MA1",
+     "XPRE_MB1"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XPRE_MT0",
+     "XPRE_MT1"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XLAT_M1",
+     "XLAT_M2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XLAT_M4",
+     "XLAT_M3"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XLAT_M7",
+     "XLAT_M10"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XSR_MP1",
+     "XSR_MP2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XSR_MN1",
+     "XSR_MN2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XSR_MP3",
+     "XSR_MP4"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XSR_MN3",
+     "XSR_MN4"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XLAT_M6",
+     "XLAT_M5"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XLAT_M8",
+     "XLAT_M9"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XLAT_M12",
+     "XLAT_M13"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   }
+  ],
+  "matched_net_pairs": [
+   [
+    "INP",
+    "INN"
+   ],
+   [
+    "PRE_N0",
+    "PRE_P0"
+   ],
+   [
+    "AN",
+    "AP"
+   ],
+   [
+    "LAT_D1",
+    "LAT_D2"
+   ],
+   [
+    "LP",
+    "LN"
+   ],
+   [
+    "Q",
+    "QB"
+   ]
+  ],
+  "sensitive_nets": [
+   "AN",
+   "AP",
+   "INN",
+   "INP",
+   "LAT_D1",
+   "LAT_D2",
+   "LN",
+   "LP",
+   "PRE_N0",
+   "PRE_P0"
+  ],
+  "supply_nets": [
+   "VDDA",
+   "VDDD",
+   "VSS"
+  ],
+  "bias_nets": [
+   "VBN"
+  ],
+  "noisy_nets": [
+   "CLK",
+   "Q",
+   "QB"
+  ],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "DP1",
+    "kind": "diff_pair",
+    "devices": [
+     "XPRE_MA0",
+     "XPRE_MB0"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: First-stage pair (2 fingers 4 / 0.15 each): dominant comparator offset (sigma 9.9 mV, shaped by two integrators: 30 mV costs nothing) and noise; common centroid anyway, it is free.",
+    "shield": false
+   },
+   {
+    "tag": "DP2",
+    "kind": "diff_pair",
+    "devices": [
+     "XPRE_MA1",
+     "XPRE_MB1"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: Second-stage pair (gates cross-connected: P0 -> MA1, N0 -> MB1).",
+    "shield": false
+   },
+   {
+    "tag": "MB1",
+    "kind": "matched_bias",
+    "devices": [
+     "XPRE_MT0",
+     "XPRE_MT1"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: unit devices interdigitated; dummies: dummy finger at both ends; protection: guard ring; away from switching blocks; routing: bias net short and shielded by distance; sources on one strap; description: Tails on VBN (4 fingers each), one row with the pairs.",
+    "shield": true
+   },
+   {
+    "tag": "MR1",
+    "kind": "group",
+    "devices": [
+     "XPRE_RA0",
+     "XPRE_RB0"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: First-stage loads: mismatch = offset; adjacent strips.",
+    "shield": false
+   },
+   {
+    "tag": "MR2",
+    "kind": "group",
+    "devices": [
+     "XPRE_RA1",
+     "XPRE_RB1"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Second-stage loads.",
+    "shield": false
+   },
+   {
+    "tag": "DP1",
+    "kind": "diff_pair",
+    "devices": [
+     "XLAT_M1",
+     "XLAT_M2"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: Input devices (gates = pre-amp outputs). Single 2 um fingers: mirror pair about the latch axis.",
+    "shield": false
+   },
+   {
+    "tag": "SW1",
+    "kind": "matched_switch",
+    "devices": [
+     "XLAT_M4",
+     "XLAT_M3"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: identical units, interdigitated or mirrored about the output node; dummies: dummy finger at both ends; protection: shared guard ring; routing: control signals as an equal-length pair; the switched node short; description: Clock-gated series devices: equal CLK wire and diffusion sharing with M1 / M2.",
+    "shield": false
+   },
+   {
+    "tag": "XC1",
+    "kind": "cross_coupled",
+    "devices": [
+     "XLAT_M6",
+     "XLAT_M5"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: identical units mirrored about the centre line, or interdigitated; dummies: dummy finger at both ends; protection: shared guard ring; routing: the two cross connections equal in length and layers; they are the regenerative nodes: short; description: NMOS regenerative pair (sources Y1 / Y2): any C or Vt asymmetry is offset and slows the decision. Cross wires drawn symmetric (one crossing each).",
+    "shield": false
+   },
+   {
+    "tag": "XC2",
+    "kind": "cross_coupled",
+    "devices": [
+     "XLAT_M8",
+     "XLAT_M9"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: identical units mirrored about the centre line, or interdigitated; dummies: dummy finger at both ends; protection: shared guard ring; routing: the two cross connections equal in length and layers; they are the regenerative nodes: short; description: PMOS regenerative pair on VDDD.",
+    "shield": false
+   },
+   {
+    "tag": "XC3",
+    "kind": "cross_coupled",
+    "devices": [
+     "XLAT_M12",
+     "XLAT_M13"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: identical units mirrored about the centre line, or interdigitated; dummies: dummy finger at both ends; protection: shared guard ring; routing: the two cross connections equal in length and layers; they are the regenerative nodes: short; description: Second NMOS cross pair with clocked tail M14 (speeds up the regeneration).",
+    "shield": false
+   },
+   {
+    "tag": "RS1",
+    "kind": "matched_switch",
+    "devices": [
+     "XLAT_M7",
+     "XLAT_M10"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: identical units, interdigitated or mirrored about the output node; dummies: dummy finger at both ends; protection: shared guard ring; routing: control signals as an equal-length pair; the switched node short; description: Reset PMOS: equal CLK load on both outputs.",
+    "shield": false
+   },
+   {
+    "tag": "CK1",
+    "kind": "sensitive_device",
+    "devices": [
+     "XLAT_M11",
+     "XLAT_M14"
+    ],
+    "match": false,
+    "dummies": true,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: no matching partner; dummies: dummy at both ends when it sits in a row with others; protection: own guard ring; routing: short gate and drain wires, away from clocks and the supply of digital blocks; description: On the symmetry axis: M11 (equaliser Y1 - Y2, gate VSS) with equal diffusion to both sides; M14 (clocked tail) centred under M12 / M13.",
+    "shield": false
+   },
+   {
+    "tag": "MH1",
+    "kind": "matched_pair",
+    "devices": [
+     "XSR_MP1",
+     "XSR_MP2",
+     "XSR_MN1",
+     "XSR_MN2",
+     "XSR_MP3",
+     "XSR_MP4",
+     "XSR_MN3",
+     "XSR_MN4"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: identical units side by side (mirrored) or interdigitated, same orientation; dummies: dummy finger at both ends; protection: shared guard ring; routing: equal wire length, layers and neighbours to both; description: The two NOR halves (MP1 MP2 MN1 MN2 -> Q, MP3 MP4 MN3 MN4 -> QB) identical and mirrored: Q / QB edges must be symmetric for the delay line and DAC1 (rise / fall skew = HD2).",
+    "shield": false
+   },
+   {
+    "tag": "MH2",
+    "kind": "matched_pair",
+    "devices": [
+     "XSR_MPS",
+     "XSR_MNS",
+     "XSR_MPR",
+     "XSR_MNR"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: identical units side by side (mirrored) or interdigitated, same orientation; dummies: dummy finger at both ends; protection: shared guard ring; routing: equal wire length, layers and neighbours to both; description: Input inverters: equal load on LN / LP (latch outputs).",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "PRE_S0": {
+   "connections": [
+    "XPRE_MT0.D",
+    "XPRE_MA0.S",
+    "XPRE_MB0.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VBN": {
+   "connections": [
+    "XPRE_MT0.G",
+    "XPRE_MT1.G"
+   ],
+   "type": "bias",
+   "is_pin": true,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded. | Tail bias: shielded. | Pre-amp tails: shielded bias line. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias. | Tail bias. | One shielded VBN rail along the row from BT. | Tail bias. | VBN line = diode gate / drain: from here to the tails short and shielded (the GHz tail switching kicks this line); from the pin to MB it carries the current and may be long. | Tail bias. | Tail bias. | Tail bias. | CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded. | CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded."
+  },
+  "VSS": {
+   "connections": [
+    "XPRE_MT0.S",
+    "XPRE_MT0.B",
+    "XPRE_MA0.B",
+    "XPRE_MB0.B",
+    "XPRE_RA0.SUB",
+    "XPRE_RB0.SUB",
+    "XPRE_MT1.S",
+    "XPRE_MT1.B",
+    "XPRE_MA1.B",
+    "XPRE_MB1.B",
+    "XPRE_RA1.SUB",
+    "XPRE_RB1.SUB",
+    "XLAT_M1.S",
+    "XLAT_M1.B",
+    "XLAT_M2.S",
+    "XLAT_M2.B",
+    "XLAT_M4.B",
+    "XLAT_M3.B",
+    "XLAT_M11.G",
+    "XLAT_M6.B",
+    "XLAT_M5.B",
+    "XLAT_M12.B",
+    "XLAT_M13.B",
+    "XLAT_M14.S",
+    "XLAT_M14.B",
+    "XSR_MNS.S",
+    "XSR_MNS.B",
+    "XSR_MNR.S",
+    "XSR_MNR.B",
+    "XSR_MN1.S",
+    "XSR_MN1.B",
+    "XSR_MN2.S",
+    "XSR_MN2.B",
+    "XSR_MN3.S",
+    "XSR_MN3.B",
+    "XSR_MN4.S",
+    "XSR_MN4.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "PRE_N0": {
+   "connections": [
+    "XPRE_MA0.D",
+    "XPRE_RA0.B",
+    "XPRE_MB1.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "PRE_P0"
+  },
+  "INP": {
+   "connections": [
+    "XPRE_MA0.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "INN"
+  },
+  "PRE_P0": {
+   "connections": [
+    "XPRE_MB0.D",
+    "XPRE_RB0.B",
+    "XPRE_MA1.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "PRE_N0"
+  },
+  "INN": {
+   "connections": [
+    "XPRE_MB0.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "INP"
+  },
+  "VDDA": {
+   "connections": [
+    "XPRE_RA0.A",
+    "XPRE_RB0.A",
+    "XPRE_RA1.A",
+    "XPRE_RB1.A"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "PRE_S1": {
+   "connections": [
+    "XPRE_MT1.D",
+    "XPRE_MA1.S",
+    "XPRE_MB1.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "AN": {
+   "connections": [
+    "XPRE_MA1.D",
+    "XPRE_RA1.B",
+    "XLAT_M2.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "AP"
+  },
+  "AP": {
+   "connections": [
+    "XPRE_MB1.D",
+    "XPRE_RB1.B",
+    "XLAT_M1.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "AN"
+  },
+  "LAT_D1": {
+   "connections": [
+    "XLAT_M1.D",
+    "XLAT_M4.S"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": true,
+   "matched_with": "LAT_D2"
+  },
+  "LAT_D2": {
+   "connections": [
+    "XLAT_M2.D",
+    "XLAT_M3.S"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": true,
+   "matched_with": "LAT_D1"
+  },
+  "LAT_Y1": {
+   "connections": [
+    "XLAT_M4.D",
+    "XLAT_M11.D",
+    "XLAT_M6.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CLK": {
+   "connections": [
+    "XLAT_M4.G",
+    "XLAT_M3.G",
+    "XLAT_M7.G",
+    "XLAT_M10.G",
+    "XLAT_M14.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "clock",
+   "designer_rule": "One trunk from CKB: first, equal-length branches to FFP / FFN (jitter-critical DAC1 edge) and the comparator latch; DES on a separate later branch. Shielded (VSS both sides), never parallel to X1 / X3 / MQ. | One trunk up the symmetry axis, branches to M3 / M4, M7 / M10, M14 of equal length; never parallel to INP / INN or the pre-amp. | From CKB: enters on the axis from below (clock side), shielded, not across the pre-amp. | CLK from CKB: the jitter-critical edge of the modulator (DAC1 edges are not noise-shaped; ~1.9 ps rms costs the HR SNR at -7 dBFS). Same tap and equal length to FFP and FFN, shielded. | CLK from CKB: the jitter-critical edge of the modulator (DAC1 edges are not noise-shaped; ~1.9 ps rms costs the HR SNR at -7 dBFS). Same tap and equal length to FFP and FFN, shielded. | CLK / CLKB trunk. | Main clock trunk (see adc). | CLK / CKB / LE: digital clock, minimum width, inside the interface. | CLK / CKB / LE: digital clock, minimum width, inside the interface. | CLK / CKB / LE: digital clock, minimum width, inside the interface. | CLK / CKB / LE: digital clock, minimum width, inside the interface. | Branch of the CLK trunk after the FF / CMP taps. | One trunk from CKB: first, equal-length branches to FFP / FFN (jitter-critical DAC1 edge) and the comparator latch; DES on a separate later branch. Shielded (VSS both sides), never parallel to X1 / X3 / MQ. | One trunk from CKB: first, equal-length branches to FFP / FFN (jitter-critical DAC1 edge) and the comparator latch; DES on a separate later branch. Shielded (VSS both sides), never parallel to X1 / X3 / MQ."
+  },
+  "LAT_Y2": {
+   "connections": [
+    "XLAT_M3.D",
+    "XLAT_M11.S",
+    "XLAT_M5.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VDDD": {
+   "connections": [
+    "XLAT_M11.B",
+    "XLAT_M7.S",
+    "XLAT_M7.B",
+    "XLAT_M8.S",
+    "XLAT_M8.B",
+    "XLAT_M9.S",
+    "XLAT_M9.B",
+    "XLAT_M10.S",
+    "XLAT_M10.B",
+    "XSR_MPS.S",
+    "XSR_MPS.B",
+    "XSR_MPR.S",
+    "XSR_MPR.B",
+    "XSR_MP1.S",
+    "XSR_MP1.B",
+    "XSR_MP2.B",
+    "XSR_MP3.S",
+    "XSR_MP3.B",
+    "XSR_MP4.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "LN": {
+   "connections": [
+    "XLAT_M6.D",
+    "XLAT_M5.G",
+    "XLAT_M7.D",
+    "XLAT_M8.D",
+    "XLAT_M9.G",
+    "XLAT_M12.D",
+    "XLAT_M13.G",
+    "XSR_MPS.G",
+    "XSR_MNS.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "LP"
+  },
+  "LP": {
+   "connections": [
+    "XLAT_M6.G",
+    "XLAT_M5.D",
+    "XLAT_M8.G",
+    "XLAT_M9.D",
+    "XLAT_M10.D",
+    "XLAT_M12.G",
+    "XLAT_M13.D",
+    "XSR_MPR.G",
+    "XSR_MNR.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "LN"
+  },
+  "LAT_ST": {
+   "connections": [
+    "XLAT_M12.S",
+    "XLAT_M13.S",
+    "XLAT_M14.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "SR_S": {
+   "connections": [
+    "XSR_MPS.D",
+    "XSR_MNS.D",
+    "XSR_MP3.G",
+    "XSR_MN3.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Internal. | Internal. | Internal."
+  },
+  "SR_R": {
+   "connections": [
+    "XSR_MPR.D",
+    "XSR_MNR.D",
+    "XSR_MP1.G",
+    "XSR_MN1.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Internal. | Internal. | Internal."
+  },
+  "SR_PA": {
+   "connections": [
+    "XSR_MP1.D",
+    "XSR_MP2.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Series node of the Q NOR (not a bias line). | Series node of the Q NOR (not a bias line). | Series node of the Q NOR (not a bias line)."
+  },
+  "Q": {
+   "connections": [
+    "XSR_MP2.D",
+    "XSR_MN1.D",
+    "XSR_MN2.D",
+    "XSR_MP4.G",
+    "XSR_MN4.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "QB",
+   "designer_class": "clock",
+   "designer_rule": "Previous tap: arrives from the adjacent stage (abutted pitch). | To DL input and FFP: <= ~3 fF of wire, equal to QB (top-level 11 fF on Q gave +34 % CLK -> Q in the screen). | Output to DL / FFP: see teq_sr. | Previous tap: arrives from the adjacent stage (abutted pitch). | Q from the SR latch: short (the DL sits right under the comparator). | Q / QB from the comparator: short. | SR latch -> DL input and FFP: <= ~30 um, equal to QB (screen: 11 fF on Q = +34 % CLK -> Q; the FFs and the DL sit right at the comparator). | Previous tap: arrives from the adjacent stage (abutted pitch)."
+  },
+  "QB": {
+   "connections": [
+    "XSR_MP2.G",
+    "XSR_MN2.G",
+    "XSR_MP4.D",
+    "XSR_MN3.D",
+    "XSR_MN4.D"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "Q",
+   "designer_class": "clock",
+   "designer_rule": "Mirror of INP. | To DL input and FFN: mirror of Q. | Output to DL / FFN: see teq_sr. | Mirror of INP. | QB: mirror of INP. | Q / QB from the comparator: short. | SR latch -> DL and FFN: mirror of Q. | Mirror of INP."
+  },
+  "SR_PB": {
+   "connections": [
+    "XSR_MP3.D",
+    "XSR_MP4.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Series node of the QB NOR (not a bias line). | Series node of the QB NOR (not a bias line). | Series node of the QB NOR (not a bias line)."
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "teq_comp",
+  "kind": "cell",
+  "cell": "teq_comp",
+  "floorplan_tag": "F7",
+  "instances": [
+   "CMP"
+  ]
+ },
+ "images": [
+  {
+   "file": "teq_comp.png",
+   "kind": "schematic",
+   "cell": "teq_comp",
+   "title": "adc_prefasi2009: schematic sheet of cell teq_comp",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1880,
+    778
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/teq_comp.png"
+  },
+  {
+   "file": "architecture.png",
+   "kind": "architecture",
+   "cell": "adc",
+   "title": "adc_prefasi2009: third-order CT sigma-delta ADC with time-encoding quantizer (JSSC 2009) - architecture (blocks, every connection, layout notes)",
+   "how_to_read": "One box per function block with its devices, device area and supply domain; a line is a net between blocks (red = analog, dashed green = clock, grey = digital, dotted purple = bias) with its name; the dash-dotted line is the symmetry axis of the differential signal path; dashed frames are loops. The notes below the drawing name the matching groups, the critical nets and the loops. `boxes` maps every box to the block instances of the netlist.",
+   "size_px": [
+    2352,
+    2024
+   ],
+   "this_block_is_in": [],
+   "block_instances": [
+    "CMP"
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/architecture.png"
+  }
+ ]
+}

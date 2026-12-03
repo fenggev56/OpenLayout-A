@@ -1,0 +1,262 @@
+{
+ "design": "pll_shi2007",
+ "images": [
+  {
+   "file": "top_block_diagram.png",
+   "kind": "block_diagram",
+   "cell": "pll",
+   "title": "pll_shi2007: top-level block diagram (blocks, connections, signal flow)",
+   "how_to_read": "One box per block instance (name, cell, number of devices, role). An arrow is a net between two blocks and points from the driver to the reader; dashed arrows under the diagram are the feedback path. Orange = clock, red = sensitive, blue = bias, magenta = matched pair. Blocks are in columns in the order the signal passes them, left to right.",
+   "signal_flow": "XIR1 -> XIR2 -> XPFD/XBI -> XCP -> XLF/XVCO -> XOB1/XDB1 -> XOB2/XDB2 -> XDV",
+   "blocks": {
+    "XIR1": "inv1",
+    "XIR2": "inv2",
+    "XPFD": "pfd",
+    "XBI": "obias",
+    "XCP": "cp",
+    "XLF": "lf",
+    "XVCO": "vco",
+    "XOB1": "inv2",
+    "XOB2": "inv8",
+    "XDB1": "inv1",
+    "XDB2": "inv2",
+    "XDV": "div7"
+   },
+   "size_px": [
+    3378,
+    824
+   ]
+  },
+  {
+   "file": "block_inv1.png",
+   "kind": "schematic",
+   "cell": "inv1",
+   "title": "pll_shi2007 / cell inv1: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1933,
+    541
+   ]
+  },
+  {
+   "file": "block_inv2.png",
+   "kind": "schematic",
+   "cell": "inv2",
+   "title": "pll_shi2007 / cell inv2: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1933,
+    541
+   ]
+  },
+  {
+   "file": "block_pfd.png",
+   "kind": "schematic",
+   "cell": "pfd",
+   "title": "pll_shi2007 / cell pfd: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    2400,
+    389
+   ]
+  },
+  {
+   "file": "block_obias.png",
+   "kind": "schematic",
+   "cell": "obias",
+   "title": "pll_shi2007 / cell obias: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1921,
+    564
+   ]
+  },
+  {
+   "file": "block_inv4.png",
+   "kind": "schematic",
+   "cell": "inv4",
+   "title": "pll_shi2007 / cell inv4: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1933,
+    541
+   ]
+  },
+  {
+   "file": "block_cpcore.png",
+   "kind": "schematic",
+   "cell": "cpcore",
+   "title": "pll_shi2007 / cell cpcore: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    2400,
+    861
+   ]
+  },
+  {
+   "file": "block_ota_p.png",
+   "kind": "schematic",
+   "cell": "ota_p",
+   "title": "pll_shi2007 / cell ota_p: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1929,
+    634
+   ]
+  },
+  {
+   "file": "block_cp.png",
+   "kind": "schematic",
+   "cell": "cp",
+   "title": "pll_shi2007 / cell cp: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1956,
+    534
+   ]
+  },
+  {
+   "file": "block_lf.png",
+   "kind": "schematic",
+   "cell": "lf",
+   "title": "pll_shi2007 / cell lf: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1923,
+    634
+   ]
+  },
+  {
+   "file": "block_v2icore.png",
+   "kind": "schematic",
+   "cell": "v2icore",
+   "title": "pll_shi2007 / cell v2icore: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    2191,
+    474
+   ]
+  },
+  {
+   "file": "block_v2i.png",
+   "kind": "schematic",
+   "cell": "v2i",
+   "title": "pll_shi2007 / cell v2i: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1915,
+    342
+   ]
+  },
+  {
+   "file": "block_replica.png",
+   "kind": "schematic",
+   "cell": "replica",
+   "title": "pll_shi2007 / cell replica: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1921,
+    839
+   ]
+  },
+  {
+   "file": "block_ota_s.png",
+   "kind": "schematic",
+   "cell": "ota_s",
+   "title": "pll_shi2007 / cell ota_s: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1936,
+    580
+   ]
+  },
+  {
+   "file": "block_dbuf.png",
+   "kind": "schematic",
+   "cell": "dbuf",
+   "title": "pll_shi2007 / cell dbuf: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1938,
+    600
+   ]
+  },
+  {
+   "file": "block_cco.png",
+   "kind": "schematic",
+   "cell": "cco",
+   "title": "pll_shi2007 / cell cco: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1958,
+    617
+   ]
+  },
+  {
+   "file": "block_ls.png",
+   "kind": "schematic",
+   "cell": "ls",
+   "title": "pll_shi2007 / cell ls: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    2191,
+    566
+   ]
+  },
+  {
+   "file": "block_vco.png",
+   "kind": "schematic",
+   "cell": "vco",
+   "title": "pll_shi2007 / cell vco: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1922,
+    545
+   ]
+  },
+  {
+   "file": "block_inv8.png",
+   "kind": "schematic",
+   "cell": "inv8",
+   "title": "pll_shi2007 / cell inv8: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1933,
+    541
+   ]
+  },
+  {
+   "file": "block_tspc_dff.png",
+   "kind": "schematic",
+   "cell": "tspc_dff",
+   "title": "pll_shi2007 / cell tspc_dff: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1939,
+    565
+   ]
+  },
+  {
+   "file": "block_nand2.png",
+   "kind": "schematic",
+   "cell": "nand2",
+   "title": "pll_shi2007 / cell nand2: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1929,
+    610
+   ]
+  },
+  {
+   "file": "block_div7.png",
+   "kind": "schematic",
+   "cell": "div7",
+   "title": "pll_shi2007 / cell div7: device-level schematic with layout labels",
+   "how_to_read": "The cell's devices and connections. Dashed boxes with a tag = matched groups (red = pairs, switches, ring stages; blue = mirrors and bias; purple = R and C); green double frame = guard ring or own well; thick coloured wires = critical nets. The LAYOUT NOTES panel gives the role of the cell, each group's pattern and dummies, the rings, and a rule per net.",
+   "size_px": [
+    1953,
+    515
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+.subckt opamp_miller INP INN OUT IB VDD VSS
+XM1 X INN TAIL VSS sky130_fd_pr__nfet_01v8 W=4 L=0.5 m=2
+XM2 X1 INP TAIL VSS sky130_fd_pr__nfet_01v8 W=4 L=0.5 m=2
+XM3 X X VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=1 m=2
+XM4 X1 X VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=1 m=2
+XM5 TAIL IB VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=1 m=4
+XM6 IB IB VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=1 m=2
+XM7 OUT X1 VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=1 m=16
+XM8 OUT IB VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=1 m=16
+XRZ_0 RZ_1 X1 VSS sky130_fd_pr__res_high_po_0p35 L=3 mult=1 m=1
+XRZ_1 Z RZ_1 VSS sky130_fd_pr__res_high_po_0p35 L=3 mult=1 m=1
+XCC Z OUT sky130_fd_pr__cap_mim_m3_1 W=8 L=8 m=8
+.ends

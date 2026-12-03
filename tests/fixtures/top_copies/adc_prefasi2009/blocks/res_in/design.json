@@ -1,0 +1,302 @@
+{
+ "name": "adc_prefasi2009__res_in",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block res_in of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[res_in] Input resistors R1 (2 x 5.0 kohm, VIP -> X1N, VIN -> X1P) and the RC-filter resistors R_f / 2 (4 x 2.5 kohm: D1x -> MQx -> X1x) of the first integrator. Wide high-resistance poly (1.41 um) for linearity; R1 / R_f sets K_p (input-to-DAC1 gain) and the RC-filter corner with C_f.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: matched_res (R1P, R1N, cell res_in): Input resistors: P / N mismatch converts input common mode into a differential error (CMRR) and R1 noise (38 uV in HB) is the second-largest noise term. Adjacent, same orientation, same contact style, centre of the resistor row. | matched_res (RFAP, RFBP, RFAN, RFBN, cell res_in): R_f halves: the two halves of each side must be equal (MQ sits at the midpoint: the fbe feed-forward tap and the C_f corner), and P = N so the DAC1 level is symmetric. R1 / R_f is a 2.13 : 1 length ratio of the same 1.41 um poly, so the gain K_p tracks over process. Guard rings wanted: p+ substrate ring to VSS (analog VSS branch): The resistor row carries the input signal and the DAC1 edges; a quiet substrate under it keeps substrate noise out of X1 (distributed poly-to-substrate C couples straight into the virtual ground). Place in the ADC: Input / RC-filter resistor row at the left edge next to VIP / VIN pins (arch rin); X1 ends face OA1, D1 ends face DA1 below.\n\nLabels given from outside for this block; they are part of the requirement:\n- MR1 (group; XR1P, XR1N): matching: see the note; dummies: -; protection: -; routing: -; description: Input resistors: P / N mismatch converts input common mode into a differential error (CMRR) and R1 noise (38 uV in HB) is the second-largest noise term. Adjacent, same orientation, same contact style, centre of the resistor row.\n- MR2 (group; XRFAP, XRFBP, XRFAN, XRFBN): matching: see the note; dummies: -; protection: -; routing: -; description: R_f halves: the two halves of each side must be equal (MQ sits at the midpoint: the fbe feed-forward tap and the C_f corner), and P = N so the DAC1 level is symmetric. R1 / R_f is a 2.13 : 1 length ratio of the same 1.41 um poly, so the gain K_p tracks over process.",
+  "targets": {}
+ },
+ "pins": [
+  "VSS",
+  "D1N",
+  "D1P",
+  "MQN",
+  "MQP",
+  "VIN",
+  "VIP",
+  "X1N",
+  "X1P"
+ ],
+ "netlist": ".subckt adc_prefasi2009__res_in VSS D1N D1P MQN MQP VIN VIP X1N X1P\nXR1P VIP X1N VSS sky130_fd_pr__res_high_po_1p41 L=20.67 mult=1 m=1\nXR1N VIN X1P VSS sky130_fd_pr__res_high_po_1p41 L=20.67 mult=1 m=1\nXRFAN D1N MQN VSS sky130_fd_pr__res_high_po_1p41 L=9.72 mult=1 m=1\nXRFBN MQN X1N VSS sky130_fd_pr__res_high_po_1p41 L=9.72 mult=1 m=1\nXRFAP D1P MQP VSS sky130_fd_pr__res_high_po_1p41 L=9.72 mult=1 m=1\nXRFBP MQP X1P VSS sky130_fd_pr__res_high_po_1p41 L=9.72 mult=1 m=1\n.ends\n",
+ "devices": {
+  "XR1P": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_1p41",
+   "A": "VIP",
+   "B_": "X1N",
+   "SUB": "VSS",
+   "l": 20.67,
+   "m": 1,
+   "path": [
+    "RIN",
+    "R1P"
+   ],
+   "cell": "res_in"
+  },
+  "XR1N": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_1p41",
+   "A": "VIN",
+   "B_": "X1P",
+   "SUB": "VSS",
+   "l": 20.67,
+   "m": 1,
+   "path": [
+    "RIN",
+    "R1N"
+   ],
+   "cell": "res_in"
+  },
+  "XRFAN": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_1p41",
+   "A": "D1N",
+   "B_": "MQN",
+   "SUB": "VSS",
+   "l": 9.72,
+   "m": 1,
+   "path": [
+    "RIN",
+    "RFAN"
+   ],
+   "cell": "res_in"
+  },
+  "XRFBN": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_1p41",
+   "A": "MQN",
+   "B_": "X1N",
+   "SUB": "VSS",
+   "l": 9.72,
+   "m": 1,
+   "path": [
+    "RIN",
+    "RFBN"
+   ],
+   "cell": "res_in"
+  },
+  "XRFAP": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_1p41",
+   "A": "D1P",
+   "B_": "MQP",
+   "SUB": "VSS",
+   "l": 9.72,
+   "m": 1,
+   "path": [
+    "RIN",
+    "RFAP"
+   ],
+   "cell": "res_in"
+  },
+  "XRFBP": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_1p41",
+   "A": "MQP",
+   "B_": "X1P",
+   "SUB": "VSS",
+   "l": 9.72,
+   "m": 1,
+   "path": [
+    "RIN",
+    "RFBP"
+   ],
+   "cell": "res_in"
+  }
+ },
+ "notes": {
+  "matching": [],
+  "matched_net_pairs": [
+   [
+    "X1N",
+    "X1P"
+   ],
+   [
+    "D1P",
+    "D1N"
+   ]
+  ],
+  "sensitive_nets": [
+   "X1N",
+   "X1P"
+  ],
+  "supply_nets": [
+   "VSS"
+  ],
+  "bias_nets": [],
+  "noisy_nets": [],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "MR1",
+    "kind": "group",
+    "devices": [
+     "XR1P",
+     "XR1N"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Input resistors: P / N mismatch converts input common mode into a differential error (CMRR) and R1 noise (38 uV in HB) is the second-largest noise term. Adjacent, same orientation, same contact style, centre of the resistor row.",
+    "shield": false
+   },
+   {
+    "tag": "MR2",
+    "kind": "group",
+    "devices": [
+     "XRFAP",
+     "XRFBP",
+     "XRFAN",
+     "XRFBN"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: R_f halves: the two halves of each side must be equal (MQ sits at the midpoint: the fbe feed-forward tap and the C_f corner), and P = N so the DAC1 level is symmetric. R1 / R_f is a 2.13 : 1 length ratio of the same 1.41 um poly, so the gain K_p tracks over process.",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "VIP": {
+   "connections": [
+    "XR1P.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "X1N": {
+   "connections": [
+    "XR1P.B",
+    "XRFBN.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "X1P",
+   "designer_class": "sensitive",
+   "designer_rule": "Mirror of X1P. | Mirror of X1P (equal length and C). | Top plates (c0, capm) of all units = the virtual ground X of the integrator: met4 grid inside the array, one short exit straight to the op-amp input; VSS shield ring; nothing switching above or beside it. | X1N side of the switch: part of the virtual ground, minimum diffusion and wire. | Mirror of INP. | Mirror of X1P. | Mirror of X1P."
+  },
+  "VSS": {
+   "connections": [
+    "XR1P.SUB",
+    "XR1N.SUB",
+    "XRFAN.SUB",
+    "XRFBN.SUB",
+    "XRFAP.SUB",
+    "XRFBP.SUB"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VIN": {
+   "connections": [
+    "XR1N.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "X1P": {
+   "connections": [
+    "XR1N.B",
+    "XRFBP.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "X1N",
+   "designer_class": "sensitive",
+   "designer_rule": "Opamp1 virtual ground: R1, R_f, R_a switch, C_i1 top plates and the OA1 gate within one short, VSS-shielded star; no D1 / clock / trim line crossing; equal to X1N. | Virtual ground of Opamp1 (R1N, RFBP, C_i1, R_a, OA1 input meet here). Shortest path to the OA1 input gate, VSS shields both sides, no clock / DAC line crossing; equal C with X1N. | Top plates (c0, capm) of all units = the virtual ground X of the integrator: met4 grid inside the array, one short exit straight to the op-amp input; VSS shield ring; nothing switching above or beside it. | X1P side, mirror of BP. | Virtual ground (X1P / X2P / X3P): gate wire to the M3 fingers short and equal to INN, VSS shield both sides, no crossing of OUT / clock / DAC lines. | Opamp1 virtual ground: R1, R_f, R_a switch, C_i1 top plates and the OA1 gate within one short, VSS-shielded star; no D1 / clock / trim line crossing; equal to X1N. | Opamp1 virtual ground: R1, R_f, R_a switch, C_i1 top plates and the OA1 gate within one short, VSS-shielded star; no D1 / clock / trim line crossing; equal to X1N."
+  },
+  "D1N": {
+   "connections": [
+    "XRFAN.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "D1P"
+  },
+  "MQN": {
+   "connections": [
+    "XRFAN.B",
+    "XRFBN.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "D1P": {
+   "connections": [
+    "XRFAP.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "D1N"
+  },
+  "MQP": {
+   "connections": [
+    "XRFAP.B",
+    "XRFBP.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "res_in",
+  "kind": "cell",
+  "cell": "res_in",
+  "floorplan_tag": "F1",
+  "instances": [
+   "RIN"
+  ]
+ },
+ "images": [
+  {
+   "file": "res_in.png",
+   "kind": "schematic",
+   "cell": "res_in",
+   "title": "adc_prefasi2009: schematic sheet of cell res_in",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    691
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/res_in.png"
+  }
+ ]
+}

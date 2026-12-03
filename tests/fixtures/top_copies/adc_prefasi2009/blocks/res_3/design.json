@@ -1,0 +1,250 @@
+{
+ "name": "adc_prefasi2009__res_3",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block res_3 of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[res_3] Third-integrator input resistors R3 (2 x 28.8 kohm, O2 -> X3) and the loop-2 DAC resistors R_DAC2 (2 x 67.3 kohm extra-high-resistance poly, D2P -> X3N, D2N -> X3P) into the summing node of Opamp3.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: matched_res (R3P, R3N, cell res_3): c3 = 1 / (R3 C_i3): P / N equal; X3 ends next to OA3. | matched_res (RD2P, RD2N, cell res_3): R_DAC2 with the VDAC2 rails sets K_v (loop-2 gain, 0.38 in HR). Errors here are inside loop 2 and shaped (+-5 % K_v: < 0.3 dB), so matching is moderate; the point is that the D2 ends face the DAC2 inverters and the X3 ends face OA3, so the 1.4 V DAC2 edges do not run along X3. Guard rings wanted: p+ substrate ring to VSS: Sits between the loop-2 DAC (switching) and the X3 summing node. Place in the ADC: Integrator 3 / summing node: C_i3 + feed-forward plates in one array above OA3, R3 / R_DAC2 column left of OA3; X3 is the most compact node of the chip.\n\nLabels given from outside for this block; they are part of the requirement:\n- MR1 (group; XR3P, XR3N): matching: see the note; dummies: -; protection: -; routing: -; description: c3 = 1 / (R3 C_i3): P / N equal; X3 ends next to OA3.\n- MR2 (group; XRD2P, XRD2N): matching: see the note; dummies: -; protection: -; routing: -; description: R_DAC2 with the VDAC2 rails sets K_v (loop-2 gain, 0.38 in HR). Errors here are inside loop 2 and shaped (+-5 % K_v: < 0.3 dB), so matching is moderate; the point is that the D2 ends face the DAC2 inverters and the X3 ends face OA3, so the 1.4 V DAC2 edges do not run along X3.",
+  "targets": {}
+ },
+ "pins": [
+  "VSS",
+  "D2N",
+  "D2P",
+  "O2N",
+  "O2P",
+  "X3N",
+  "X3P"
+ ],
+ "netlist": ".subckt adc_prefasi2009__res_3 VSS D2N D2P O2N O2P X3N X3P\nXR3N O2N X3N VSS sky130_fd_pr__res_high_po_0p35 L=25.54 mult=1 m=1\nXR3P O2P X3P VSS sky130_fd_pr__res_high_po_0p35 L=25.54 mult=1 m=1\nXRD2N D2P X3N VSS sky130_fd_pr__res_xhigh_po_0p35 L=11.68 mult=1 m=1\nXRD2P D2N X3P VSS sky130_fd_pr__res_xhigh_po_0p35 L=11.68 mult=1 m=1\n.ends\n",
+ "devices": {
+  "XR3N": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "O2N",
+   "B_": "X3N",
+   "SUB": "VSS",
+   "l": 25.54,
+   "m": 1,
+   "path": [
+    "R3D",
+    "R3N"
+   ],
+   "cell": "res_3"
+  },
+  "XR3P": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "O2P",
+   "B_": "X3P",
+   "SUB": "VSS",
+   "l": 25.54,
+   "m": 1,
+   "path": [
+    "R3D",
+    "R3P"
+   ],
+   "cell": "res_3"
+  },
+  "XRD2N": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_xhigh_po_0p35",
+   "A": "D2P",
+   "B_": "X3N",
+   "SUB": "VSS",
+   "l": 11.68,
+   "m": 1,
+   "path": [
+    "R3D",
+    "RD2N"
+   ],
+   "cell": "res_3"
+  },
+  "XRD2P": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_xhigh_po_0p35",
+   "A": "D2N",
+   "B_": "X3P",
+   "SUB": "VSS",
+   "l": 11.68,
+   "m": 1,
+   "path": [
+    "R3D",
+    "RD2P"
+   ],
+   "cell": "res_3"
+  }
+ },
+ "notes": {
+  "matching": [],
+  "matched_net_pairs": [
+   [
+    "O2N",
+    "O2P"
+   ],
+   [
+    "X3N",
+    "X3P"
+   ],
+   [
+    "D2P",
+    "D2N"
+   ]
+  ],
+  "sensitive_nets": [
+   "X3N",
+   "X3P"
+  ],
+  "supply_nets": [
+   "VSS"
+  ],
+  "bias_nets": [],
+  "noisy_nets": [],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "MR1",
+    "kind": "group",
+    "devices": [
+     "XR3P",
+     "XR3N"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: c3 = 1 / (R3 C_i3): P / N equal; X3 ends next to OA3.",
+    "shield": false
+   },
+   {
+    "tag": "MR2",
+    "kind": "group",
+    "devices": [
+     "XRD2P",
+     "XRD2N"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: R_DAC2 with the VDAC2 rails sets K_v (loop-2 gain, 0.38 in HR). Errors here are inside loop 2 and shaped (+-5 % K_v: < 0.3 dB), so matching is moderate; the point is that the D2 ends face the DAC2 inverters and the X3 ends face OA3, so the 1.4 V DAC2 edges do not run along X3.",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "O2N": {
+   "connections": [
+    "XR3N.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "O2P"
+  },
+  "X3N": {
+   "connections": [
+    "XR3N.B",
+    "XRD2N.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "X3P",
+   "designer_class": "sensitive",
+   "designer_rule": "Mirror of X3P. | Mirror of X3P. | Mirror of X3P. | Top plates (c0, capm) of all units = the virtual ground X of the integrator: met4 grid inside the array, one short exit straight to the op-amp input; VSS shield ring; nothing switching above or beside it. | Mirror of INP. | Mirror of X3P. | Mirror of X3P."
+  },
+  "VSS": {
+   "connections": [
+    "XR3N.SUB",
+    "XR3P.SUB",
+    "XRD2N.SUB",
+    "XRD2P.SUB"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "O2P": {
+   "connections": [
+    "XR3P.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "O2N"
+  },
+  "X3P": {
+   "connections": [
+    "XR3P.B",
+    "XRD2P.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "X3N",
+   "designer_class": "sensitive",
+   "designer_rule": "Opamp3 summing node (R3, R_DAC2, C_a1, C_a2, C_fbe, C_i3): smallest possible C (feedback factor 0.25 sets loop-2 bandwidth), top plates only, shielded, equal to X3N. | Summing node of Opamp3 (R3, R_DAC2, C_a1, C_a2, C_fbe, C_i3): every fF to ground lowers the OA3 feedback factor (0.25) and the loop-2 bandwidth. Minimum length, top-plate side only, VSS-shielded, equal to X3N. | Top plates of CA1P / CA2P / CFBEP: joined on met4 right at the OA3 input; nothing else on met4 above the array; VSS shield around. | Top plates (c0, capm) of all units = the virtual ground X of the integrator: met4 grid inside the array, one short exit straight to the op-amp input; VSS shield ring; nothing switching above or beside it. | Virtual ground (X1P / X2P / X3P): gate wire to the M3 fingers short and equal to INN, VSS shield both sides, no crossing of OUT / clock / DAC lines. | Opamp3 summing node (R3, R_DAC2, C_a1, C_a2, C_fbe, C_i3): smallest possible C (feedback factor 0.25 sets loop-2 bandwidth), top plates only, shielded, equal to X3N. | Opamp3 summing node (R3, R_DAC2, C_a1, C_a2, C_fbe, C_i3): smallest possible C (feedback factor 0.25 sets loop-2 bandwidth), top plates only, shielded, equal to X3N."
+  },
+  "D2P": {
+   "connections": [
+    "XRD2N.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "D2N"
+  },
+  "D2N": {
+   "connections": [
+    "XRD2P.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "D2P"
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "res_3",
+  "kind": "cell",
+  "cell": "res_3",
+  "floorplan_tag": "F6",
+  "instances": [
+   "R3D"
+  ]
+ },
+ "images": [
+  {
+   "file": "res_3.png",
+   "kind": "schematic",
+   "cell": "res_3",
+   "title": "adc_prefasi2009: schematic sheet of cell res_3",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    425
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/res_3.png"
+  }
+ ]
+}

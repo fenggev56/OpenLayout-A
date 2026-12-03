@@ -1,0 +1,17 @@
+{
+ "design": "opamp_miller",
+ "images": [
+  {
+   "file": "schematic_labelled.png",
+   "kind": "schematic",
+   "cell": "opamp_miller",
+   "title": "opamp_miller: device-level schematic with layout labels",
+   "how_to_read": "Every device and connection of the cell. Dashed boxes G1, G2 ... mark the devices of a matched group (same colour = same group). Thick magenta wires are matched net pairs, red wires sensitive nets, orange wires noisy or clocked nets. The panel on the right lists the groups, the dummies, the nets and the targets.",
+   "labels_drawn_on_sheet": true,
+   "size_px": [
+    2400,
+    985
+   ]
+  }
+ ]
+}

@@ -1,0 +1,426 @@
+{
+ "name": "adc_prefasi2009__DL_DRV_BT",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block DL_DRV_BT of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[cml_bias] CML bias diode MB (W 4 / L 0.5): converts the external VBN current into the gate voltage VBN of every CML / pre-amp tail (MT units of the delay line, mux, driver, CML-to-CMOS, clock amplifier / converter, pre-amp). [cml_ddrv] CML output driver of the delay line: pair MA / MB with split load RC (common, VDD -> VC) + RA / RB (VC -> outputs) that sets a lower output common mode for the CML-to-CMOS converter.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: matched_bias (MB, cell cml_bias): Reference of all W 4 / L 0.5 tail units: same unit, same orientation as the tails; tail currents set CML swing and delay (fc), so place it in the loop-2 cluster next to DL / CNV and share their VSS. | diff_pair (MA, MB, cell cml_ddrv): Mirror pair. | matched_res (RA, RB, cell cml_ddrv): Differential loads: equal (rise / fall symmetry of DLP / DLN). | resistor (RC, cell cml_ddrv): Common-mode load (VC): on the axis between RA and RB. | bias (MT, cell cml_ddrv): Tail unit. Guard rings wanted: p+ ring to VSS: Bias reference. Place in the ADC: Loop-2 cluster below the comparator / OA3 (VDDC): folded delay line abutting CNV abutting DA2P / DA2N; BT inside (deviation from arch: VBN short). Minimum wiring C on every net of this cluster.\n\nLabels given from outside for this block; they are part of the requirement:\n- DP1 (diff_pair; XDL_DRV_MA, XDL_DRV_MB): matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: Mirror pair.\n- MR1 (group; XDL_DRV_RA, XDL_DRV_RB): matching: see the note; dummies: -; protection: -; routing: -; description: Differential loads: equal (rise / fall symmetry of DLP / DLN).\n- RC1 (resistor; XDL_DRV_RC): matching: unit stripes of one width and length, serpentine in one direction; dummies: dummy stripe on each side; protection: p+ ring on ground; routing: both ends away from clocks; contacts doubled; description: Common-mode load (VC): on the axis between RA and RB.\n- MB1 (group; XDL_DRV_MT): matching: see the note; dummies: -; protection: -; routing: -; description: Tail unit.\n- MB1 (matched_bias; XBT_MB): matching: match: unit devices interdigitated; dummies: dummy finger at both ends; protection: guard ring; away from switching blocks; routing: bias net short and shielded by distance; sources on one strap; description: Reference of all W 4 / L 0.5 tail units: same unit, same orientation as the tails; tail currents set CML swing and delay (fc), so place it in the loop-2 cluster next to DL / CNV and share their VSS.",
+  "targets": {}
+ },
+ "pins": [
+  "VDDC",
+  "VSS",
+  "DLN",
+  "DLP",
+  "DL_MN",
+  "DL_MP",
+  "VBN"
+ ],
+ "netlist": ".subckt adc_prefasi2009__DL_DRV_BT VDDC VSS DLN DLP DL_MN DL_MP VBN\nXDL_DRV_MT DL_DRV_S VBN VSS VSS sky130_fd_pr__nfet_01v8 W=4 L=0.5 m=1\nXDL_DRV_MA DLP DL_MP DL_DRV_S VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXDL_DRV_MB DLN DL_MN DL_DRV_S VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXDL_DRV_RA DL_DRV_VC DLP VSS sky130_fd_pr__res_xhigh_po_0p35 L=3.39 mult=1 m=1\nXDL_DRV_RB DL_DRV_VC DLN VSS sky130_fd_pr__res_xhigh_po_0p35 L=3.39 mult=1 m=1\nXDL_DRV_RC VDDC DL_DRV_VC VSS sky130_fd_pr__res_xhigh_po_0p35 L=3.39 mult=1 m=1\nXBT_MB VBN VBN VSS VSS sky130_fd_pr__nfet_01v8 W=4 L=0.5 m=1\n.ends\n",
+ "devices": {
+  "XDL_DRV_MT": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DL_DRV_S",
+   "G": "VBN",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "DRV",
+    "MT"
+   ],
+   "cell": "cml_ddrv"
+  },
+  "XDL_DRV_MA": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DLP",
+   "G": "DL_MP",
+   "S": "DL_DRV_S",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "DRV",
+    "MA"
+   ],
+   "cell": "cml_ddrv"
+  },
+  "XDL_DRV_MB": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DLN",
+   "G": "DL_MN",
+   "S": "DL_DRV_S",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "DRV",
+    "MB"
+   ],
+   "cell": "cml_ddrv"
+  },
+  "XDL_DRV_RA": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_xhigh_po_0p35",
+   "A": "DL_DRV_VC",
+   "B_": "DLP",
+   "SUB": "VSS",
+   "l": 3.39,
+   "m": 1,
+   "path": [
+    "DL",
+    "DRV",
+    "RA"
+   ],
+   "cell": "cml_ddrv"
+  },
+  "XDL_DRV_RB": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_xhigh_po_0p35",
+   "A": "DL_DRV_VC",
+   "B_": "DLN",
+   "SUB": "VSS",
+   "l": 3.39,
+   "m": 1,
+   "path": [
+    "DL",
+    "DRV",
+    "RB"
+   ],
+   "cell": "cml_ddrv"
+  },
+  "XDL_DRV_RC": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_xhigh_po_0p35",
+   "A": "VDDC",
+   "B_": "DL_DRV_VC",
+   "SUB": "VSS",
+   "l": 3.39,
+   "m": 1,
+   "path": [
+    "DL",
+    "DRV",
+    "RC"
+   ],
+   "cell": "cml_ddrv"
+  },
+  "XBT_MB": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VBN",
+   "G": "VBN",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "BT",
+    "MB"
+   ],
+   "cell": "cml_bias"
+  }
+ },
+ "notes": {
+  "matching": [
+   {
+    "devices": [
+     "XDL_DRV_MA",
+     "XDL_DRV_MB"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XDL_DRV_MT",
+     "XBT_MB"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   }
+  ],
+  "matched_net_pairs": [
+   [
+    "DL_MP",
+    "DL_MN"
+   ],
+   [
+    "DLP",
+    "DLN"
+   ]
+  ],
+  "sensitive_nets": [],
+  "supply_nets": [
+   "VDDC",
+   "VSS"
+  ],
+  "bias_nets": [
+   "VBN"
+  ],
+  "noisy_nets": [
+   "DLN",
+   "DLP",
+   "DL_MN",
+   "DL_MP"
+  ],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "DP1",
+    "kind": "diff_pair",
+    "devices": [
+     "XDL_DRV_MA",
+     "XDL_DRV_MB"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: Mirror pair.",
+    "shield": false
+   },
+   {
+    "tag": "MR1",
+    "kind": "group",
+    "devices": [
+     "XDL_DRV_RA",
+     "XDL_DRV_RB"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Differential loads: equal (rise / fall symmetry of DLP / DLN).",
+    "shield": false
+   },
+   {
+    "tag": "RC1",
+    "kind": "resistor",
+    "devices": [
+     "XDL_DRV_RC"
+    ],
+    "match": false,
+    "dummies": true,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: unit stripes of one width and length, serpentine in one direction; dummies: dummy stripe on each side; protection: p+ ring on ground; routing: both ends away from clocks; contacts doubled; description: Common-mode load (VC): on the axis between RA and RB.",
+    "shield": false
+   },
+   {
+    "tag": "MB1",
+    "kind": "group",
+    "devices": [
+     "XDL_DRV_MT"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Tail unit.",
+    "shield": false
+   },
+   {
+    "tag": "MB1",
+    "kind": "matched_bias",
+    "devices": [
+     "XBT_MB"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: unit devices interdigitated; dummies: dummy finger at both ends; protection: guard ring; away from switching blocks; routing: bias net short and shielded by distance; sources on one strap; description: Reference of all W 4 / L 0.5 tail units: same unit, same orientation as the tails; tail currents set CML swing and delay (fc), so place it in the loop-2 cluster next to DL / CNV and share their VSS.",
+    "shield": true
+   }
+  ]
+ },
+ "nets": {
+  "DL_DRV_S": {
+   "connections": [
+    "XDL_DRV_MT.D",
+    "XDL_DRV_MA.S",
+    "XDL_DRV_MB.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VBN": {
+   "connections": [
+    "XDL_DRV_MT.G",
+    "XBT_MB.D",
+    "XBT_MB.G"
+   ],
+   "type": "bias",
+   "is_pin": true,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded. | Tail bias: shielded. | Pre-amp tails: shielded bias line. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias. | Tail bias. | One shielded VBN rail along the row from BT. | Tail bias. | VBN line = diode gate / drain: from here to the tails short and shielded (the GHz tail switching kicks this line); from the pin to MB it carries the current and may be long. | Tail bias. | Tail bias. | Tail bias. | CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded. | CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded."
+  },
+  "VSS": {
+   "connections": [
+    "XDL_DRV_MT.S",
+    "XDL_DRV_MT.B",
+    "XDL_DRV_MA.B",
+    "XDL_DRV_MB.B",
+    "XDL_DRV_RA.SUB",
+    "XDL_DRV_RB.SUB",
+    "XDL_DRV_RC.SUB",
+    "XBT_MB.S",
+    "XBT_MB.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DLP": {
+   "connections": [
+    "XDL_DRV_MA.D",
+    "XDL_DRV_RA.B"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "DLN",
+   "designer_class": "clock",
+   "designer_rule": "Delay-line output -> CNV: abutted (<= 2 fF), equal to DLN. | DLP to the CML-to-CMOS input: abut CNV, <= 2 fF. | DLP: abut the converter. | CML input: abutted to the driver output, <= 2 fF. | Delay-line output -> CNV: abutted (<= 2 fF), equal to DLN. | Delay-line output -> CNV: abutted (<= 2 fF), equal to DLN."
+  },
+  "DL_MP": {
+   "connections": [
+    "XDL_DRV_MA.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "DL_MN",
+   "designer_class": "clock",
+   "designer_rule": "Mux -> driver: abutted. | Mux output bus (MP): joins five drains; shortest bus, equal to OUTN. | Mux output MP: abutted. | Mux -> driver: abutted. | Mux -> driver: abutted."
+  },
+  "DLN": {
+   "connections": [
+    "XDL_DRV_MB.D",
+    "XDL_DRV_RB.B"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "DLP",
+   "designer_class": "clock",
+   "designer_rule": "Mirror of DLP. | DLN: mirror of OUTP. | DLN. | Mirror of INP. | Mirror of DLP. | Mirror of DLP."
+  },
+  "DL_MN": {
+   "connections": [
+    "XDL_DRV_MB.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "DL_MP",
+   "designer_class": "clock",
+   "designer_rule": "Mux -> driver. | Mirror of OUTP. | Mux output MN. | Mux -> driver. | Mux -> driver."
+  },
+  "DL_DRV_VC": {
+   "connections": [
+    "XDL_DRV_RA.A",
+    "XDL_DRV_RB.A",
+    "XDL_DRV_RC.B"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VDDC": {
+   "connections": [
+    "XDL_DRV_RC.A"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "DL_DRV_BT",
+  "kind": "group",
+  "cell": null,
+  "floorplan_tag": "F8",
+  "instances": [
+   "DL_DRV_BT"
+  ]
+ },
+ "images": [
+  {
+   "file": "cml_ddrv.png",
+   "kind": "schematic",
+   "cell": "cml_ddrv",
+   "title": "adc_prefasi2009: schematic sheet of cell cml_ddrv",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1446,
+    1171
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/cml_ddrv.png"
+  },
+  {
+   "file": "cml_dline.png",
+   "kind": "schematic",
+   "cell": "cml_dline",
+   "title": "adc_prefasi2009: schematic sheet of cell cml_dline",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    1142
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/cml_dline.png"
+  },
+  {
+   "file": "cml_bias.png",
+   "kind": "schematic",
+   "cell": "cml_bias",
+   "title": "adc_prefasi2009: schematic sheet of cell cml_bias",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    1881,
+    460
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/cml_bias.png"
+  }
+ ]
+}

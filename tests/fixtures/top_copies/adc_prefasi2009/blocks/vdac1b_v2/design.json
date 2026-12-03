@@ -1,0 +1,315 @@
+{
+ "name": "adc_prefasi2009__vdac1b_v2",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block vdac1b_v2 of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[vdac1b] 1-bit DAC = three inverters scaled x1, x2.7, x7.29; the last one (MP3 / MN3, 3 fingers) switches the output between the reference rails VRP / VRN (DAC1: VR1 / VSS into R_f; DAC2: VR2P / VR2N into R_DAC2). Pre-drivers on VDDD.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: driver (MP1, MN1, MP2, MN2, cell vdac1b): Pre-driver inverters (VDDD): std-cell style. | driver (MP3, MN3, cell vdac1b): DAC switch: on-resistance (DAC1 87 / 196 ohm, in series with 2.5 kohm) sets the level, its edge sets the pulse timing. The P and N instances (DA1P / DA1N, DA2P / DA2N) must be identical and mirrored: a rise / fall skew of the differential DAC1 edge is HD2 (20 ps -> HD2 -67 dBc in HR; nominal 1.8 ps). | well_iso (MP3, cell vdac1b): Body on VRP (VR1 / VR2P), not on VDDD: own n-well with its own n+ tie to VRP, separated from the VDDD well of MP1 / MP2. Guard rings wanted: p+ ring to VSS around MN3; the VRP n-well ring around MP3: Reference-rail devices: switching current of the DAC returns on the reference, not on VDDD. Place in the ADC: Loop-2 cluster below the comparator / OA3 (VDDC): folded delay line abutting CNV abutting DA2P / DA2N; BT inside (deviation from arch: VBN short). Minimum wiring C on every net of this cluster. This layout is used 2 times in the ADC (DA2P, DA2N), so it must work with any neighbour.\n\nLabels given from outside for this block; they are part of the requirement:\n- DRV1 (group; XMP1, XMN1, XMP2, XMN2): matching: see the note; dummies: -; protection: -; routing: -; description: Pre-driver inverters (VDDD): std-cell style.\n- DRV2 (group; XMP3, XMN3): matching: see the note; dummies: -; protection: -; routing: -; description: DAC switch: on-resistance (DAC1 87 / 196 ohm, in series with 2.5 kohm) sets the level, its edge sets the pulse timing. The P and N instances (DA1P / DA1N, DA2P / DA2N) must be identical and mirrored: a rise / fall skew of the differential DAC1 edge is HD2 (20 ps -> HD2 -67 dBc in HR; nominal 1.8 ps).\n- WELL1 (group; XMP3): matching: see the note; dummies: -; protection: -; routing: -; description: Body on VRP (VR1 / VR2P), not on VDDD: own n-well with its own n+ tie to VRP, separated from the VDDD well of MP1 / MP2.",
+  "targets": {}
+ },
+ "pins": [
+  "VDD",
+  "VSS",
+  "IN",
+  "OUT",
+  "VRN",
+  "VRP"
+ ],
+ "netlist": ".subckt adc_prefasi2009__vdac1b_v2 VDD VSS IN OUT VRN VRP\nXMP1 N1 IN VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXMN1 N1 IN VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXMP2 N2 N1 VDD VDD sky130_fd_pr__pfet_01v8 W=5.4 L=0.15 m=1\nXMN2 N2 N1 VSS VSS sky130_fd_pr__nfet_01v8 W=2.7 L=0.15 m=1\nXMP3 OUT N2 VRP VRP sky130_fd_pr__pfet_01v8 W=4.86 L=0.15 m=3\nXMN3 OUT N2 VRN VSS sky130_fd_pr__nfet_01v8 W=2.43 L=0.15 m=3\n.ends\n",
+ "devices": {
+  "XMP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "N1",
+   "G": "IN",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DA2P",
+    "MP1"
+   ],
+   "cell": "vdac1b"
+  },
+  "XMN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "N1",
+   "G": "IN",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DA2P",
+    "MN1"
+   ],
+   "cell": "vdac1b"
+  },
+  "XMP2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "N2",
+   "G": "N1",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 5.4,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DA2P",
+    "MP2"
+   ],
+   "cell": "vdac1b"
+  },
+  "XMN2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "N2",
+   "G": "N1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.7,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DA2P",
+    "MN2"
+   ],
+   "cell": "vdac1b"
+  },
+  "XMP3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "OUT",
+   "G": "N2",
+   "S": "VRP",
+   "B": "VRP",
+   "w": 4.86,
+   "l": 0.15,
+   "m": 3,
+   "path": [
+    "DA2P",
+    "MP3"
+   ],
+   "cell": "vdac1b"
+  },
+  "XMN3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUT",
+   "G": "N2",
+   "S": "VRN",
+   "B": "VSS",
+   "w": 2.43,
+   "l": 0.15,
+   "m": 3,
+   "path": [
+    "DA2P",
+    "MN3"
+   ],
+   "cell": "vdac1b"
+  }
+ },
+ "notes": {
+  "matching": [],
+  "matched_net_pairs": [],
+  "sensitive_nets": [],
+  "supply_nets": [
+   "VDD",
+   "VSS"
+  ],
+  "bias_nets": [],
+  "noisy_nets": [
+   "IN"
+  ],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "DRV1",
+    "kind": "group",
+    "devices": [
+     "XMP1",
+     "XMN1",
+     "XMP2",
+     "XMN2"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Pre-driver inverters (VDDD): std-cell style.",
+    "shield": false
+   },
+   {
+    "tag": "DRV2",
+    "kind": "group",
+    "devices": [
+     "XMP3",
+     "XMN3"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: DAC switch: on-resistance (DAC1 87 / 196 ohm, in series with 2.5 kohm) sets the level, its edge sets the pulse timing. The P and N instances (DA1P / DA1N, DA2P / DA2N) must be identical and mirrored: a rise / fall skew of the differential DAC1 edge is HD2 (20 ps -> HD2 -67 dBc in HR; nominal 1.8 ps).",
+    "shield": false
+   },
+   {
+    "tag": "WELL1",
+    "kind": "group",
+    "devices": [
+     "XMP3"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Body on VRP (VR1 / VR2P), not on VDDD: own n-well with its own n+ tie to VRP, separated from the VDDD well of MP1 / MP2.",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "N1": {
+   "connections": [
+    "XMP1.D",
+    "XMN1.D",
+    "XMP2.G",
+    "XMN2.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Internal. | Internal. | Internal."
+  },
+  "IN": {
+   "connections": [
+    "XMP1.G",
+    "XMN1.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "clock",
+   "designer_rule": "CNV -> DA2P. | Y2B to DA2P input. | Retimed bit (DAC1: QR / QRB) or Y2 / Y2B (DAC2): equal length in both instances. | CNV -> DA2P. | CNV -> DA2P."
+  },
+  "VDD": {
+   "connections": [
+    "XMP1.S",
+    "XMP1.B",
+    "XMP2.S",
+    "XMP2.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VSS": {
+   "connections": [
+    "XMN1.S",
+    "XMN1.B",
+    "XMN2.S",
+    "XMN2.B",
+    "XMN3.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "N2": {
+   "connections": [
+    "XMP2.D",
+    "XMN2.D",
+    "XMP3.G",
+    "XMN3.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Gate of the DAC switch: short. | Gate of the DAC switch: short. | Gate of the DAC switch: short."
+  },
+  "OUT": {
+   "connections": [
+    "XMP3.D",
+    "XMN3.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VRP": {
+   "connections": [
+    "XMP3.S",
+    "XMP3.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VRN": {
+   "connections": [
+    "XMN3.S"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "vdac1b_v2",
+  "kind": "cell",
+  "cell": "vdac1b",
+  "floorplan_tag": "F8",
+  "instances": [
+   "DA2P",
+   "DA2N"
+  ]
+ },
+ "images": [
+  {
+   "file": "vdac1b.png",
+   "kind": "schematic",
+   "cell": "vdac1b",
+   "title": "adc_prefasi2009: schematic sheet of cell vdac1b",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    835
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/vdac1b.png"
+  }
+ ]
+}

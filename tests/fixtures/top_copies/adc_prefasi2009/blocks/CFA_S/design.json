@@ -1,0 +1,694 @@
+{
+ "name": "adc_prefasi2009__CFA_S",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block CFA_S of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[cb_f] Half bank of the RC-filter capacitor C_f between MQP and MQN: 12 fixed + 15 switched units + 33 HR units (MODE) of 9.51 um MIM; two instances (CFA, CFB) wired anti-parallel give 7.49 pF (HB) / +12.40 pF (HR) differential.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: cap_bank (C0, C0S, C1S, C2S, C3S, CMS, cell cb_f): 60 units of ONE square MIM (9.51 um): 12 fixed + 1 / 2 / 4 / 8 switched + 33 HR units. The bank trims the RC time constant (+-40 % process spread); the bit weights only set the trim step (1 unit = 3.7 %), so what really matters is that the P and N instances of the bank are identical. The point-symmetric map keeps each bit centred on the bank; a contiguous-per-bit layout is acceptable if the T-bus routing gets too dense. C_f is built as TWO anti-parallel half banks (CFA: A = MQP, CFB: A = MQN): a single bank with all switches on one plate gave HD2 = -70 dBc in HR (single-ended TG nonlinearity), the split gives -89 dBc. | matched_switch (MN0, MP0, MN1, MP1, MN2, MP2, MN3, MP3, MNM, MPM, cell cb_f): Low-Vt transmission gates on the bottom-plate (op-amp-output) side; their on-resistance is in series with R_z and carries the capacitor current, so N and P of each gate sit side by side and the gates of a bit are identical in the P and N bank instances. Switch fingers scale with the bit (MN0/MN1 1, MN2 2, MN3 4, MNM 8 fingers). | digital (MIP0, MIN0, MIP1, MIN1, MIP2, MIN2, MIP3, MIN3, MIPM, MINM, cell cb_f): Static gate-drive inverters for the PMOS of each TG (S -> SB); std-cell style next to the switch row, outside the dummy ring. Guard rings wanted: p+ ring to VSS around the switch / inverter row, n-well ring to VDDA around the PMOS: The TG row is the only active part of the bank; keeps its junctions and the trim-line edges from the array and the virtual ground. Place in the ADC: C_f half banks: two identical columns at the bottom left (largest object, 46 % of device area), under RIN so MQ is short; anti-parallel wiring with equal MQP / MQN lengths.\n\nLabels given from outside for this block; they are part of the requirement:\n- SW1 (matched_switch; XCFA_MN0, XCFA_MP0, XCFA_MN1, XCFA_MP1, XCFA_MN2, XCFA_MP2, XCFA_MN3, XCFA_MP3, XCFA_MNM, XCFA_MPM): matching: match: identical units, interdigitated or mirrored about the output node; dummies: dummy finger at both ends; protection: shared guard ring; routing: control signals as an equal-length pair; the switched node short; description: Low-Vt transmission gates on the bottom-plate (op-amp-output) side; their on-resistance is in series with R_z and carries the capacitor current, so N and P of each gate sit side by side and the gates of a bit are identical in the P and N bank instances. Switch fingers scale with the bit (MN0/MN1 1, MN2 2, MN3 4, MNM 8 fingers).\n- INV1 (digital; XCFA_MIP0, XCFA_MIN0, XCFA_MIP1, XCFA_MIN1, XCFA_MIP2, XCFA_MIN2, XCFA_MIP3, XCFA_MIN3, XCFA_MIPM, XCFA_MINM): matching: standard-cell style: one N row, one P row, in signal order; dummies: none; protection: own guard ring; n-well and substrate taps along the rows (latch-up); away from analog blocks; routing: clock enters at the first stage that uses it; keep clocks off sensitive nets, cross them at right angles; description: Static gate-drive inverters for the PMOS of each TG (S -> SB); std-cell style next to the switch row, outside the dummy ring.",
+  "targets": {}
+ },
+ "pins": [
+  "VDDA",
+  "VSS",
+  "CFA_T0",
+  "CFA_T1",
+  "CFA_T2",
+  "CFA_T3",
+  "CFA_TM",
+  "MODE",
+  "MQN",
+  "T0",
+  "T1",
+  "T2",
+  "T3"
+ ],
+ "netlist": ".subckt adc_prefasi2009__CFA_S VDDA VSS CFA_T0 CFA_T1 CFA_T2 CFA_T3 CFA_TM MODE MQN T0 T1 T2 T3\nXCFA_MN0 CFA_T0 T0 MQN VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=1\nXCFA_MP0 CFA_T0 CFA_SB0 MQN VDDA sky130_fd_pr__pfet_01v8_lvt W=8 L=0.35 m=1\nXCFA_MIP0 CFA_SB0 T0 VDDA VDDA sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXCFA_MIN0 CFA_SB0 T0 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXCFA_MN1 CFA_T1 T1 MQN VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=1\nXCFA_MP1 CFA_T1 CFA_SB1 MQN VDDA sky130_fd_pr__pfet_01v8_lvt W=8 L=0.35 m=1\nXCFA_MIP1 CFA_SB1 T1 VDDA VDDA sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXCFA_MIN1 CFA_SB1 T1 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXCFA_MN2 CFA_T2 T2 MQN VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=2\nXCFA_MP2 CFA_T2 CFA_SB2 MQN VDDA sky130_fd_pr__pfet_01v8_lvt W=8 L=0.35 m=2\nXCFA_MIP2 CFA_SB2 T2 VDDA VDDA sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXCFA_MIN2 CFA_SB2 T2 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXCFA_MN3 CFA_T3 T3 MQN VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=4\nXCFA_MP3 CFA_T3 CFA_SB3 MQN VDDA sky130_fd_pr__pfet_01v8_lvt W=8 L=0.35 m=4\nXCFA_MIP3 CFA_SB3 T3 VDDA VDDA sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXCFA_MIN3 CFA_SB3 T3 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXCFA_MNM CFA_TM MODE MQN VSS sky130_fd_pr__nfet_01v8_lvt W=4 L=0.15 m=8\nXCFA_MPM CFA_TM CFA_SBM MQN VDDA sky130_fd_pr__pfet_01v8_lvt W=8 L=0.35 m=8\nXCFA_MIPM CFA_SBM MODE VDDA VDDA sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXCFA_MINM CFA_SBM MODE VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\n.ends\n",
+ "devices": {
+  "XCFA_MN0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "CFA_T0",
+   "G": "T0",
+   "S": "MQN",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MN0"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MP0": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "CFA_T0",
+   "G": "CFA_SB0",
+   "S": "MQN",
+   "B": "VDDA",
+   "w": 8.0,
+   "l": 0.35,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MP0"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MIP0": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CFA_SB0",
+   "G": "T0",
+   "S": "VDDA",
+   "B": "VDDA",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MIP0"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MIN0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CFA_SB0",
+   "G": "T0",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MIN0"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "CFA_T1",
+   "G": "T1",
+   "S": "MQN",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MN1"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "CFA_T1",
+   "G": "CFA_SB1",
+   "S": "MQN",
+   "B": "VDDA",
+   "w": 8.0,
+   "l": 0.35,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MP1"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MIP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CFA_SB1",
+   "G": "T1",
+   "S": "VDDA",
+   "B": "VDDA",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MIP1"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MIN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CFA_SB1",
+   "G": "T1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MIN1"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MN2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "CFA_T2",
+   "G": "T2",
+   "S": "MQN",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 2,
+   "path": [
+    "CFA",
+    "MN2"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MP2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "CFA_T2",
+   "G": "CFA_SB2",
+   "S": "MQN",
+   "B": "VDDA",
+   "w": 8.0,
+   "l": 0.35,
+   "m": 2,
+   "path": [
+    "CFA",
+    "MP2"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MIP2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CFA_SB2",
+   "G": "T2",
+   "S": "VDDA",
+   "B": "VDDA",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MIP2"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MIN2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CFA_SB2",
+   "G": "T2",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MIN2"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MN3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "CFA_T3",
+   "G": "T3",
+   "S": "MQN",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 4,
+   "path": [
+    "CFA",
+    "MN3"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MP3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "CFA_T3",
+   "G": "CFA_SB3",
+   "S": "MQN",
+   "B": "VDDA",
+   "w": 8.0,
+   "l": 0.35,
+   "m": 4,
+   "path": [
+    "CFA",
+    "MP3"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MIP3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CFA_SB3",
+   "G": "T3",
+   "S": "VDDA",
+   "B": "VDDA",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MIP3"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MIN3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CFA_SB3",
+   "G": "T3",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MIN3"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MNM": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "CFA_TM",
+   "G": "MODE",
+   "S": "MQN",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 8,
+   "path": [
+    "CFA",
+    "MNM"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MPM": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "CFA_TM",
+   "G": "CFA_SBM",
+   "S": "MQN",
+   "B": "VDDA",
+   "w": 8.0,
+   "l": 0.35,
+   "m": 8,
+   "path": [
+    "CFA",
+    "MPM"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MIPM": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CFA_SBM",
+   "G": "MODE",
+   "S": "VDDA",
+   "B": "VDDA",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MIPM"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_MINM": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CFA_SBM",
+   "G": "MODE",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CFA",
+    "MINM"
+   ],
+   "cell": "cb_f"
+  }
+ },
+ "notes": {
+  "matching": [],
+  "matched_net_pairs": [],
+  "sensitive_nets": [],
+  "supply_nets": [
+   "VDDA",
+   "VSS"
+  ],
+  "bias_nets": [],
+  "noisy_nets": [],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "SW1",
+    "kind": "matched_switch",
+    "devices": [
+     "XCFA_MN0",
+     "XCFA_MP0",
+     "XCFA_MN1",
+     "XCFA_MP1",
+     "XCFA_MN2",
+     "XCFA_MP2",
+     "XCFA_MN3",
+     "XCFA_MP3",
+     "XCFA_MNM",
+     "XCFA_MPM"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: identical units, interdigitated or mirrored about the output node; dummies: dummy finger at both ends; protection: shared guard ring; routing: control signals as an equal-length pair; the switched node short; description: Low-Vt transmission gates on the bottom-plate (op-amp-output) side; their on-resistance is in series with R_z and carries the capacitor current, so N and P of each gate sit side by side and the gates of a bit are identical in the P and N bank instances. Switch fingers scale with the bit (MN0/MN1 1, MN2 2, MN3 4, MNM 8 fingers).",
+    "shield": false
+   },
+   {
+    "tag": "INV1",
+    "kind": "digital",
+    "devices": [
+     "XCFA_MIP0",
+     "XCFA_MIN0",
+     "XCFA_MIP1",
+     "XCFA_MIN1",
+     "XCFA_MIP2",
+     "XCFA_MIN2",
+     "XCFA_MIP3",
+     "XCFA_MIN3",
+     "XCFA_MIPM",
+     "XCFA_MINM"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: standard-cell style: one N row, one P row, in signal order; dummies: none; protection: own guard ring; n-well and substrate taps along the rows (latch-up); away from analog blocks; routing: clock enters at the first stage that uses it; keep clocks off sensitive nets, cross them at right angles; description: Static gate-drive inverters for the PMOS of each TG (S -> SB); std-cell style next to the switch row, outside the dummy ring.",
+    "shield": true
+   }
+  ]
+ },
+ "nets": {
+  "CFA_T0": {
+   "connections": [
+    "XCFA_MN0.D",
+    "XCFA_MP0.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "T0": {
+   "connections": [
+    "XCFA_MN0.G",
+    "XCFA_MIP0.G",
+    "XCFA_MIN0.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Static trim bits T0..T3 (all banks): digital DC lines along the switch side of the bank row, never over the top-plate grids. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bit (top-level T0): minimum-width digital DC line, routed outside the array along the switch row, never across the top-plate grid. | Static trim bits T0..T3 (all banks): digital DC lines along the switch side of the bank row, never over the top-plate grids. | Static trim bits T0..T3 (all banks): digital DC lines along the switch side of the bank row, never over the top-plate grids."
+  },
+  "MQN": {
+   "connections": [
+    "XCFA_MN0.S",
+    "XCFA_MP0.S",
+    "XCFA_MN1.S",
+    "XCFA_MP1.S",
+    "XCFA_MN2.S",
+    "XCFA_MP2.S",
+    "XCFA_MN3.S",
+    "XCFA_MP3.S",
+    "XCFA_MNM.S",
+    "XCFA_MPM.S"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VSS": {
+   "connections": [
+    "XCFA_MN0.B",
+    "XCFA_MIN0.S",
+    "XCFA_MIN0.B",
+    "XCFA_MN1.B",
+    "XCFA_MIN1.S",
+    "XCFA_MIN1.B",
+    "XCFA_MN2.B",
+    "XCFA_MIN2.S",
+    "XCFA_MIN2.B",
+    "XCFA_MN3.B",
+    "XCFA_MIN3.S",
+    "XCFA_MIN3.B",
+    "XCFA_MNM.B",
+    "XCFA_MINM.S",
+    "XCFA_MINM.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CFA_SB0": {
+   "connections": [
+    "XCFA_MP0.G",
+    "XCFA_MIP0.D",
+    "XCFA_MIN0.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VDDA": {
+   "connections": [
+    "XCFA_MP0.B",
+    "XCFA_MIP0.S",
+    "XCFA_MIP0.B",
+    "XCFA_MP1.B",
+    "XCFA_MIP1.S",
+    "XCFA_MIP1.B",
+    "XCFA_MP2.B",
+    "XCFA_MIP2.S",
+    "XCFA_MIP2.B",
+    "XCFA_MP3.B",
+    "XCFA_MIP3.S",
+    "XCFA_MIP3.B",
+    "XCFA_MPM.B",
+    "XCFA_MIPM.S",
+    "XCFA_MIPM.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CFA_T1": {
+   "connections": [
+    "XCFA_MN1.D",
+    "XCFA_MP1.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "T1": {
+   "connections": [
+    "XCFA_MN1.G",
+    "XCFA_MIP1.G",
+    "XCFA_MIN1.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0."
+  },
+  "CFA_SB1": {
+   "connections": [
+    "XCFA_MP1.G",
+    "XCFA_MIP1.D",
+    "XCFA_MIN1.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CFA_T2": {
+   "connections": [
+    "XCFA_MN2.D",
+    "XCFA_MP2.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "T2": {
+   "connections": [
+    "XCFA_MN2.G",
+    "XCFA_MIP2.G",
+    "XCFA_MIN2.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0."
+  },
+  "CFA_SB2": {
+   "connections": [
+    "XCFA_MP2.G",
+    "XCFA_MIP2.D",
+    "XCFA_MIN2.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CFA_T3": {
+   "connections": [
+    "XCFA_MN3.D",
+    "XCFA_MP3.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "T3": {
+   "connections": [
+    "XCFA_MN3.G",
+    "XCFA_MIP3.G",
+    "XCFA_MIN3.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0. | As S0."
+  },
+  "CFA_SB3": {
+   "connections": [
+    "XCFA_MP3.G",
+    "XCFA_MIP3.D",
+    "XCFA_MIN3.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CFA_TM": {
+   "connections": [
+    "XCFA_MNM.D",
+    "XCFA_MPM.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "MODE": {
+   "connections": [
+    "XCFA_MNM.G",
+    "XCFA_MIPM.G",
+    "XCFA_MINM.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Static HB / HR select: digital DC. | Static HB / HR select: digital DC line outside the array. | Static HB / HR select: digital DC line outside the array. | Static MODE line: digital DC, away from X1. | Static HB / HR select: digital DC. | Static HB / HR select: digital DC."
+  },
+  "CFA_SBM": {
+   "connections": [
+    "XCFA_MPM.G",
+    "XCFA_MIPM.D",
+    "XCFA_MINM.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "CFA_S",
+  "kind": "group",
+  "cell": null,
+  "floorplan_tag": "F2",
+  "instances": [
+   "CFA_S"
+  ]
+ },
+ "images": [
+  {
+   "file": "cb_f.png",
+   "kind": "schematic",
+   "cell": "cb_f",
+   "title": "adc_prefasi2009: schematic sheet of cell cb_f",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2375,
+    1842
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/cb_f.png"
+  }
+ ]
+}

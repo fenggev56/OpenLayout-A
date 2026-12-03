@@ -1,0 +1,463 @@
+{
+ "made": "2026-11-26 16:53",
+ "pack": "pll",
+ "sources": {
+  "layouts_taken_apart": 7,
+  "sign_off_layouts": 6,
+  "block_measurements": 10,
+  "lessons": 3
+ },
+ "numbers": {
+  "loop_k": 1.35,
+  "wire_fF_per_um_dense": 0.197,
+  "wire_fF_per_um_p90": 0.292,
+  "coupling_share_median": 0.474,
+  "loop_wire_over_device_for_5pct": 0.039,
+  "loop_wire_over_device_for_10pct": 0.082,
+  "loop_wire_over_device_for_20pct": 0.185
+ },
+ "suggested_limits": {
+  "RT-18.max_wire_over_device_loop": 0.185,
+  "RT-20.max_ohm": {
+   "note": "depends on the block's current: R <= 0.02 x V / I",
+   "values_seen_ohm": [
+    7.5,
+    7.5,
+    59.0,
+    59.0,
+    94.3,
+    94.3,
+    107.4,
+    107.4
+   ],
+   "smallest": 7.5
+  }
+ },
+ "rules_now": {
+  "RT-18.max_wire_over_device_loop": 0.25,
+  "RT-20.max_ohm": 25.0
+ },
+ "loop_points": [
+  {
+   "run": "runs/pll_schober2016/20261126_014940",
+   "wire_over_device": 0.83,
+   "loss_from_wire_pct": 56.5,
+   "k": 1.57,
+   "coupling_share": 0.58,
+   "wire_fF": [
+    16.1,
+    21.3
+   ],
+   "device_fF": [
+    15.4,
+    28.8
+   ],
+   "half_wire_pct": null,
+   "quarter_wire_pct": null
+  },
+  {
+   "run": "runs/pll_schober2016/20261126_064208",
+   "wire_over_device": 0.553,
+   "loss_from_wire_pct": 45.8,
+   "k": 1.53,
+   "coupling_share": 0.56,
+   "wire_fF": [
+    10.3,
+    19.1
+   ],
+   "device_fF": [
+    15.4,
+    28.8
+   ],
+   "half_wire_pct": -29.2,
+   "quarter_wire_pct": -17.0
+  },
+  {
+   "run": "runs/pll_schober2016/20261126_065851",
+   "wire_over_device": 0.73,
+   "loss_from_wire_pct": 51.2,
+   "k": 1.44,
+   "coupling_share": 0.59,
+   "wire_fF": [
+    13.6,
+    20.4
+   ],
+   "device_fF": [
+    15.4,
+    28.8
+   ],
+   "half_wire_pct": null,
+   "quarter_wire_pct": null
+  },
+  {
+   "run": "runs/pll_shi2007/20261125_230829",
+   "wire_over_device": 0.3,
+   "loss_from_wire_pct": 28.9,
+   "k": 1.35,
+   "coupling_share": 0.36,
+   "wire_fF": [
+    12.0,
+    62.7
+   ],
+   "device_fF": [
+    93.7,
+    154.9
+   ],
+   "half_wire_pct": null,
+   "quarter_wire_pct": null
+  },
+  {
+   "run": "runs/pll_shi2007/20261125_231318",
+   "wire_over_device": 0.164,
+   "loss_from_wire_pct": 16.5,
+   "k": 1.2,
+   "coupling_share": 0.27,
+   "wire_fF": [
+    10.2,
+    38.2
+   ],
+   "device_fF": [
+    93.7,
+    154.9
+   ],
+   "half_wire_pct": null,
+   "quarter_wire_pct": null
+  },
+  {
+   "run": "runs/pll_williams2004/20261125_230829",
+   "wire_over_device": 0.105,
+   "loss_from_wire_pct": 10.3,
+   "k": 1.1,
+   "coupling_share": 0.1,
+   "wire_fF": [
+    74.4,
+    91.3
+   ],
+   "device_fF": [
+    797.8,
+    809.6
+   ],
+   "half_wire_pct": null,
+   "quarter_wire_pct": null
+  },
+  {
+   "run": "runs/pll_williams2004/20261125_231318",
+   "wire_over_device": 0.21,
+   "loss_from_wire_pct": 20.3,
+   "k": 1.21,
+   "coupling_share": 0.26,
+   "wire_fF": [
+    162.1,
+    175.5
+   ],
+   "device_fF": [
+    797.8,
+    809.6
+   ],
+   "half_wire_pct": -11.0,
+   "quarter_wire_pct": -5.8
+  }
+ ],
+ "wire_per_um": [
+  {
+   "layout": "runs/_resignoff/pll_schober2016/20261126_014940",
+   "nets": 34,
+   "fF_per_um_median": 0.219,
+   "fF_per_um_p90": 0.258,
+   "coupling_share_median": 0.571
+  },
+  {
+   "layout": "runs/_resignoff/pll_schober2016/20261126_065851",
+   "nets": 35,
+   "fF_per_um_median": 0.202,
+   "fF_per_um_p90": 0.304,
+   "coupling_share_median": 0.53
+  },
+  {
+   "layout": "runs/_resignoff/pll_shi2007/20261125_230829",
+   "nets": 49,
+   "fF_per_um_median": 0.186,
+   "fF_per_um_p90": 0.281,
+   "coupling_share_median": 0.442
+  },
+  {
+   "layout": "runs/_resignoff/pll_shi2007/20261125_231318",
+   "nets": 56,
+   "fF_per_um_median": 0.16,
+   "fF_per_um_p90": 0.24,
+   "coupling_share_median": 0.462
+  },
+  {
+   "layout": "runs/_resignoff/pll_williams2004/20261125_230829",
+   "nets": 40,
+   "fF_per_um_median": 0.193,
+   "fF_per_um_p90": 0.335,
+   "coupling_share_median": 0.342
+  },
+  {
+   "layout": "runs/_resignoff/pll_williams2004/20261125_231318",
+   "nets": 48,
+   "fF_per_um_median": 0.201,
+   "fF_per_um_p90": 0.391,
+   "coupling_share_median": 0.485
+  }
+ ],
+ "supply_points": [
+  {
+   "layout": "runs/_resignoff/pll_schober2016/20261126_014940",
+   "extra_loss_with_R_points": -3.5,
+   "supplies": {
+    "VDD": {
+     "volts": 1.8,
+     "current_mA": 0.335,
+     "pin_to_devices_ohm_median": 239.3,
+     "drop_pct_of_supply": 4.5,
+     "ohm_for_2pct_drop": 107.4
+    }
+   }
+  },
+  {
+   "layout": "runs/_resignoff/pll_schober2016/20261126_065851",
+   "extra_loss_with_R_points": -3.7,
+   "supplies": {
+    "VDD": {
+     "volts": 1.8,
+     "current_mA": 0.335,
+     "pin_to_devices_ohm_median": 239.0,
+     "drop_pct_of_supply": 4.5,
+     "ohm_for_2pct_drop": 107.4
+    }
+   }
+  },
+  {
+   "layout": "runs/_resignoff/pll_shi2007/20261125_230829",
+   "extra_loss_with_R_points": -3.6,
+   "supplies": {
+    "VDD": {
+     "volts": 1.8,
+     "current_mA": 0.61,
+     "pin_to_devices_ohm_median": 163.9,
+     "drop_pct_of_supply": 5.6,
+     "ohm_for_2pct_drop": 59.0
+    }
+   }
+  },
+  {
+   "layout": "runs/_resignoff/pll_shi2007/20261125_231318",
+   "extra_loss_with_R_points": -4.3,
+   "supplies": {
+    "VDD": {
+     "volts": 1.8,
+     "current_mA": 0.61,
+     "pin_to_devices_ohm_median": 159.7,
+     "drop_pct_of_supply": 5.4,
+     "ohm_for_2pct_drop": 59.0
+    }
+   }
+  },
+  {
+   "layout": "runs/_resignoff/pll_williams2004/20261125_230829",
+   "extra_loss_with_R_points": -13.7,
+   "supplies": {
+    "VDD": {
+     "volts": 1.8,
+     "current_mA": 0.382,
+     "pin_to_devices_ohm_median": 193.0,
+     "drop_pct_of_supply": 4.1,
+     "ohm_for_2pct_drop": 94.3
+    },
+    "VREG": {
+     "volts": 1.6,
+     "current_mA": 4.288,
+     "pin_to_devices_ohm_median": 68.7,
+     "drop_pct_of_supply": 18.4,
+     "ohm_for_2pct_drop": 7.5
+    }
+   }
+  },
+  {
+   "layout": "runs/_resignoff/pll_williams2004/20261125_231318",
+   "extra_loss_with_R_points": -24.9,
+   "supplies": {
+    "VDD": {
+     "volts": 1.8,
+     "current_mA": 0.382,
+     "pin_to_devices_ohm_median": 239.0,
+     "drop_pct_of_supply": 5.1,
+     "ohm_for_2pct_drop": 94.3
+    },
+    "VREG": {
+     "volts": 1.6,
+     "current_mA": 4.288,
+     "pin_to_devices_ohm_median": 98.7,
+     "drop_pct_of_supply": 26.5,
+     "ohm_for_2pct_drop": 7.5
+    }
+   }
+  }
+ ],
+ "block_points": [
+  {
+   "measure": "runs/pll_schober2016/20261126_130704/blocks/F1_VCO/measure_0",
+   "block": "pll_schober2016__F1_VCO",
+   "f_out_change_pct": -59.33,
+   "by_view": {
+    "pex": -56.53,
+    "rc": -59.33
+   },
+   "loop_wire_over_device": 0.791,
+   "supply_paths_ohm": {
+    "VDD": 127.2,
+    "VSS": 101.6
+   }
+  },
+  {
+   "measure": "runs/pll_schober2016/20261126_130704/blocks/F1_VCO/measure_b1",
+   "block": "pll_schober2016__F1_VCO",
+   "f_out_change_pct": -67.34,
+   "by_view": {
+    "pex": -65.17,
+    "rc": -67.34
+   },
+   "loop_wire_over_device": 0.977,
+   "supply_paths_ohm": {
+    "VDD": 128.5,
+    "VSS": 104.2
+   }
+  },
+  {
+   "measure": "runs/pll_schober2016/20261126_130704/blocks/dffc2l/measure_0",
+   "block": "pll_schober2016__dffc2l",
+   "f_out_change_pct": 0.0,
+   "by_view": {
+    "pex": 0.0,
+    "rc": 0.0
+   },
+   "loop_wire_over_device": 0.992,
+   "supply_paths_ohm": {
+    "VSS": 253.4,
+    "VDD": 346.2
+   }
+  },
+  {
+   "measure": "runs/pll_schober2016/20261126_130704/blocks/div2/measure_0",
+   "block": "pll_schober2016__div2",
+   "f_out_change_pct": 0.0,
+   "by_view": {
+    "pex": 0.0,
+    "rc": 0.0
+   },
+   "loop_wire_over_device": 0.613,
+   "supply_paths_ohm": {
+    "VSS": 130.8,
+    "VDD": 236.3
+   }
+  },
+  {
+   "measure": "runs/pll_schober2016/20261126_130704/blocks/div3/measure_0",
+   "block": "pll_schober2016__div3",
+   "f_out_change_pct": 0.13,
+   "by_view": {
+    "pex": 0.13,
+    "rc": 0.13
+   },
+   "loop_wire_over_device": 0.603,
+   "supply_paths_ohm": {
+    "VSS": 132.0,
+    "VDD": 236.1
+   }
+  },
+  {
+   "measure": "runs/pll_schober2016/20261126_151242/blocks/F1_VCO/measure_0",
+   "block": "pll_schober2016__F1_VCO",
+   "f_out_change_pct": -54.39,
+   "by_view": {
+    "pex": -51.03,
+    "rc": -54.39
+   },
+   "loop_wire_over_device": 0.835,
+   "supply_paths_ohm": {
+    "VDD": 126.0,
+    "VSS": 116.0
+   }
+  },
+  {
+   "measure": "runs/pll_schober2016/20261126_151242/blocks/F1_VCO/measure_b1",
+   "block": "pll_schober2016__F1_VCO",
+   "f_out_change_pct": -45.87,
+   "by_view": {
+    "pex": -42.43,
+    "rc": -45.87
+   },
+   "loop_wire_over_device": 0.437,
+   "supply_paths_ohm": {
+    "VDD": 132.1,
+    "VSS": 100.0
+   }
+  },
+  {
+   "measure": "runs/pll_schober2016/20261126_151242/blocks/dffc2l/measure_0",
+   "block": "pll_schober2016__dffc2l",
+   "f_out_change_pct": -0.0,
+   "by_view": {
+    "pex": -0.0,
+    "rc": -0.0
+   },
+   "loop_wire_over_device": 0.844,
+   "supply_paths_ohm": {
+    "VSS": 255.1,
+    "VDD": 348.3
+   }
+  },
+  {
+   "measure": "runs/pll_schober2016/20261126_151242/blocks/div2/measure_0",
+   "block": "pll_schober2016__div2",
+   "f_out_change_pct": 0.0,
+   "by_view": {
+    "pex": 0.0,
+    "rc": 0.0
+   },
+   "loop_wire_over_device": 0.655,
+   "supply_paths_ohm": {
+    "VSS": 130.2,
+    "VDD": 235.3
+   }
+  },
+  {
+   "measure": "runs/pll_schober2016/20261126_151242/blocks/div3/measure_0",
+   "block": "pll_schober2016__div3",
+   "f_out_change_pct": 0.13,
+   "by_view": {
+    "pex": 0.14,
+    "rc": 0.13
+   },
+   "loop_wire_over_device": 0.595,
+   "supply_paths_ohm": {
+    "VSS": 131.9,
+    "VDD": 236.3
+   }
+  }
+ ],
+ "lessons_by_cause": {
+  "placement": {
+   "tried": 3,
+   "accepted": 2,
+   "median_gain_points": 8.85
+  },
+  "detour": {
+   "tried": 3,
+   "accepted": 2,
+   "median_gain_points": 8.85
+  },
+  "coupling": {
+   "tried": 3,
+   "accepted": 2,
+   "median_gain_points": 8.85
+  },
+  "supply_resistance": {
+   "tried": 2,
+   "accepted": 2,
+   "median_gain_points": 8.85
+  }
+ }
+}

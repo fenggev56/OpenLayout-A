@@ -1,0 +1,556 @@
+{
+ "name": "adc_prefasi2009__OA3_RM1",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block OA3_RM1 of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[opamp3] Opamp3: same topology as opamp12 with 3x output stage and shorter L (53 dB, 674 MHz GBW, 2.6 mA): the integrator of loop 1 and the summing / integrating amplifier of loop 2 (feedback factor 0.25).",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: diff_pair (M2, M3, cell opamp3): PMOS low-Vt input pair (12 fingers of 10 / 0.45 um each), bodies on the source node S. Opamp3 sets the loop-2 bandwidth (Opamp3 GBW / 2: -1.3 dB, fc 65 -> 51 MHz): keep the input gate wires short (X3). | matched_bias (M1, M6, M7, M10, cell opamp3): All PMOS current sources on VBP (W 10 / L 1 unit, 32 + 96 + 96 + 16 fingers): M6 / M7 must match each other (output-stage currents of the two halves: symmetric slewing and output CM), M1 / M10 set the first-stage and CMFB currents. One array on the VDDA well, mirrored from OAB.MP0. | current_mirror (M4, M5, M14, M13, cell opamp3): First-stage NMOS loads M4 / M5 (gate NB from the CMFB diode M14); M13 is the matching diode on the other CMFB branch. M4 / M5 mismatch is input offset (gm4 / gm2) and asymmetry of the first-stage poles: interdigitate with M13 / M14 in the centre (arch: M14 inside the M4 / M5 array). | matched_pair (M8, M9, cell opamp3): Second-stage NMOS (24 fingers each, short L): P / N symmetric for the output stage (HD2 of the op-amp, CM balance). Sources directly on a wide VSS bus. | diff_pair (M11, M12, cell opamp3): CMFB error pair (VCM vs VCMFB) in its own n-well tied to SC: offset here is an output CM error only, but keep it a compact ABBA next to its tail M10. | matched_res (RM1p1, RM1p2, RM1p3, RM1p4, RM1p5, RM1p6, RM1p7, RM1p8, RM1p9, RM1p10, RM1p11, RM1p12, RM1p13, RM1p14, RM1p15, RM1p16, RM1p17, RM1p18, RM1p19, RM1p20, RM1p21, RM1p22, RM1p23, RM1p24, RM1p25, RM2p1, RM2p2, RM2p3, RM2p4, RM2p5, RM2p6, RM2p7, RM2p8, RM2p9, RM2p10, RM2p11, RM2p12, RM2p13, RM2p14, RM2p15, RM2p16, RM2p17, RM2p18, RM2p19, RM2p20, RM2p21, RM2p22, RM2p23, RM2p24, RM2p25, cell opamp3): Miller zero resistors (25 parallel strips each; dump.py prints m = 625, the schematic has mult = 25): set the phase margin of each half, interdigitated P / N strips next to their Miller caps. | matched_cap (CM1, CM2, cell opamp3): Miller caps (13.06 um MIM): equal P / N; place between the first-stage and the output-stage devices so XN -> RM -> CM -> OUT is short. Prefer the met3 bottom plate on OUT (low-Z) if LVS treats the MIM pins as permutable; otherwise keep as drawn. | matched_res (RCMFB1, RCMFB2, cell opamp3): CM sense resistors (xhigh poly, ~40 k): equal, so VCMFB is the true midpoint of OUTP / OUTN (a mismatch converts the differential output into a CM error and loads the outputs unequally). | matched_cap (CCMFB1, CCMFB2, cell opamp3): CM sense feed-through caps (4.84 um MIM): equal, next to MR2. Guard rings wanted: n-well ring on S (the input-pair well) inside a p+ ring to VSS: Input-pair well at a non-supply potential: separate well, its own ring; keeps substrate noise and the neighbouring VDDA well away from the most sensitive devices. | separate n-well on SC with its own n+ tie: Second floating well (CMFB pair body = SC). | p+ ring to VSS around the whole op-amp, n-well ring to VDDA outside: Each op-amp in its own ring; the loop filter sits next to the comparator / DAC switching.\n\nLabels given from outside for this block; they are part of the requirement:\n- MR1 (group; XOA3_RM1p1, XOA3_RM1p2, XOA3_RM1p3, XOA3_RM1p4, XOA3_RM1p5, XOA3_RM1p6, XOA3_RM1p7, XOA3_RM1p8, XOA3_RM1p9, XOA3_RM1p10, XOA3_RM1p11, XOA3_RM1p12, XOA3_RM1p13, XOA3_RM1p14, XOA3_RM1p15, XOA3_RM1p16, XOA3_RM1p17, XOA3_RM1p18, XOA3_RM1p19, XOA3_RM1p20, XOA3_RM1p21, XOA3_RM1p22, XOA3_RM1p23, XOA3_RM1p24, XOA3_RM1p25): matching: see the note; dummies: -; protection: -; routing: -; description: Miller zero resistors (25 parallel strips each; dump.py prints m = 625, the schematic has mult = 25): set the phase margin of each half, interdigitated P / N strips next to their Miller caps.",
+  "targets": {}
+ },
+ "pins": [
+  "VSS",
+  "OA3_XN",
+  "OA3_ZN"
+ ],
+ "netlist": ".subckt adc_prefasi2009__OA3_RM1 VSS OA3_XN OA3_ZN\nXOA3_RM1p1 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p2 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p3 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p4 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p5 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p6 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p7 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p8 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p9 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p10 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p11 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p12 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p13 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p14 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p15 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p16 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p17 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p18 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p19 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p20 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p21 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p22 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p23 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p24 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\nXOA3_RM1p25 OA3_XN OA3_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.71 mult=1 m=1\n.ends\n",
+ "devices": {
+  "XOA3_RM1p1": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p1"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p2": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p2"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p3": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p3"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p4": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p4"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p5": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p5"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p6": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p6"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p7": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p7"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p8": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p8"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p9": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p9"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p10": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p10"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p11": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p11"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p12": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p12"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p13": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p13"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p14": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p14"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p15": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p15"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p16": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p16"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p17": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p17"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p18": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p18"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p19": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p19"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p20": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p20"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p21": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p21"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p22": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p22"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p23": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p23"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p24": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p24"
+   ],
+   "cell": "opamp3"
+  },
+  "XOA3_RM1p25": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA3_XN",
+   "B_": "OA3_ZN",
+   "SUB": "VSS",
+   "l": 1.71,
+   "m": 1,
+   "path": [
+    "OA3",
+    "RM1p25"
+   ],
+   "cell": "opamp3"
+  }
+ },
+ "notes": {
+  "matching": [],
+  "matched_net_pairs": [],
+  "sensitive_nets": [],
+  "supply_nets": [
+   "VSS"
+  ],
+  "bias_nets": [],
+  "noisy_nets": [],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "MR1",
+    "kind": "group",
+    "devices": [
+     "XOA3_RM1p1",
+     "XOA3_RM1p2",
+     "XOA3_RM1p3",
+     "XOA3_RM1p4",
+     "XOA3_RM1p5",
+     "XOA3_RM1p6",
+     "XOA3_RM1p7",
+     "XOA3_RM1p8",
+     "XOA3_RM1p9",
+     "XOA3_RM1p10",
+     "XOA3_RM1p11",
+     "XOA3_RM1p12",
+     "XOA3_RM1p13",
+     "XOA3_RM1p14",
+     "XOA3_RM1p15",
+     "XOA3_RM1p16",
+     "XOA3_RM1p17",
+     "XOA3_RM1p18",
+     "XOA3_RM1p19",
+     "XOA3_RM1p20",
+     "XOA3_RM1p21",
+     "XOA3_RM1p22",
+     "XOA3_RM1p23",
+     "XOA3_RM1p24",
+     "XOA3_RM1p25"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Miller zero resistors (25 parallel strips each; dump.py prints m = 625, the schematic has mult = 25): set the phase margin of each half, interdigitated P / N strips next to their Miller caps.",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "OA3_XN": {
+   "connections": [
+    "XOA3_RM1p1.A",
+    "XOA3_RM1p2.A",
+    "XOA3_RM1p3.A",
+    "XOA3_RM1p4.A",
+    "XOA3_RM1p5.A",
+    "XOA3_RM1p6.A",
+    "XOA3_RM1p7.A",
+    "XOA3_RM1p8.A",
+    "XOA3_RM1p9.A",
+    "XOA3_RM1p10.A",
+    "XOA3_RM1p11.A",
+    "XOA3_RM1p12.A",
+    "XOA3_RM1p13.A",
+    "XOA3_RM1p14.A",
+    "XOA3_RM1p15.A",
+    "XOA3_RM1p16.A",
+    "XOA3_RM1p17.A",
+    "XOA3_RM1p18.A",
+    "XOA3_RM1p19.A",
+    "XOA3_RM1p20.A",
+    "XOA3_RM1p21.A",
+    "XOA3_RM1p22.A",
+    "XOA3_RM1p23.A",
+    "XOA3_RM1p24.A",
+    "XOA3_RM1p25.A"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "OA3_ZN": {
+   "connections": [
+    "XOA3_RM1p1.B",
+    "XOA3_RM1p2.B",
+    "XOA3_RM1p3.B",
+    "XOA3_RM1p4.B",
+    "XOA3_RM1p5.B",
+    "XOA3_RM1p6.B",
+    "XOA3_RM1p7.B",
+    "XOA3_RM1p8.B",
+    "XOA3_RM1p9.B",
+    "XOA3_RM1p10.B",
+    "XOA3_RM1p11.B",
+    "XOA3_RM1p12.B",
+    "XOA3_RM1p13.B",
+    "XOA3_RM1p14.B",
+    "XOA3_RM1p15.B",
+    "XOA3_RM1p16.B",
+    "XOA3_RM1p17.B",
+    "XOA3_RM1p18.B",
+    "XOA3_RM1p19.B",
+    "XOA3_RM1p20.B",
+    "XOA3_RM1p21.B",
+    "XOA3_RM1p22.B",
+    "XOA3_RM1p23.B",
+    "XOA3_RM1p24.B",
+    "XOA3_RM1p25.B"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VSS": {
+   "connections": [
+    "XOA3_RM1p1.SUB",
+    "XOA3_RM1p2.SUB",
+    "XOA3_RM1p3.SUB",
+    "XOA3_RM1p4.SUB",
+    "XOA3_RM1p5.SUB",
+    "XOA3_RM1p6.SUB",
+    "XOA3_RM1p7.SUB",
+    "XOA3_RM1p8.SUB",
+    "XOA3_RM1p9.SUB",
+    "XOA3_RM1p10.SUB",
+    "XOA3_RM1p11.SUB",
+    "XOA3_RM1p12.SUB",
+    "XOA3_RM1p13.SUB",
+    "XOA3_RM1p14.SUB",
+    "XOA3_RM1p15.SUB",
+    "XOA3_RM1p16.SUB",
+    "XOA3_RM1p17.SUB",
+    "XOA3_RM1p18.SUB",
+    "XOA3_RM1p19.SUB",
+    "XOA3_RM1p20.SUB",
+    "XOA3_RM1p21.SUB",
+    "XOA3_RM1p22.SUB",
+    "XOA3_RM1p23.SUB",
+    "XOA3_RM1p24.SUB",
+    "XOA3_RM1p25.SUB"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "OA3_RM1",
+  "kind": "group",
+  "cell": null,
+  "floorplan_tag": null,
+  "instances": [
+   "OA3_RM1"
+  ]
+ },
+ "images": [
+  {
+   "file": "opamp3.png",
+   "kind": "schematic",
+   "cell": "opamp3",
+   "title": "adc_prefasi2009: schematic sheet of cell opamp3",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    460
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/opamp3.png"
+  }
+ ]
+}

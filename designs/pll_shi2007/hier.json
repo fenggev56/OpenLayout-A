@@ -1,0 +1,4611 @@
+{
+ "design": "pll_shi2007",
+ "source": {
+  "topology": "shi2007",
+  "variant": "base"
+ },
+ "top": "pll",
+ "cells": {
+  "inv1": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "A",
+    "Y"
+   ],
+   "insts": [
+    {
+     "name": "XMP",
+     "nodes": [
+      "Y",
+      "A",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN",
+     "nodes": [
+      "Y",
+      "A",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "0.5",
+      "nf": "1",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "inv2": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "A",
+    "Y"
+   ],
+   "insts": [
+    {
+     "name": "XMP",
+     "nodes": [
+      "Y",
+      "A",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN",
+     "nodes": [
+      "Y",
+      "A",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "pfd": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "CLK_IN",
+    "CLK_FB",
+    "NRESET",
+    "UP",
+    "DN"
+   ],
+   "insts": [
+    {
+     "name": "XMP1U",
+     "nodes": [
+      "N1U",
+      "RSTD",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP2U",
+     "nodes": [
+      "XU",
+      "CLK_IN",
+      "N1U",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN1U",
+     "nodes": [
+      "XU",
+      "RSTD",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP3U",
+     "nodes": [
+      "YU",
+      "XU",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN2U",
+     "nodes": [
+      "YU",
+      "CLK_IN",
+      "N2U",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN3U",
+     "nodes": [
+      "N2U",
+      "XU",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP4U",
+     "nodes": [
+      "YU",
+      "NRESET",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "0.5",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP5U",
+     "nodes": [
+      "UP",
+      "YU",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN5U",
+     "nodes": [
+      "UP",
+      "YU",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP1D",
+     "nodes": [
+      "N1D",
+      "RSTD",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP2D",
+     "nodes": [
+      "XD",
+      "CLK_FB",
+      "N1D",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN1D",
+     "nodes": [
+      "XD",
+      "RSTD",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP3D",
+     "nodes": [
+      "YD",
+      "XD",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN2D",
+     "nodes": [
+      "YD",
+      "CLK_FB",
+      "N2D",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN3D",
+     "nodes": [
+      "N2D",
+      "XD",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP4D",
+     "nodes": [
+      "YD",
+      "NRESET",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "0.5",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP5D",
+     "nodes": [
+      "DN",
+      "YD",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN5D",
+     "nodes": [
+      "DN",
+      "YD",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMPRA",
+     "nodes": [
+      "NR",
+      "YU",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMPRB",
+     "nodes": [
+      "R1",
+      "YD",
+      "NR",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMNRA",
+     "nodes": [
+      "R1",
+      "YU",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "0.5",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMNRB",
+     "nodes": [
+      "R1",
+      "YD",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "0.5",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMPI1",
+     "nodes": [
+      "R2",
+      "R1",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMNI1",
+     "nodes": [
+      "R2",
+      "R1",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "0.5",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMPI2",
+     "nodes": [
+      "RSTD",
+      "R2",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMNI2",
+     "nodes": [
+      "RSTD",
+      "R2",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "obias": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "VBN",
+    "VBP"
+   ],
+   "insts": [
+    {
+     "name": "XMB0",
+     "nodes": [
+      "VBN",
+      "VBN",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "1",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMB1",
+     "nodes": [
+      "VBP",
+      "VBN",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "1",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMB2",
+     "nodes": [
+      "VBP",
+      "VBP",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "1",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "inv4": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "A",
+    "Y"
+   ],
+   "insts": [
+    {
+     "name": "XMP",
+     "nodes": [
+      "Y",
+      "A",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "4",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN",
+     "nodes": [
+      "Y",
+      "A",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "cpcore": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "UPB",
+    "DNS",
+    "VOUT",
+    "VP",
+    "VX",
+    "VBN"
+   ],
+   "insts": [
+    {
+     "name": "XM9",
+     "nodes": [
+      "VBN",
+      "VBN",
+      "N9",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.5",
+      "w": "3",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM10",
+     "nodes": [
+      "N9",
+      "VDD",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM3",
+     "nodes": [
+      "N3",
+      "VSS",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "3",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM1",
+     "nodes": [
+      "VX",
+      "VP",
+      "N3",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.5",
+      "w": "6",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM5",
+     "nodes": [
+      "VX",
+      "VBN",
+      "N5",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.5",
+      "w": "3",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM7",
+     "nodes": [
+      "N5",
+      "VDD",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM4",
+     "nodes": [
+      "A",
+      "UPB",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "3",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM2",
+     "nodes": [
+      "VOUT",
+      "VP",
+      "A",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.5",
+      "w": "6",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM6",
+     "nodes": [
+      "VOUT",
+      "VBN",
+      "B",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.5",
+      "w": "3",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM8",
+     "nodes": [
+      "B",
+      "DNS",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XCC",
+     "nodes": [
+      "VP",
+      "NCC"
+     ],
+     "ref": "sky130_fd_pr__cap_mim_m3_1",
+     "params": {
+      "w": "22.2",
+      "l": "22.2",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XRC",
+     "nodes": [
+      "NCC",
+      "VX",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__res_xhigh_po_0p35",
+     "params": {
+      "l": "5.15",
+      "mult": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN",
+     "nodes": [
+      "A",
+      "UPB",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "0.5",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP",
+     "nodes": [
+      "B",
+      "DNS",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "0.5",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XCA",
+     "nodes": [
+      "VP",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__cap_mim_m3_1",
+     "params": {
+      "w": "22.2",
+      "l": "22.2",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XCB",
+     "nodes": [
+      "VBN",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__cap_mim_m3_1",
+     "params": {
+      "w": "22.2",
+      "l": "22.2",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "ota_p": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "INP",
+    "INN",
+    "OUT",
+    "VB"
+   ],
+   "insts": [
+    {
+     "name": "XMT",
+     "nodes": [
+      "NT",
+      "VB",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "1",
+      "w": "4",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM1",
+     "nodes": [
+      "ND",
+      "INP",
+      "NT",
+      "NT"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8_lvt",
+     "params": {
+      "l": "1",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM2",
+     "nodes": [
+      "OUT",
+      "INN",
+      "NT",
+      "NT"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8_lvt",
+     "params": {
+      "l": "1",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM3",
+     "nodes": [
+      "ND",
+      "ND",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "1",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM4",
+     "nodes": [
+      "OUT",
+      "ND",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "1",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "cp": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "UP",
+    "DN",
+    "VOUT",
+    "VBN",
+    "VBP"
+   ],
+   "insts": [
+    {
+     "name": "XIU1",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "UP",
+      "U1"
+     ],
+     "ref": "inv1",
+     "params": {}
+    },
+    {
+     "name": "XIU2",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "U1",
+      "U2"
+     ],
+     "ref": "inv2",
+     "params": {}
+    },
+    {
+     "name": "XIU3",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "U2",
+      "UPB"
+     ],
+     "ref": "inv4",
+     "params": {}
+    },
+    {
+     "name": "XID1",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "DN",
+      "D1"
+     ],
+     "ref": "inv1",
+     "params": {}
+    },
+    {
+     "name": "XID2",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "D1",
+      "DNS"
+     ],
+     "ref": "inv2",
+     "params": {}
+    },
+    {
+     "name": "XCORE",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "UPB",
+      "DNS",
+      "VOUT",
+      "VP",
+      "VX",
+      "VBN"
+     ],
+     "ref": "cpcore",
+     "params": {}
+    },
+    {
+     "name": "XOPA",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "VX",
+      "VOUT",
+      "VP",
+      "VBP"
+     ],
+     "ref": "ota_p",
+     "params": {}
+    }
+   ]
+  },
+  "lf": {
+   "ports": [
+    "VSS",
+    "VLF"
+   ],
+   "insts": [
+    {
+     "name": "XC1",
+     "nodes": [
+      "VLF",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__cap_mim_m3_1",
+     "params": {
+      "w": "24.67",
+      "l": "24.67",
+      "m": "3"
+     }
+    },
+    {
+     "name": "XR2",
+     "nodes": [
+      "VLF",
+      "NZ",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__res_high_po_0p35",
+     "params": {
+      "l": "15.74",
+      "mult": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XC2",
+     "nodes": [
+      "NZ",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__cap_mim_m3_1",
+     "params": {
+      "w": "29.11",
+      "l": "29.11",
+      "m": "14"
+     }
+    }
+   ]
+  },
+  "v2icore": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "G",
+    "S",
+    "IB1",
+    "IB2",
+    "IB3",
+    "IB4",
+    "IB5"
+   ],
+   "insts": [
+    {
+     "name": "XM0",
+     "nodes": [
+      "S",
+      "G",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.5",
+      "w": "8",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XR0",
+     "nodes": [
+      "S",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__res_xhigh_po_0p35",
+     "params": {
+      "l": "4.62",
+      "mult": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XC0",
+     "nodes": [
+      "G",
+      "S"
+     ],
+     "ref": "sky130_fd_pr__cap_mim_m3_1",
+     "params": {
+      "w": "15.65",
+      "l": "15.65",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMB1",
+     "nodes": [
+      "IB1",
+      "G",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.5",
+      "w": "8",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMB2",
+     "nodes": [
+      "IB2",
+      "G",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.5",
+      "w": "8",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMB3",
+     "nodes": [
+      "IB3",
+      "G",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.5",
+      "w": "8",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMB4",
+     "nodes": [
+      "IB4",
+      "G",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.5",
+      "w": "8",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMB5",
+     "nodes": [
+      "IB5",
+      "G",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.5",
+      "w": "8",
+      "nf": "1",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "v2i": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "VIN",
+    "NBIAS",
+    "IBLS",
+    "VBP"
+   ],
+   "insts": [
+    {
+     "name": "XCORE",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "G",
+      "S",
+      "NBIAS",
+      "NBIAS",
+      "NBIAS",
+      "NBIAS",
+      "IBLS"
+     ],
+     "ref": "v2icore",
+     "params": {}
+    },
+    {
+     "name": "XOPA",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "S",
+      "VIN",
+      "G",
+      "VBP"
+     ],
+     "ref": "ota_p",
+     "params": {}
+    }
+   ]
+  },
+  "replica": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "PBIAS",
+    "NBIAS",
+    "R"
+   ],
+   "insts": [
+    {
+     "name": "XMR",
+     "nodes": [
+      "R",
+      "PBIAS",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8_lvt",
+     "params": {
+      "l": "0.35",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMRN",
+     "nodes": [
+      "R",
+      "VDD",
+      "T",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8_lvt",
+     "params": {
+      "l": "0.3",
+      "w": "8",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMT1",
+     "nodes": [
+      "T",
+      "NBIAS",
+      "T1",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8_lvt",
+     "params": {
+      "l": "0.5",
+      "w": "24",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMT2",
+     "nodes": [
+      "T1",
+      "NBL",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8_lvt",
+     "params": {
+      "l": "0.5",
+      "w": "24",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMD1",
+     "nodes": [
+      "NBIAS",
+      "NBIAS",
+      "NBL",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8_lvt",
+     "params": {
+      "l": "0.5",
+      "w": "6",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMD2",
+     "nodes": [
+      "NBL",
+      "NBL",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8_lvt",
+     "params": {
+      "l": "0.5",
+      "w": "6",
+      "nf": "1",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "ota_s": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "INP",
+    "INN",
+    "OUT",
+    "VB"
+   ],
+   "insts": [
+    {
+     "name": "XMT",
+     "nodes": [
+      "NT",
+      "VB",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "1",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM1",
+     "nodes": [
+      "NA",
+      "INN",
+      "NT",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8_lvt",
+     "params": {
+      "l": "1",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM2",
+     "nodes": [
+      "NB",
+      "INP",
+      "NT",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8_lvt",
+     "params": {
+      "l": "1",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM3",
+     "nodes": [
+      "NA",
+      "NA",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "1",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM4",
+     "nodes": [
+      "NB",
+      "NB",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "1",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM5",
+     "nodes": [
+      "NC",
+      "NA",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "1",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM6",
+     "nodes": [
+      "OUT",
+      "NB",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "1",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM7",
+     "nodes": [
+      "NC",
+      "NC",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "1",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM8",
+     "nodes": [
+      "OUT",
+      "NC",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "1",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "dbuf": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "INP",
+    "INN",
+    "OUTP",
+    "OUTN",
+    "PBIAS",
+    "NBIAS"
+   ],
+   "insts": [
+    {
+     "name": "XML1",
+     "nodes": [
+      "OUTN",
+      "PBIAS",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8_lvt",
+     "params": {
+      "l": "0.35",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XML2",
+     "nodes": [
+      "OUTP",
+      "PBIAS",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8_lvt",
+     "params": {
+      "l": "0.35",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM1",
+     "nodes": [
+      "OUTN",
+      "INP",
+      "T",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8_lvt",
+     "params": {
+      "l": "0.3",
+      "w": "8",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XM2",
+     "nodes": [
+      "OUTP",
+      "INN",
+      "T",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8_lvt",
+     "params": {
+      "l": "0.3",
+      "w": "8",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMT1",
+     "nodes": [
+      "T",
+      "NBIAS",
+      "T1",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8_lvt",
+     "params": {
+      "l": "0.5",
+      "w": "24",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMT2",
+     "nodes": [
+      "T1",
+      "NBL",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8_lvt",
+     "params": {
+      "l": "0.5",
+      "w": "24",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMD1",
+     "nodes": [
+      "NBIAS",
+      "NBIAS",
+      "NBL",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8_lvt",
+     "params": {
+      "l": "0.5",
+      "w": "6",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMD2",
+     "nodes": [
+      "NBL",
+      "NBL",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8_lvt",
+     "params": {
+      "l": "0.5",
+      "w": "6",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XCL1",
+     "nodes": [
+      "OUTN",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__cap_mim_m3_1",
+     "params": {
+      "w": "7.58",
+      "l": "7.58",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XCL2",
+     "nodes": [
+      "OUTP",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__cap_mim_m3_1",
+     "params": {
+      "w": "7.58",
+      "l": "7.58",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "cco": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "NBIAS",
+    "VREF",
+    "VBN",
+    "OP",
+    "ON"
+   ],
+   "insts": [
+    {
+     "name": "XRB",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "PBIAS",
+      "NBIAS",
+      "R"
+     ],
+     "ref": "replica",
+     "params": {}
+    },
+    {
+     "name": "XOPA",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "R",
+      "VREF",
+      "PBIAS",
+      "VBN"
+     ],
+     "ref": "ota_s",
+     "params": {}
+    },
+    {
+     "name": "XD1",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "ON",
+      "OP",
+      "O1P",
+      "O1N",
+      "PBIAS",
+      "NBIAS"
+     ],
+     "ref": "dbuf",
+     "params": {}
+    },
+    {
+     "name": "XD2",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "O1N",
+      "O1P",
+      "O2P",
+      "O2N",
+      "PBIAS",
+      "NBIAS"
+     ],
+     "ref": "dbuf",
+     "params": {}
+    },
+    {
+     "name": "XD3",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "O2N",
+      "O2P",
+      "OP",
+      "ON",
+      "PBIAS",
+      "NBIAS"
+     ],
+     "ref": "dbuf",
+     "params": {}
+    }
+   ]
+  },
+  "ls": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "IBIAS",
+    "VIP",
+    "VIN",
+    "VO"
+   ],
+   "insts": [
+    {
+     "name": "XMB0",
+     "nodes": [
+      "IBIAS",
+      "IBIAS",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.3",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMB1",
+     "nodes": [
+      "PBL",
+      "IBIAS",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.3",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMB2",
+     "nodes": [
+      "TL",
+      "IBIAS",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.3",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP1",
+     "nodes": [
+      "PBL",
+      "PBL",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.3",
+      "w": "4",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP2",
+     "nodes": [
+      "A",
+      "PBL",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.3",
+      "w": "8",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP3",
+     "nodes": [
+      "B",
+      "PBL",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.3",
+      "w": "8",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMI1",
+     "nodes": [
+      "A",
+      "VIP",
+      "TL",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMI2",
+     "nodes": [
+      "B",
+      "VIN",
+      "TL",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMF1",
+     "nodes": [
+      "C1",
+      "PBL",
+      "B",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "6",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMF2",
+     "nodes": [
+      "C2",
+      "PBL",
+      "A",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "6",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMM1",
+     "nodes": [
+      "C1",
+      "C1",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.3",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMM2",
+     "nodes": [
+      "C2",
+      "C1",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.3",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMPO",
+     "nodes": [
+      "VO",
+      "C2",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "2",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMNO",
+     "nodes": [
+      "VO",
+      "C2",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "vco": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "VCTRL",
+    "VREF",
+    "VBN",
+    "VBP",
+    "CLK"
+   ],
+   "insts": [
+    {
+     "name": "XVI",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "VCTRL",
+      "NBIAS",
+      "IBLS",
+      "VBP"
+     ],
+     "ref": "v2i",
+     "params": {}
+    },
+    {
+     "name": "XCCO",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "NBIAS",
+      "VREF",
+      "VBN",
+      "OP",
+      "ON"
+     ],
+     "ref": "cco",
+     "params": {}
+    },
+    {
+     "name": "XLS",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "IBLS",
+      "OP",
+      "ON",
+      "CLK"
+     ],
+     "ref": "ls",
+     "params": {}
+    }
+   ]
+  },
+  "inv8": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "A",
+    "Y"
+   ],
+   "insts": [
+    {
+     "name": "XMP",
+     "nodes": [
+      "Y",
+      "A",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "8",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN",
+     "nodes": [
+      "Y",
+      "A",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "4",
+      "nf": "1",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "tspc_dff": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "CK",
+    "D",
+    "QB"
+   ],
+   "insts": [
+    {
+     "name": "XMP1",
+     "nodes": [
+      "NA",
+      "D",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP2",
+     "nodes": [
+      "NX",
+      "CK",
+      "NA",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN1",
+     "nodes": [
+      "NX",
+      "D",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "0.5",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP3",
+     "nodes": [
+      "NY",
+      "CK",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1.5",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN2",
+     "nodes": [
+      "NY",
+      "NX",
+      "NB",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN3",
+     "nodes": [
+      "NB",
+      "CK",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMP4",
+     "nodes": [
+      "QB",
+      "NY",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1.5",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN4",
+     "nodes": [
+      "QB",
+      "CK",
+      "NC",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMN5",
+     "nodes": [
+      "NC",
+      "NY",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "nand2": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "A",
+    "B",
+    "Y"
+   ],
+   "insts": [
+    {
+     "name": "XMPA",
+     "nodes": [
+      "Y",
+      "A",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMPB",
+     "nodes": [
+      "Y",
+      "B",
+      "VDD",
+      "VDD"
+     ],
+     "ref": "sky130_fd_pr__pfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMNA",
+     "nodes": [
+      "Y",
+      "A",
+      "NS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    },
+    {
+     "name": "XMNB",
+     "nodes": [
+      "NS",
+      "B",
+      "VSS",
+      "VSS"
+     ],
+     "ref": "sky130_fd_pr__nfet_01v8",
+     "params": {
+      "l": "0.15",
+      "w": "1",
+      "nf": "1",
+      "m": "1"
+     }
+    }
+   ]
+  },
+  "div7": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "CK",
+    "DIV"
+   ],
+   "insts": [
+    {
+     "name": "XF1",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "CK",
+      "D1",
+      "X1"
+     ],
+     "ref": "tspc_dff",
+     "params": {}
+    },
+    {
+     "name": "XF2",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "CK",
+      "X1",
+      "X2"
+     ],
+     "ref": "tspc_dff",
+     "params": {}
+    },
+    {
+     "name": "XF3",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "CK",
+      "X2",
+      "X3"
+     ],
+     "ref": "tspc_dff",
+     "params": {}
+    },
+    {
+     "name": "XF4",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "CK",
+      "X3",
+      "X4"
+     ],
+     "ref": "tspc_dff",
+     "params": {}
+    },
+    {
+     "name": "XIN3",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "X3",
+      "X3B"
+     ],
+     "ref": "inv1",
+     "params": {}
+    },
+    {
+     "name": "XND",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "X3B",
+      "X4",
+      "D1"
+     ],
+     "ref": "nand2",
+     "params": {}
+    },
+    {
+     "name": "XIO1",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "X1",
+      "X1B"
+     ],
+     "ref": "inv1",
+     "params": {}
+    },
+    {
+     "name": "XIO2",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "X1B",
+      "DIV"
+     ],
+     "ref": "inv2",
+     "params": {}
+    }
+   ]
+  },
+  "pll": {
+   "ports": [
+    "VDD",
+    "VSS",
+    "REF",
+    "NRESET",
+    "ICP",
+    "IB",
+    "VREF",
+    "OUT",
+    "VLF"
+   ],
+   "insts": [
+    {
+     "name": "XIR1",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "REF",
+      "REFB"
+     ],
+     "ref": "inv1",
+     "params": {}
+    },
+    {
+     "name": "XIR2",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "REFB",
+      "REFI"
+     ],
+     "ref": "inv2",
+     "params": {}
+    },
+    {
+     "name": "XPFD",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "REFI",
+      "DIV",
+      "NRESET",
+      "UP",
+      "DN"
+     ],
+     "ref": "pfd",
+     "params": {}
+    },
+    {
+     "name": "XBI",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "IB",
+      "VBP"
+     ],
+     "ref": "obias",
+     "params": {}
+    },
+    {
+     "name": "XCP",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "UP",
+      "DN",
+      "VLF",
+      "ICP",
+      "VBP"
+     ],
+     "ref": "cp",
+     "params": {}
+    },
+    {
+     "name": "XLF",
+     "nodes": [
+      "VSS",
+      "VLF"
+     ],
+     "ref": "lf",
+     "params": {}
+    },
+    {
+     "name": "XVCO",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "VLF",
+      "VREF",
+      "IB",
+      "VBP",
+      "CLK"
+     ],
+     "ref": "vco",
+     "params": {}
+    },
+    {
+     "name": "XOB1",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "CLK",
+      "CLKB"
+     ],
+     "ref": "inv2",
+     "params": {}
+    },
+    {
+     "name": "XOB2",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "CLKB",
+      "OUT"
+     ],
+     "ref": "inv8",
+     "params": {}
+    },
+    {
+     "name": "XDB1",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "CLK",
+      "CKB"
+     ],
+     "ref": "inv1",
+     "params": {}
+    },
+    {
+     "name": "XDB2",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "CKB",
+      "CKD"
+     ],
+     "ref": "inv2",
+     "params": {}
+    },
+    {
+     "name": "XDV",
+     "nodes": [
+      "VDD",
+      "VSS",
+      "CKD",
+      "DIV"
+     ],
+     "ref": "div7",
+     "params": {}
+    }
+   ]
+  }
+ },
+ "tree": {
+  "path": [],
+  "cell": "pll",
+  "portmap": {
+   "VDD": "VDD",
+   "VSS": "VSS",
+   "REF": "REF",
+   "NRESET": "NRESET",
+   "ICP": "ICP",
+   "IB": "IB",
+   "VREF": "VREF",
+   "OUT": "OUT",
+   "VLF": "VLF"
+  },
+  "devices": [],
+  "children": [
+   {
+    "path": [
+     "IR1"
+    ],
+    "cell": "inv1",
+    "portmap": {
+     "VDD": "VDD",
+     "VSS": "VSS",
+     "A": "REF",
+     "Y": "REFB"
+    },
+    "devices": [
+     "XIR1_MP",
+     "XIR1_MN"
+    ],
+    "children": [],
+    "n": 2
+   },
+   {
+    "path": [
+     "IR2"
+    ],
+    "cell": "inv2",
+    "portmap": {
+     "VDD": "VDD",
+     "VSS": "VSS",
+     "A": "REFB",
+     "Y": "REFI"
+    },
+    "devices": [
+     "XIR2_MP",
+     "XIR2_MN"
+    ],
+    "children": [],
+    "n": 2
+   },
+   {
+    "path": [
+     "PFD"
+    ],
+    "cell": "pfd",
+    "portmap": {
+     "VDD": "VDD",
+     "VSS": "VSS",
+     "CLK_IN": "REFI",
+     "CLK_FB": "DIV",
+     "NRESET": "NRESET",
+     "UP": "UP",
+     "DN": "DN"
+    },
+    "devices": [
+     "XPFD_MP1U",
+     "XPFD_MP2U",
+     "XPFD_MN1U",
+     "XPFD_MP3U",
+     "XPFD_MN2U",
+     "XPFD_MN3U",
+     "XPFD_MP4U",
+     "XPFD_MP5U",
+     "XPFD_MN5U",
+     "XPFD_MP1D",
+     "XPFD_MP2D",
+     "XPFD_MN1D",
+     "XPFD_MP3D",
+     "XPFD_MN2D",
+     "XPFD_MN3D",
+     "XPFD_MP4D",
+     "XPFD_MP5D",
+     "XPFD_MN5D",
+     "XPFD_MPRA",
+     "XPFD_MPRB",
+     "XPFD_MNRA",
+     "XPFD_MNRB",
+     "XPFD_MPI1",
+     "XPFD_MNI1",
+     "XPFD_MPI2",
+     "XPFD_MNI2"
+    ],
+    "children": [],
+    "n": 26
+   },
+   {
+    "path": [
+     "BI"
+    ],
+    "cell": "obias",
+    "portmap": {
+     "VDD": "VDD",
+     "VSS": "VSS",
+     "VBN": "IB",
+     "VBP": "VBP"
+    },
+    "devices": [
+     "XBI_MB0",
+     "XBI_MB1",
+     "XBI_MB2"
+    ],
+    "children": [],
+    "n": 3
+   },
+   {
+    "path": [
+     "CP"
+    ],
+    "cell": "cp",
+    "portmap": {
+     "VDD": "VDD",
+     "VSS": "VSS",
+     "UP": "UP",
+     "DN": "DN",
+     "VOUT": "VLF",
+     "VBN": "ICP",
+     "VBP": "VBP"
+    },
+    "devices": [],
+    "children": [
+     {
+      "path": [
+       "CP",
+       "IU1"
+      ],
+      "cell": "inv1",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "A": "UP",
+       "Y": "CP_U1"
+      },
+      "devices": [
+       "XCP_IU1_MP",
+       "XCP_IU1_MN"
+      ],
+      "children": [],
+      "n": 2
+     },
+     {
+      "path": [
+       "CP",
+       "IU2"
+      ],
+      "cell": "inv2",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "A": "CP_U1",
+       "Y": "CP_U2"
+      },
+      "devices": [
+       "XCP_IU2_MP",
+       "XCP_IU2_MN"
+      ],
+      "children": [],
+      "n": 2
+     },
+     {
+      "path": [
+       "CP",
+       "IU3"
+      ],
+      "cell": "inv4",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "A": "CP_U2",
+       "Y": "CP_UPB"
+      },
+      "devices": [
+       "XCP_IU3_MP",
+       "XCP_IU3_MN"
+      ],
+      "children": [],
+      "n": 2
+     },
+     {
+      "path": [
+       "CP",
+       "ID1"
+      ],
+      "cell": "inv1",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "A": "DN",
+       "Y": "CP_D1"
+      },
+      "devices": [
+       "XCP_ID1_MP",
+       "XCP_ID1_MN"
+      ],
+      "children": [],
+      "n": 2
+     },
+     {
+      "path": [
+       "CP",
+       "ID2"
+      ],
+      "cell": "inv2",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "A": "CP_D1",
+       "Y": "CP_DNS"
+      },
+      "devices": [
+       "XCP_ID2_MP",
+       "XCP_ID2_MN"
+      ],
+      "children": [],
+      "n": 2
+     },
+     {
+      "path": [
+       "CP",
+       "CORE"
+      ],
+      "cell": "cpcore",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "UPB": "CP_UPB",
+       "DNS": "CP_DNS",
+       "VOUT": "VLF",
+       "VP": "CP_VP",
+       "VX": "CP_VX",
+       "VBN": "ICP"
+      },
+      "devices": [
+       "XCP_CORE_M9",
+       "XCP_CORE_M10",
+       "XCP_CORE_M3",
+       "XCP_CORE_M1",
+       "XCP_CORE_M5",
+       "XCP_CORE_M7",
+       "XCP_CORE_M4",
+       "XCP_CORE_M2",
+       "XCP_CORE_M6",
+       "XCP_CORE_M8",
+       "XCP_CORE_CC",
+       "XCP_CORE_RC",
+       "XCP_CORE_MN",
+       "XCP_CORE_MP",
+       "XCP_CORE_CA",
+       "XCP_CORE_CB"
+      ],
+      "children": [],
+      "n": 16
+     },
+     {
+      "path": [
+       "CP",
+       "OPA"
+      ],
+      "cell": "ota_p",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "INP": "CP_VX",
+       "INN": "VLF",
+       "OUT": "CP_VP",
+       "VB": "VBP"
+      },
+      "devices": [
+       "XCP_OPA_MT",
+       "XCP_OPA_M1",
+       "XCP_OPA_M2",
+       "XCP_OPA_M3",
+       "XCP_OPA_M4"
+      ],
+      "children": [],
+      "n": 5
+     }
+    ],
+    "n": 31
+   },
+   {
+    "path": [
+     "LF"
+    ],
+    "cell": "lf",
+    "portmap": {
+     "VSS": "VSS",
+     "VLF": "VLF"
+    },
+    "devices": [
+     "XLF_C1",
+     "XLF_R2",
+     "XLF_C2"
+    ],
+    "children": [],
+    "n": 3
+   },
+   {
+    "path": [
+     "VCO"
+    ],
+    "cell": "vco",
+    "portmap": {
+     "VDD": "VDD",
+     "VSS": "VSS",
+     "VCTRL": "VLF",
+     "VREF": "VREF",
+     "VBN": "IB",
+     "VBP": "VBP",
+     "CLK": "CLK"
+    },
+    "devices": [],
+    "children": [
+     {
+      "path": [
+       "VCO",
+       "VI"
+      ],
+      "cell": "v2i",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "VIN": "VLF",
+       "NBIAS": "VCO_NBIAS",
+       "IBLS": "VCO_IBLS",
+       "VBP": "VBP"
+      },
+      "devices": [],
+      "children": [
+       {
+        "path": [
+         "VCO",
+         "VI",
+         "CORE"
+        ],
+        "cell": "v2icore",
+        "portmap": {
+         "VDD": "VDD",
+         "VSS": "VSS",
+         "G": "VCO_VI_G",
+         "S": "VCO_VI_S",
+         "IB1": "VCO_NBIAS",
+         "IB2": "VCO_NBIAS",
+         "IB3": "VCO_NBIAS",
+         "IB4": "VCO_NBIAS",
+         "IB5": "VCO_IBLS"
+        },
+        "devices": [
+         "XVCO_VI_CORE_M0",
+         "XVCO_VI_CORE_R0",
+         "XVCO_VI_CORE_C0",
+         "XVCO_VI_CORE_MB1",
+         "XVCO_VI_CORE_MB2",
+         "XVCO_VI_CORE_MB3",
+         "XVCO_VI_CORE_MB4",
+         "XVCO_VI_CORE_MB5"
+        ],
+        "children": [],
+        "n": 8
+       },
+       {
+        "path": [
+         "VCO",
+         "VI",
+         "OPA"
+        ],
+        "cell": "ota_p",
+        "portmap": {
+         "VDD": "VDD",
+         "VSS": "VSS",
+         "INP": "VCO_VI_S",
+         "INN": "VLF",
+         "OUT": "VCO_VI_G",
+         "VB": "VBP"
+        },
+        "devices": [
+         "XVCO_VI_OPA_MT",
+         "XVCO_VI_OPA_M1",
+         "XVCO_VI_OPA_M2",
+         "XVCO_VI_OPA_M3",
+         "XVCO_VI_OPA_M4"
+        ],
+        "children": [],
+        "n": 5
+       }
+      ],
+      "n": 13
+     },
+     {
+      "path": [
+       "VCO",
+       "CCO"
+      ],
+      "cell": "cco",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "NBIAS": "VCO_NBIAS",
+       "VREF": "VREF",
+       "VBN": "IB",
+       "OP": "VCO_OP",
+       "ON": "VCO_ON"
+      },
+      "devices": [],
+      "children": [
+       {
+        "path": [
+         "VCO",
+         "CCO",
+         "RB"
+        ],
+        "cell": "replica",
+        "portmap": {
+         "VDD": "VDD",
+         "VSS": "VSS",
+         "PBIAS": "VCO_CCO_PBIAS",
+         "NBIAS": "VCO_NBIAS",
+         "R": "VCO_CCO_R"
+        },
+        "devices": [
+         "XVCO_CCO_RB_MR",
+         "XVCO_CCO_RB_MRN",
+         "XVCO_CCO_RB_MT1",
+         "XVCO_CCO_RB_MT2",
+         "XVCO_CCO_RB_MD1",
+         "XVCO_CCO_RB_MD2"
+        ],
+        "children": [],
+        "n": 6
+       },
+       {
+        "path": [
+         "VCO",
+         "CCO",
+         "OPA"
+        ],
+        "cell": "ota_s",
+        "portmap": {
+         "VDD": "VDD",
+         "VSS": "VSS",
+         "INP": "VCO_CCO_R",
+         "INN": "VREF",
+         "OUT": "VCO_CCO_PBIAS",
+         "VB": "IB"
+        },
+        "devices": [
+         "XVCO_CCO_OPA_MT",
+         "XVCO_CCO_OPA_M1",
+         "XVCO_CCO_OPA_M2",
+         "XVCO_CCO_OPA_M3",
+         "XVCO_CCO_OPA_M4",
+         "XVCO_CCO_OPA_M5",
+         "XVCO_CCO_OPA_M6",
+         "XVCO_CCO_OPA_M7",
+         "XVCO_CCO_OPA_M8"
+        ],
+        "children": [],
+        "n": 9
+       },
+       {
+        "path": [
+         "VCO",
+         "CCO",
+         "D1"
+        ],
+        "cell": "dbuf",
+        "portmap": {
+         "VDD": "VDD",
+         "VSS": "VSS",
+         "INP": "VCO_ON",
+         "INN": "VCO_OP",
+         "OUTP": "VCO_CCO_O1P",
+         "OUTN": "VCO_CCO_O1N",
+         "PBIAS": "VCO_CCO_PBIAS",
+         "NBIAS": "VCO_NBIAS"
+        },
+        "devices": [
+         "XVCO_CCO_D1_ML1",
+         "XVCO_CCO_D1_ML2",
+         "XVCO_CCO_D1_M1",
+         "XVCO_CCO_D1_M2",
+         "XVCO_CCO_D1_MT1",
+         "XVCO_CCO_D1_MT2",
+         "XVCO_CCO_D1_MD1",
+         "XVCO_CCO_D1_MD2",
+         "XVCO_CCO_D1_CL1",
+         "XVCO_CCO_D1_CL2"
+        ],
+        "children": [],
+        "n": 10
+       },
+       {
+        "path": [
+         "VCO",
+         "CCO",
+         "D2"
+        ],
+        "cell": "dbuf",
+        "portmap": {
+         "VDD": "VDD",
+         "VSS": "VSS",
+         "INP": "VCO_CCO_O1N",
+         "INN": "VCO_CCO_O1P",
+         "OUTP": "VCO_CCO_O2P",
+         "OUTN": "VCO_CCO_O2N",
+         "PBIAS": "VCO_CCO_PBIAS",
+         "NBIAS": "VCO_NBIAS"
+        },
+        "devices": [
+         "XVCO_CCO_D2_ML1",
+         "XVCO_CCO_D2_ML2",
+         "XVCO_CCO_D2_M1",
+         "XVCO_CCO_D2_M2",
+         "XVCO_CCO_D2_MT1",
+         "XVCO_CCO_D2_MT2",
+         "XVCO_CCO_D2_MD1",
+         "XVCO_CCO_D2_MD2",
+         "XVCO_CCO_D2_CL1",
+         "XVCO_CCO_D2_CL2"
+        ],
+        "children": [],
+        "n": 10
+       },
+       {
+        "path": [
+         "VCO",
+         "CCO",
+         "D3"
+        ],
+        "cell": "dbuf",
+        "portmap": {
+         "VDD": "VDD",
+         "VSS": "VSS",
+         "INP": "VCO_CCO_O2N",
+         "INN": "VCO_CCO_O2P",
+         "OUTP": "VCO_OP",
+         "OUTN": "VCO_ON",
+         "PBIAS": "VCO_CCO_PBIAS",
+         "NBIAS": "VCO_NBIAS"
+        },
+        "devices": [
+         "XVCO_CCO_D3_ML1",
+         "XVCO_CCO_D3_ML2",
+         "XVCO_CCO_D3_M1",
+         "XVCO_CCO_D3_M2",
+         "XVCO_CCO_D3_MT1",
+         "XVCO_CCO_D3_MT2",
+         "XVCO_CCO_D3_MD1",
+         "XVCO_CCO_D3_MD2",
+         "XVCO_CCO_D3_CL1",
+         "XVCO_CCO_D3_CL2"
+        ],
+        "children": [],
+        "n": 10
+       }
+      ],
+      "n": 45
+     },
+     {
+      "path": [
+       "VCO",
+       "LS"
+      ],
+      "cell": "ls",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "IBIAS": "VCO_IBLS",
+       "VIP": "VCO_OP",
+       "VIN": "VCO_ON",
+       "VO": "CLK"
+      },
+      "devices": [
+       "XVCO_LS_MB0",
+       "XVCO_LS_MB1",
+       "XVCO_LS_MB2",
+       "XVCO_LS_MP1",
+       "XVCO_LS_MP2",
+       "XVCO_LS_MP3",
+       "XVCO_LS_MI1",
+       "XVCO_LS_MI2",
+       "XVCO_LS_MF1",
+       "XVCO_LS_MF2",
+       "XVCO_LS_MM1",
+       "XVCO_LS_MM2",
+       "XVCO_LS_MPO",
+       "XVCO_LS_MNO"
+      ],
+      "children": [],
+      "n": 14
+     }
+    ],
+    "n": 72
+   },
+   {
+    "path": [
+     "OB1"
+    ],
+    "cell": "inv2",
+    "portmap": {
+     "VDD": "VDD",
+     "VSS": "VSS",
+     "A": "CLK",
+     "Y": "CLKB"
+    },
+    "devices": [
+     "XOB1_MP",
+     "XOB1_MN"
+    ],
+    "children": [],
+    "n": 2
+   },
+   {
+    "path": [
+     "OB2"
+    ],
+    "cell": "inv8",
+    "portmap": {
+     "VDD": "VDD",
+     "VSS": "VSS",
+     "A": "CLKB",
+     "Y": "OUT"
+    },
+    "devices": [
+     "XOB2_MP",
+     "XOB2_MN"
+    ],
+    "children": [],
+    "n": 2
+   },
+   {
+    "path": [
+     "DB1"
+    ],
+    "cell": "inv1",
+    "portmap": {
+     "VDD": "VDD",
+     "VSS": "VSS",
+     "A": "CLK",
+     "Y": "CKB"
+    },
+    "devices": [
+     "XDB1_MP",
+     "XDB1_MN"
+    ],
+    "children": [],
+    "n": 2
+   },
+   {
+    "path": [
+     "DB2"
+    ],
+    "cell": "inv2",
+    "portmap": {
+     "VDD": "VDD",
+     "VSS": "VSS",
+     "A": "CKB",
+     "Y": "CKD"
+    },
+    "devices": [
+     "XDB2_MP",
+     "XDB2_MN"
+    ],
+    "children": [],
+    "n": 2
+   },
+   {
+    "path": [
+     "DV"
+    ],
+    "cell": "div7",
+    "portmap": {
+     "VDD": "VDD",
+     "VSS": "VSS",
+     "CK": "CKD",
+     "DIV": "DIV"
+    },
+    "devices": [],
+    "children": [
+     {
+      "path": [
+       "DV",
+       "F1"
+      ],
+      "cell": "tspc_dff",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "CK": "CKD",
+       "D": "DV_D1",
+       "QB": "DV_X1"
+      },
+      "devices": [
+       "XDV_F1_MP1",
+       "XDV_F1_MP2",
+       "XDV_F1_MN1",
+       "XDV_F1_MP3",
+       "XDV_F1_MN2",
+       "XDV_F1_MN3",
+       "XDV_F1_MP4",
+       "XDV_F1_MN4",
+       "XDV_F1_MN5"
+      ],
+      "children": [],
+      "n": 9
+     },
+     {
+      "path": [
+       "DV",
+       "F2"
+      ],
+      "cell": "tspc_dff",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "CK": "CKD",
+       "D": "DV_X1",
+       "QB": "DV_X2"
+      },
+      "devices": [
+       "XDV_F2_MP1",
+       "XDV_F2_MP2",
+       "XDV_F2_MN1",
+       "XDV_F2_MP3",
+       "XDV_F2_MN2",
+       "XDV_F2_MN3",
+       "XDV_F2_MP4",
+       "XDV_F2_MN4",
+       "XDV_F2_MN5"
+      ],
+      "children": [],
+      "n": 9
+     },
+     {
+      "path": [
+       "DV",
+       "F3"
+      ],
+      "cell": "tspc_dff",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "CK": "CKD",
+       "D": "DV_X2",
+       "QB": "DV_X3"
+      },
+      "devices": [
+       "XDV_F3_MP1",
+       "XDV_F3_MP2",
+       "XDV_F3_MN1",
+       "XDV_F3_MP3",
+       "XDV_F3_MN2",
+       "XDV_F3_MN3",
+       "XDV_F3_MP4",
+       "XDV_F3_MN4",
+       "XDV_F3_MN5"
+      ],
+      "children": [],
+      "n": 9
+     },
+     {
+      "path": [
+       "DV",
+       "F4"
+      ],
+      "cell": "tspc_dff",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "CK": "CKD",
+       "D": "DV_X3",
+       "QB": "DV_X4"
+      },
+      "devices": [
+       "XDV_F4_MP1",
+       "XDV_F4_MP2",
+       "XDV_F4_MN1",
+       "XDV_F4_MP3",
+       "XDV_F4_MN2",
+       "XDV_F4_MN3",
+       "XDV_F4_MP4",
+       "XDV_F4_MN4",
+       "XDV_F4_MN5"
+      ],
+      "children": [],
+      "n": 9
+     },
+     {
+      "path": [
+       "DV",
+       "IN3"
+      ],
+      "cell": "inv1",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "A": "DV_X3",
+       "Y": "DV_X3B"
+      },
+      "devices": [
+       "XDV_IN3_MP",
+       "XDV_IN3_MN"
+      ],
+      "children": [],
+      "n": 2
+     },
+     {
+      "path": [
+       "DV",
+       "ND"
+      ],
+      "cell": "nand2",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "A": "DV_X3B",
+       "B": "DV_X4",
+       "Y": "DV_D1"
+      },
+      "devices": [
+       "XDV_ND_MPA",
+       "XDV_ND_MPB",
+       "XDV_ND_MNA",
+       "XDV_ND_MNB"
+      ],
+      "children": [],
+      "n": 4
+     },
+     {
+      "path": [
+       "DV",
+       "IO1"
+      ],
+      "cell": "inv1",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "A": "DV_X1",
+       "Y": "DV_X1B"
+      },
+      "devices": [
+       "XDV_IO1_MP",
+       "XDV_IO1_MN"
+      ],
+      "children": [],
+      "n": 2
+     },
+     {
+      "path": [
+       "DV",
+       "IO2"
+      ],
+      "cell": "inv2",
+      "portmap": {
+       "VDD": "VDD",
+       "VSS": "VSS",
+       "A": "DV_X1B",
+       "Y": "DIV"
+      },
+      "devices": [
+       "XDV_IO2_MP",
+       "XDV_IO2_MN"
+      ],
+      "children": [],
+      "n": 2
+     }
+    ],
+    "n": 46
+   }
+  ],
+  "n": 193
+ },
+ "guide": {
+  "general": [
+   "Sizing variant base of shi2007: same topology, device names and layout rules as the base design (0 leaf devices resized; per-group sizes on each sheet). Base labels: paper_designs/shi2007/layout/.",
+   "SKY130A, 1.8 V devices only. One gate orientation per cell (poly vertical); matched devices in equal fingers of <= 8 um, one unit W per matched group.",
+   "Six supply groups (pfd, bias, cp, vco, buf, div; GROUPS in designs/shi2007.py). Own VDD/VSS rail pair each, star-joined at the pads. The paper attributes its measured jitter mainly to supply / substrate noise (thermal noise alone gives far less), so rail separation, guard rings and substrate taps are the main layout lever here.",
+   "The CCO swing is VDD - VREF (0.45 V): the replica loop references the swing to VDD, so VREF must be decoupled to VDD (not to VSS) and routed next to the vco VDD rail, otherwise VDD noise turns into swing / delay modulation.",
+   "External pins: REF (50 MHz), NRESET (static), ICP (CP reference current input, diode M9), IB (bias current input), VREF (CCO swing reference), OUT (350 MHz clock), VLF (test). ICP, IB, VREF: ESD + shielded trace + decap at the block; VLF pin: low-leakage ESD, short stub, test only.",
+   "Substrate / well taps every <= 15 um; dummies gate-tied off (NMOS to VSS, PMOS to VDD). ota_p input pairs have body = tail node NT: own n-well.",
+   "Sensitive nets (VLF, NZ, VX, VP, NBIAS, PBIAS, G, S, R) on met2/met3 with VSS shields; OP/ON, the dbuf outputs and all clocks never adjacent to them. MIM caps placed last."
+  ],
+  "cells": {
+   "pll": {
+    "role": "Top level: 350 MHz clock-multiplier CP PLL (fref 50 MHz, N = 7) for an LVDS serializer: dynamic PFD, OPA-matched CP with charge removal, 2nd-order LF, V-to-I + replica-biased 3-stage differential CCO + level shifter, TSPC /7.",
+    "class": "struct",
+    "groups": [
+     {
+      "tag": "D1",
+      "kind": "delay_match",
+      "devices": [
+       "IR1",
+       "IR2",
+       "DB1",
+       "DB2"
+      ],
+      "note": "REF buffer (inv1 + inv2) and divider clock buffer (inv1 + inv2) are the same cells: similar output wiring keeps the REFI / DIV path delays comparable."
+     }
+    ],
+    "nets": [
+     {
+      "net": "VLF",
+      "class": "sensitive",
+      "rule": "Shortest CP -> LF -> VCO V-to-I input, VSS shields both sides, no clock crossing; test pin through a short stub."
+     },
+     {
+      "net": "VREF",
+      "class": "bias",
+      "rule": "CCO swing reference: shielded, decoupled to VDD at the CCO OTA."
+     },
+     {
+      "net": "ICP",
+      "class": "bias",
+      "rule": "CP reference current (VBN of the CP): shielded, ESD at the pad."
+     },
+     {
+      "net": "IB",
+      "class": "bias",
+      "rule": "Bias current input: to BI and the CCO OTA tail, shielded."
+     },
+     {
+      "net": "VBP",
+      "class": "bias",
+      "rule": "OTA tail bias (CP OPA, V-to-I OPA): shielded."
+     },
+     {
+      "net": "REF",
+      "class": "clock",
+      "rule": "Pin to IR1."
+     },
+     {
+      "net": "REFI",
+      "class": "clock",
+      "rule": "Equal length with DIV."
+     },
+     {
+      "net": "DIV",
+      "class": "clock",
+      "rule": "Equal length with REFI."
+     },
+     {
+      "net": "CLK",
+      "class": "clock",
+      "rule": "350 MHz LS output: short to OB1 and DB1."
+     },
+     {
+      "net": "CKD",
+      "class": "clock",
+      "rule": "Divider clock: short."
+     },
+     {
+      "net": "OUT",
+      "class": "clock",
+      "rule": "Pad driver output: wide, short."
+     },
+     {
+      "net": "UP",
+      "class": "cp_ctrl",
+      "rule": "Equal length with DN."
+     },
+     {
+      "net": "DN",
+      "class": "cp_ctrl",
+      "rule": "Equal length with UP."
+     },
+     {
+      "net": "NRESET",
+      "class": "digital",
+      "rule": "Static: minimum width."
+     }
+    ],
+    "guard_rings": []
+   },
+   "cpcore": {
+    "role": "Single-ended CP with OPA current matching (paper Fig. 4): input diode M9 (ICP, with always-on switch copy M10) mirrors to the replica sink M5 (+M7) and output sink M6 (+DN switch M8). The OPA forces the replica node VX to VOUT by driving VP on M1 (replica source, +M3) and M2 (UP source, +UP switch M4), so I_UP = I_DN at any VOUT. MN / MP remove the charge of nodes A / B when the switches open. CC + RC Miller-compensate the OPA loop; CA on VP, CB on VBN.",
+    "class": "analog",
+    "groups": [
+     {
+      "tag": "CM1",
+      "kind": "current_mirror",
+      "devices": [
+       "M9",
+       "M5",
+       "M6"
+      ],
+      "note": "NMOS sinks: M5 (replica) and M6 (output) must match each other; ICP diode M9 between them."
+     },
+     {
+      "tag": "MP1",
+      "kind": "matched_pair",
+      "devices": [
+       "M1",
+       "M2"
+      ],
+      "note": "Replica and UP PMOS sources on VP: the OPA equalises the replica branch, so M1 / M2 mismatch is directly UP/DN mismatch (static phase offset, spur)."
+     },
+     {
+      "tag": "RP1",
+      "kind": "replica",
+      "devices": [
+       "M3",
+       "M4"
+      ],
+      "note": "M3 (gate VSS) copies the on-state UP switch M4 (W 3 sized for zero static offset)."
+     },
+     {
+      "tag": "RP2",
+      "kind": "replica",
+      "devices": [
+       "M10",
+       "M7",
+       "M8"
+      ],
+      "note": "Always-on copies (M10, M7) of the DN switch M8."
+     },
+     {
+      "tag": "SW1",
+      "kind": "matched_switch",
+      "devices": [
+       "MN",
+       "MP"
+      ],
+      "note": "Charge-removal transistors on nodes A (UP) and B (DN): place directly at A / B; their gate wires share the UPB / DNS taps of M4 / M8."
+     },
+     {
+      "tag": "C1",
+      "kind": "cap_bank",
+      "devices": [
+       "CC",
+       "CA",
+       "CB"
+      ],
+      "note": "CC (Miller, VP-NCC) next to RC; CA on VP and CB on VBN as bias decaps (bottom plate VSS). Place last."
+     },
+     {
+      "tag": "R1",
+      "kind": "resistor",
+      "devices": [
+       "RC"
+      ],
+      "note": "Miller zero resistor (30 k), vertical."
+     }
+    ],
+    "nets": [
+     {
+      "net": "VOUT",
+      "class": "sensitive",
+      "rule": "M2 / M6 drains to LF: short, shielded; separate Kelvin sense to the OPA INN."
+     },
+     {
+      "net": "VX",
+      "class": "sensitive",
+      "rule": "Replica node: short to OPA INP, symmetric with the VOUT sense."
+     },
+     {
+      "net": "VP",
+      "class": "bias",
+      "rule": "OPA output to M1 / M2 gates: equal-length taps."
+     },
+     {
+      "net": "VBN",
+      "class": "bias",
+      "rule": "ICP diode gate: taps to M5 / M6 equal."
+     },
+     {
+      "net": "UPB",
+      "class": "cp_ctrl",
+      "rule": "M4 and MN gates: equal length with DNS."
+     },
+     {
+      "net": "DNS",
+      "class": "cp_ctrl",
+      "rule": "M8 and MP gates: equal length with UPB."
+     }
+    ],
+    "guard_rings": [
+     {
+      "around": [
+       "*"
+      ],
+      "type": "p+ ring to VSS around NMOS, n-well ring to VDD around PMOS",
+      "note": "CP core: 7.8 uA CP into a high-impedance VLF."
+     }
+    ]
+   },
+   "ota_p": {
+    "role": "PMOS-input 5-transistor OPA (CP current-matching loop: INP = VX, INN = VOUT; V-to-I: forces S = VCTRL).",
+    "class": "analog",
+    "groups": [
+     {
+      "tag": "DP1",
+      "kind": "diff_pair",
+      "devices": [
+       "M1",
+       "M2"
+      ],
+      "note": "Offset: in the CP it is an UP/DN current error (VX != VOUT), in the V-to-I a frequency offset; its 1/f noise is VCO control noise in the V-to-I."
+     },
+     {
+      "tag": "CM1",
+      "kind": "current_mirror",
+      "devices": [
+       "M3",
+       "M4"
+      ],
+      "note": "NMOS mirror load."
+     }
+    ],
+    "nets": [
+     {
+      "net": "INP",
+      "class": "sensitive",
+      "rule": "Shielded, symmetric with INN."
+     },
+     {
+      "net": "INN",
+      "class": "sensitive",
+      "rule": "Shielded, symmetric with INP."
+     },
+     {
+      "net": "VB",
+      "class": "bias",
+      "rule": "Tail bias VBP."
+     }
+    ],
+    "guard_rings": [
+     {
+      "around": [
+       "M1",
+       "M2"
+      ],
+      "type": "own n-well tied to NT",
+      "note": "Body = tail node NT: separate n-well from MT (VDD), p+ ring between."
+     }
+    ]
+   },
+   "cp": {
+    "role": "Charge pump: UP driver (3 inverters -> UPB), DN driver (2 inverters -> DNS), core, matching OPA.",
+    "class": "struct",
+    "groups": [
+     {
+      "tag": "D1",
+      "kind": "delay_match",
+      "devices": [
+       "IU1",
+       "IU2",
+       "IU3",
+       "ID1",
+       "ID2"
+      ],
+      "note": "UPB (3 stages, inverted for the PMOS switch) and DNS (2 stages): route both to the switches with equal length so the on-times stay as simulated (zero static offset)."
+     }
+    ],
+    "nets": [
+     {
+      "net": "VOUT",
+      "class": "sensitive",
+      "rule": "Core output + OPA INN: Kelvin join at the LF side."
+     },
+     {
+      "net": "VX",
+      "class": "sensitive",
+      "rule": "Core replica node to OPA INP."
+     },
+     {
+      "net": "VP",
+      "class": "bias",
+      "rule": "OPA output to the core."
+     },
+     {
+      "net": "UPB",
+      "class": "cp_ctrl",
+      "rule": "Equal length with DNS."
+     },
+     {
+      "net": "DNS",
+      "class": "cp_ctrl",
+      "rule": "Equal length with UPB."
+     }
+    ],
+    "guard_rings": [
+     {
+      "around": [
+       "*"
+      ],
+      "type": "p+ ring to VSS + n-well ring to VDD",
+      "note": "One ring around CORE + OPA; drivers at the ring edge."
+     }
+    ]
+   },
+   "lf": {
+    "role": "Second-order loop filter (Table I): C1 (3 MIM units) on VLF, R2 (p+ poly) in series with C2 (14 MIM units).",
+    "class": "passive",
+    "groups": [
+     {
+      "tag": "LF1",
+      "kind": "loop_filter",
+      "devices": [
+       "C2"
+      ],
+      "note": "Integrating cap, largest object; place last next to the CP, bottom plate (met3) to VSS."
+     },
+     {
+      "tag": "LF2",
+      "kind": "resistor",
+      "devices": [
+       "R2"
+      ],
+      "note": "Zero resistor, vertical, shield above; thermal noise in-band."
+     },
+     {
+      "tag": "LF3",
+      "kind": "cap_bank",
+      "devices": [
+       "C1"
+      ],
+      "note": "Ripple cap directly on VLF at the V-to-I input."
+     }
+    ],
+    "nets": [
+     {
+      "net": "VLF",
+      "class": "sensitive",
+      "rule": "Shielded both sides."
+     },
+     {
+      "net": "NZ",
+      "class": "sensitive",
+      "rule": "R2-C2 node, inside the filter."
+     }
+    ],
+    "guard_rings": [
+     {
+      "around": [
+       "*"
+      ],
+      "type": "p+ ring to VSS",
+      "note": "Quiet ground under the filter."
+     }
+    ]
+   },
+   "v2icore": {
+    "role": "V-to-I core (paper Fig. 6): OPA drives G so S = VCTRL across R0 (I = VCTRL / R0); MB1..MB4 copy it 4x into NBIAS (CCO), MB5 1x into IBLS (level-shifter bias). C0 compensates.",
+    "class": "analog",
+    "groups": [
+     {
+      "tag": "CM1",
+      "kind": "current_mirror",
+      "devices": [
+       "M0",
+       "MB1",
+       "MB2",
+       "MB3",
+       "MB4",
+       "MB5"
+      ],
+      "note": "MB1..MB4 (paralleled into NBIAS) vs M0 sets the CCO current per volt, i.e. K_VCO; the 4-device group straddles the reference."
+     },
+     {
+      "tag": "R1",
+      "kind": "resistor",
+      "devices": [
+       "R0"
+      ],
+      "note": "Sets K_VCO (x-high poly): vertical, shield above, away from clocks."
+     },
+     {
+      "tag": "C1",
+      "kind": "cap_bank",
+      "devices": [
+       "C0"
+      ],
+      "note": "Compensation G-S, next to M0."
+     }
+    ],
+    "nets": [
+     {
+      "net": "G",
+      "class": "sensitive",
+      "rule": "Mirror gate: symmetric taps, short."
+     },
+     {
+      "net": "S",
+      "class": "sensitive",
+      "rule": "R0 top / OPA feedback: Kelvin at R0."
+     },
+     {
+      "net": "IB1",
+      "class": "bias",
+      "rule": "NBIAS output: one trunk with IB2..IB4."
+     }
+    ],
+    "guard_rings": []
+   },
+   "v2i": {
+    "role": "V-to-I converter: ota_p + core.",
+    "class": "struct",
+    "groups": [],
+    "nets": [
+     {
+      "net": "VIN",
+      "class": "sensitive",
+      "rule": "VLF input: shielded."
+     },
+     {
+      "net": "NBIAS",
+      "class": "bias",
+      "rule": "CCO tail current: to the CCO diode stacks, shielded."
+     }
+    ],
+    "guard_rings": []
+   },
+   "replica": {
+    "role": "Replica half-cell of the CCO delay buffer: MR (load, PBIAS), MRN (input device fully on), cascoded tail MT1 / MT2, and the diode stack MD1 / MD2 that turns the V-to-I current into NBIAS / NBL. The OTA forces node R = VREF by adjusting PBIAS.",
+    "class": "analog",
+    "groups": [
+     {
+      "tag": "RP1",
+      "kind": "replica",
+      "devices": [
+       "MR",
+       "MRN",
+       "MT1",
+       "MT2"
+      ],
+      "note": "If the replica differs from the delay buffer, the swing (VDD - VREF) is wrong and drifts with VCTRL. Lay it out as a copy of half a dbuf, next to the ring."
+     },
+     {
+      "tag": "CM1",
+      "kind": "cascode",
+      "devices": [
+       "MD1",
+       "MD2",
+       "MT1",
+       "MT2"
+      ],
+      "note": "Cascoded 1:4 tail mirror (NBIAS / NBL)."
+     }
+    ],
+    "nets": [
+     {
+      "net": "R",
+      "class": "sensitive",
+      "rule": "Replica output to OTA INP: short."
+     },
+     {
+      "net": "PBIAS",
+      "class": "bias",
+      "rule": "Load gate line."
+     },
+     {
+      "net": "NBIAS",
+      "class": "bias",
+      "rule": "Tail gate line."
+     }
+    ],
+    "guard_rings": []
+   },
+   "ota_s": {
+    "role": "Symmetric NMOS-input OTA of the replica loop (INP = R, INN = VREF, OUT = PBIAS).",
+    "class": "analog",
+    "groups": [
+     {
+      "tag": "DP1",
+      "kind": "diff_pair",
+      "devices": [
+       "M1",
+       "M2"
+      ],
+      "note": "Offset = swing error."
+     },
+     {
+      "tag": "CM1",
+      "kind": "current_mirror",
+      "devices": [
+       "M3",
+       "M5"
+      ],
+      "note": "Left PMOS mirror."
+     },
+     {
+      "tag": "CM2",
+      "kind": "current_mirror",
+      "devices": [
+       "M4",
+       "M6"
+      ],
+      "note": "Right PMOS mirror."
+     },
+     {
+      "tag": "CM3",
+      "kind": "current_mirror",
+      "devices": [
+       "M7",
+       "M8"
+      ],
+      "note": "Output NMOS mirror."
+     }
+    ],
+    "nets": [
+     {
+      "net": "INP",
+      "class": "sensitive",
+      "rule": "Shielded."
+     },
+     {
+      "net": "INN",
+      "class": "sensitive",
+      "rule": "VREF: shielded, decap to VDD."
+     },
+     {
+      "net": "OUT",
+      "class": "bias",
+      "rule": "PBIAS: star to the replica and the three dbufs."
+     }
+    ],
+    "guard_rings": [
+     {
+      "around": [
+       "*"
+      ],
+      "type": "p+ ring to VSS",
+      "note": "Inside the VCO island."
+     }
+    ]
+   },
+   "dbuf": {
+    "role": "Fully differential delay buffer (paper Fig. 5): PMOS triode loads ML1/ML2 on PBIAS, NMOS pair M1/M2, cascoded tail MT1/MT2 with a local diode stack MD1/MD2 (NBIAS / NBL), MIM loads CL1/CL2.",
+    "class": "analog",
+    "groups": [
+     {
+      "tag": "DP1",
+      "kind": "diff_pair",
+      "devices": [
+       "M1",
+       "M2"
+      ],
+      "note": "Input pair."
+     },
+     {
+      "tag": "LD1",
+      "kind": "matched_pair",
+      "devices": [
+       "ML1",
+       "ML2"
+      ],
+      "note": "Symmetric loads: mismatch is differential offset and duty error."
+     },
+     {
+      "tag": "CM1",
+      "kind": "cascode",
+      "devices": [
+       "MD1",
+       "MD2",
+       "MT1",
+       "MT2"
+      ],
+      "note": "Local tail mirror; identical to the replica."
+     },
+     {
+      "tag": "C1",
+      "kind": "matched_cap",
+      "devices": [
+       "CL1",
+       "CL2"
+      ],
+      "note": "Delay-setting loads on OUTN / OUTP."
+     },
+     {
+      "tag": "RS1",
+      "kind": "ring_stage",
+      "devices": [
+       "ML1",
+       "ML2",
+       "M1",
+       "M2",
+       "MT1",
+       "MT2",
+       "MD1",
+       "MD2",
+       "CL1",
+       "CL2"
+      ],
+      "note": "All three stages exact copies (orientation, wiring, cap position)."
+     }
+    ],
+    "nets": [
+     {
+      "net": "OUTP",
+      "class": "clock",
+      "rule": "Equal length / load with OUTN."
+     },
+     {
+      "net": "OUTN",
+      "class": "clock",
+      "rule": "Equal length / load with OUTP."
+     },
+     {
+      "net": "PBIAS",
+      "class": "bias",
+      "rule": "Load gates."
+     },
+     {
+      "net": "NBIAS",
+      "class": "bias",
+      "rule": "Tail diode."
+     }
+    ],
+    "guard_rings": []
+   },
+   "cco": {
+    "role": "Three-stage differential replica-biased ring (CCO): replica + OTA set PBIAS, D1..D3 delay buffers, output OP / ON.",
+    "class": "struct",
+    "groups": [
+     {
+      "tag": "R1",
+      "kind": "ring_stage",
+      "devices": [
+       "D1",
+       "D2",
+       "D3"
+      ],
+      "note": "Three stages with equal wires, including the inverting D3 -> D1 return (ON/OP crossed)."
+     },
+     {
+      "tag": "RP1",
+      "kind": "replica",
+      "devices": [
+       "RB"
+      ],
+      "note": "Replica next to the ring, same orientation."
+     }
+    ],
+    "nets": [
+     {
+      "net": "NBIAS",
+      "class": "bias",
+      "rule": "Star to RB and D1..D3, shielded."
+     },
+     {
+      "net": "PBIAS",
+      "class": "bias",
+      "rule": "Star from the OTA, shielded."
+     },
+     {
+      "net": "VREF",
+      "class": "bias",
+      "rule": "Decap to VDD."
+     },
+     {
+      "net": "OP",
+      "class": "clock",
+      "rule": "Equal length with ON (also to LS)."
+     },
+     {
+      "net": "ON",
+      "class": "clock",
+      "rule": "Equal length with OP."
+     },
+     {
+      "net": "O1P",
+      "class": "clock",
+      "rule": "Equal with O1N."
+     },
+     {
+      "net": "O1N",
+      "class": "clock",
+      "rule": "Equal with O1P."
+     },
+     {
+      "net": "O2P",
+      "class": "clock",
+      "rule": "Equal with O2N."
+     },
+     {
+      "net": "O2N",
+      "class": "clock",
+      "rule": "Equal with O2P."
+     }
+    ],
+    "guard_rings": [
+     {
+      "around": [
+       "*"
+      ],
+      "type": "double: p+ to VSS inner, n-well to VDD outer",
+      "note": "CCO island."
+     }
+    ]
+   },
+   "ls": {
+    "role": "Folded level shifter (paper Fig. 7): NMOS pair MI1/MI2 on tail MB2, PMOS sources MP2/MP3 with folded PMOS cascodes MF1/MF2 into the NMOS mirror MM1/MM2, then an inverter; bias from IBIAS (MB0 diode) and PBL (MP1).",
+    "class": "analog",
+    "groups": [
+     {
+      "tag": "DP1",
+      "kind": "diff_pair",
+      "devices": [
+       "MI1",
+       "MI2"
+      ],
+      "note": "Input pair from OP / ON: imbalance is CLK duty-cycle error."
+     },
+     {
+      "tag": "MP1",
+      "kind": "matched_pair",
+      "devices": [
+       "MP2",
+       "MP3"
+      ],
+      "note": "Folding current sources."
+     },
+     {
+      "tag": "CS1",
+      "kind": "cascode",
+      "devices": [
+       "MF1",
+       "MF2"
+      ],
+      "note": "Folded cascodes."
+     },
+     {
+      "tag": "CM1",
+      "kind": "current_mirror",
+      "devices": [
+       "MM1",
+       "MM2"
+      ],
+      "note": "Output mirror."
+     },
+     {
+      "tag": "B1",
+      "kind": "matched_bias",
+      "devices": [
+       "MB0",
+       "MB1",
+       "MB2"
+      ],
+      "note": "Bias mirror from IBLS."
+     }
+    ],
+    "nets": [
+     {
+      "net": "VIP",
+      "class": "clock",
+      "rule": "Equal length with VIN."
+     },
+     {
+      "net": "VIN",
+      "class": "clock",
+      "rule": "Equal length with VIP."
+     },
+     {
+      "net": "VO",
+      "class": "clock",
+      "rule": "CLK out: short."
+     }
+    ],
+    "guard_rings": []
+   },
+   "vco": {
+    "role": "VCO: V-to-I + CCO + level shifter.",
+    "class": "struct",
+    "groups": [],
+    "nets": [
+     {
+      "net": "VCTRL",
+      "class": "sensitive",
+      "rule": "Into VI only, shielded."
+     },
+     {
+      "net": "NBIAS",
+      "class": "bias",
+      "rule": "VI -> CCO, shielded."
+     },
+     {
+      "net": "IBLS",
+      "class": "bias",
+      "rule": "VI -> LS bias."
+     },
+     {
+      "net": "OP",
+      "class": "clock",
+      "rule": "Equal length with ON to LS."
+     },
+     {
+      "net": "ON",
+      "class": "clock",
+      "rule": "Equal length with OP."
+     },
+     {
+      "net": "CLK",
+      "class": "clock",
+      "rule": "Leaves on the clock side."
+     }
+    ],
+    "guard_rings": [
+     {
+      "around": [
+       "*"
+      ],
+      "type": "double: p+ to VSS inner, n-well to VDD outer",
+      "note": "VCO island (F1)."
+     }
+    ]
+   },
+   "obias": {
+    "role": "Bias mirror: IB diode MB0 -> MB1 -> PMOS diode MB2 (VBP for the ota_p tails).",
+    "class": "analog",
+    "groups": [
+     {
+      "tag": "B1",
+      "kind": "current_mirror",
+      "devices": [
+       "MB0",
+       "MB1"
+      ],
+      "note": "1:1 copy."
+     }
+    ],
+    "nets": [
+     {
+      "net": "VBP",
+      "class": "bias",
+      "rule": "Shielded to the CP and V-to-I OPAs."
+     }
+    ],
+    "guard_rings": [
+     {
+      "around": [
+       "*"
+      ],
+      "type": "p+ ring to VSS",
+      "note": "Bias block."
+     }
+    ]
+   },
+   "pfd": {
+    "role": "Dynamic-logic PFD (paper Fig. 3): two precharged U / D halves, reset gate (MPRA/MPRB/MNRA/MNRB) and two-inverter reset delay, asynchronous NRESET.",
+    "class": "digital",
+    "groups": [
+     {
+      "tag": "M1",
+      "kind": "matched_pair",
+      "devices": [
+       "MP1U",
+       "MP2U",
+       "MN1U",
+       "MP3U",
+       "MN2U",
+       "MN3U",
+       "MP4U",
+       "MP5U",
+       "MN5U",
+       "MP1D",
+       "MP2D",
+       "MN1D",
+       "MP3D",
+       "MN2D",
+       "MN3D",
+       "MP4D",
+       "MP5D",
+       "MN5D"
+      ],
+      "note": "Identical halves: their delay difference is static phase offset. Dynamic nodes XU / XD, YU / YD short and equal."
+     }
+    ],
+    "nets": [
+     {
+      "net": "UP",
+      "class": "cp_ctrl",
+      "rule": "Equal length with DN."
+     },
+     {
+      "net": "DN",
+      "class": "cp_ctrl",
+      "rule": "Equal length with UP."
+     },
+     {
+      "net": "CLK_IN",
+      "class": "clock",
+      "rule": "Equal length with CLK_FB."
+     },
+     {
+      "net": "CLK_FB",
+      "class": "clock",
+      "rule": "Equal length with CLK_IN."
+     }
+    ],
+    "guard_rings": []
+   },
+   "div7": {
+    "role": "TSPC /7 Johnson-type counter (F1..F4, NAND feedback) + output inverters.",
+    "class": "struct",
+    "groups": [
+     {
+      "tag": "D1",
+      "kind": "digital",
+      "devices": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ],
+      "note": "CK tree equal length to the four flip-flops (350 MHz)."
+     }
+    ],
+    "nets": [
+     {
+      "net": "CK",
+      "class": "clock",
+      "rule": "Short."
+     },
+     {
+      "net": "DIV",
+      "class": "clock",
+      "rule": "Equal length with REFI."
+     }
+    ],
+    "guard_rings": [
+     {
+      "around": [
+       "*"
+      ],
+      "type": "p+ ring to VSS (div supply)",
+      "note": "Divider switching noise."
+     }
+    ]
+   },
+   "tspc_dff": {
+    "role": "TSPC D flip-flop.",
+    "class": "digital",
+    "groups": [],
+    "nets": [],
+    "guard_rings": []
+   },
+   "nand2": {
+    "role": "NAND (counter feedback).",
+    "class": "digital",
+    "groups": [],
+    "nets": [],
+    "guard_rings": []
+   },
+   "inv1": {
+    "role": "Inverter x1.",
+    "class": "digital",
+    "groups": [],
+    "nets": [],
+    "guard_rings": []
+   },
+   "inv2": {
+    "role": "Inverter x2.",
+    "class": "digital",
+    "groups": [],
+    "nets": [],
+    "guard_rings": []
+   },
+   "inv4": {
+    "role": "Inverter x4 (UP switch driver).",
+    "class": "digital",
+    "groups": [],
+    "nets": [],
+    "guard_rings": []
+   },
+   "inv8": {
+    "role": "Inverter x8 (output driver).",
+    "class": "digital",
+    "groups": [],
+    "nets": [],
+    "guard_rings": []
+   }
+  },
+  "floorplan": {
+   "blocks": [
+    {
+     "tag": "F1",
+     "insts": [
+      "VCO"
+     ],
+     "note": "V-to-I + 3-stage replica-biased differential CCO + level shifter (vco group): one island with a double guard ring (p+ to VSS inner, n-well to VDD outer). V-to-I on the LF side (VCTRL short), CCO in the middle, LS on the clock side next to OB / DB."
+    },
+    {
+     "tag": "F2",
+     "insts": [
+      "CP",
+      "LF"
+     ],
+     "note": "Charge pump (drivers, core with replica branch and OPA) and the 2nd-order filter (cp group): CP between PFD and LF, LF between CP and the VCO V-to-I input. Guard ring around CP; C2 (14 units) is the largest object, place last."
+    },
+    {
+     "tag": "F3",
+     "insts": [
+      "BI"
+     ],
+     "note": "Bias mirror (IB -> VBP) for the OTAs: between CP and VCO, short VBP / IB lines to both; own p+ ring (bias group)."
+    },
+    {
+     "tag": "F4",
+     "insts": [
+      "IR1",
+      "IR2",
+      "PFD"
+     ],
+     "note": "REF buffer and dynamic PFD (pfd group): one row, PFD next to the CP driver inverters."
+    },
+    {
+     "tag": "F5",
+     "insts": [
+      "OB1",
+      "OB2"
+     ],
+     "note": "Output buffer (inv2 + inv8, buf group) at the OUT pad, fed from CLK at the LS edge."
+    },
+    {
+     "tag": "F6",
+     "insts": [
+      "DB1",
+      "DB2",
+      "DV"
+     ],
+     "note": "Divider clock buffer and TSPC /7 Johnson counter (div group). DB1/DB2 isolate the state-dependent divider load from CLK (without them -51 dBc output spur): place DB1 at the LS output, DV beyond it, toward the PFD. Own p+ ring, away from LF."
+    }
+   ],
+   "notes": [
+    "Signal flow: REF -> IR1/IR2 -> PFD -> CP drivers -> CP core -> VLF (LF) -> V-to-I -> NBIAS -> CCO -> OP/ON -> LS -> CLK -> OB1/OB2 -> OUT and CLK -> DB1/DB2 -> DV -> DIV -> PFD. Ring arrangement so DIV and CLK never cross VLF.",
+    "CLK fans out to OB1 and DB1 only: keep both taps at the LS output, equal and short.",
+    "REFI and DIV enter the PFD with equal length (U and D halves are identical).",
+    "Pins: REF, NRESET on the digital side; ICP, IB next to CP / BI; VREF next to the CCO (decap to VDD); VLF test stub at LF; OUT at OB2."
+   ]
+  },
+  "withheld": [
+   "pattern",
+   "match",
+   "dummies",
+   "sizes"
+  ]
+ },
+ "split_devices": {
+  "XVCO_CCO_RB_MT1": {
+   "w": 24.0,
+   "m": 1
+  },
+  "XVCO_CCO_RB_MT2": {
+   "w": 24.0,
+   "m": 1
+  },
+  "XVCO_CCO_D1_MT1": {
+   "w": 24.0,
+   "m": 1
+  },
+  "XVCO_CCO_D1_MT2": {
+   "w": 24.0,
+   "m": 1
+  },
+  "XVCO_CCO_D2_MT1": {
+   "w": 24.0,
+   "m": 1
+  },
+  "XVCO_CCO_D2_MT2": {
+   "w": 24.0,
+   "m": 1
+  },
+  "XVCO_CCO_D3_MT1": {
+   "w": 24.0,
+   "m": 1
+  },
+  "XVCO_CCO_D3_MT2": {
+   "w": 24.0,
+   "m": 1
+  }
+ }
+}

@@ -1,0 +1,780 @@
+{
+ "name": "adc_prefasi2009__cml2cmos",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block cml2cmos of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[cml2cmos] CML-to-CMOS converter of loop 2 (VDDC): NMOS pair with PMOS diode loads, cross-mirrored into two differential-to-single-ended branches, each followed by an inverter (Y2 / Y2B to the VDAC2 inverters).",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: diff_pair (M1, M2, cell cml2cmos): Input pair (DLP / DLN). | current_mirror (M3, M6A, M5B, cell cml2cmos): GA mirror: diode M3 feeds M6A (branch A) and M5B (branch B). | current_mirror (M4, M5A, M6B, cell cml2cmos): GB mirror: diode M4 feeds M5A and M6B. | current_mirror (M7A, M8A, cell cml2cmos): Branch-A NMOS mirror (DA diode -> OA). | current_mirror (M7B, M8B, cell cml2cmos): Branch-B NMOS mirror. | repeated_slice (M6A, M5A, M7A, M8A, MPA, MNA, M6B, M5B, M7B, M8B, MPB, MNB, cell cml2cmos): Branch A (-> YB) and branch B (-> Y) identical and mirrored about the cell axis: their delay difference is the rise / fall skew of the converted edge (duty cycle of the CMOS output). | bias (MT, cell cml2cmos): Tail. Place in the ADC: Loop-2 cluster below the comparator / OA3 (VDDC): folded delay line abutting CNV abutting DA2P / DA2N; BT inside (deviation from arch: VBN short). Minimum wiring C on every net of this cluster.\n\nLabels given from outside for this block; they are part of the requirement:\n- DP1 (diff_pair; XM1, XM2): matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: Input pair (DLP / DLN).\n- CMA (current_mirror; XM3, XM6A, XM5B): matching: match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction; dummies: dummy finger at both ends; protection: guard ring around the mirror; routing: sources on one wide strap (equal IR drop); gate net short, away from clocks; description: GA mirror: diode M3 feeds M6A (branch A) and M5B (branch B).\n- CMB (current_mirror; XM4, XM5A, XM6B): matching: match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction; dummies: dummy finger at both ends; protection: guard ring around the mirror; routing: sources on one wide strap (equal IR drop); gate net short, away from clocks; description: GB mirror: diode M4 feeds M5A and M6B.\n- CMC (current_mirror; XM7A, XM8A): matching: match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction; dummies: dummy finger at both ends; protection: guard ring around the mirror; routing: sources on one wide strap (equal IR drop); gate net short, away from clocks; description: Branch-A NMOS mirror (DA diode -> OA).\n- CMD (current_mirror; XM7B, XM8B): matching: match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction; dummies: dummy finger at both ends; protection: guard ring around the mirror; routing: sources on one wide strap (equal IR drop); gate net short, away from clocks; description: Branch-B NMOS mirror.\n- RS1 (group; XM6A, XM5A, XM7A, XM8A, XMPA, XMNA, XM6B, XM5B, XM7B, XM8B, XMPB, XMNB): matching: see the note; dummies: -; protection: -; routing: -; description: Branch A (-> YB) and branch B (-> Y) identical and mirrored about the cell axis: their delay difference is the rise / fall skew of the converted edge (duty cycle of the CMOS output).\n- MB1 (group; XMT): matching: see the note; dummies: -; protection: -; routing: -; description: Tail.",
+  "targets": {}
+ },
+ "pins": [
+  "VDD",
+  "VSS",
+  "INN",
+  "INP",
+  "VBN",
+  "Y",
+  "YB"
+ ],
+ "netlist": ".subckt adc_prefasi2009__cml2cmos VDD VSS INN INP VBN Y YB\nXMT S VBN VSS VSS sky130_fd_pr__nfet_01v8 W=4 L=0.5 m=4\nXM1 GA INP S VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXM2 GB INN S VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXM3 GA GA VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXM4 GB GB VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXM6A OA GA VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXM5A DA GB VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXM7A DA DA VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXM8A OA DA VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXMPA YB OA VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXMNA YB OA VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXM6B OB GB VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXM5B DB GA VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXM7B DB DB VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXM8B OB DB VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXMPB Y OB VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXMNB Y OB VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\n.ends\n",
+ "devices": {
+  "XMT": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "S",
+   "G": "VBN",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.5,
+   "m": 4,
+   "path": [
+    "CNV",
+    "MT"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XM1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "GA",
+   "G": "INP",
+   "S": "S",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "M1"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XM2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "GB",
+   "G": "INN",
+   "S": "S",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "M2"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XM3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "GA",
+   "G": "GA",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "M3"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XM4": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "GB",
+   "G": "GB",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "M4"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XM6A": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "OA",
+   "G": "GA",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "M6A"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XM5A": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DA",
+   "G": "GB",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "M5A"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XM7A": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DA",
+   "G": "DA",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "M7A"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XM8A": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OA",
+   "G": "DA",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "M8A"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XMPA": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "YB",
+   "G": "OA",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "MPA"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XMNA": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "YB",
+   "G": "OA",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "MNA"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XM6B": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "OB",
+   "G": "GB",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "M6B"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XM5B": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DB",
+   "G": "GA",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "M5B"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XM7B": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DB",
+   "G": "DB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "M7B"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XM8B": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OB",
+   "G": "DB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "M8B"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XMPB": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "Y",
+   "G": "OB",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "MPB"
+   ],
+   "cell": "cml2cmos"
+  },
+  "XMNB": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "Y",
+   "G": "OB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CNV",
+    "MNB"
+   ],
+   "cell": "cml2cmos"
+  }
+ },
+ "notes": {
+  "matching": [
+   {
+    "devices": [
+     "XM1",
+     "XM2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XM3",
+     "XM6A"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XM6A",
+     "XM5B"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XM4",
+     "XM5A"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XM5A",
+     "XM6B"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XM7A",
+     "XM8A"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XM7B",
+     "XM8B"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XM5B",
+     "XM3"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XM6B",
+     "XM4"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XM3",
+     "XM5B"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XM4",
+     "XM6B"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   }
+  ],
+  "matched_net_pairs": [
+   [
+    "INP",
+    "INN"
+   ],
+   [
+    "GA",
+    "GB"
+   ]
+  ],
+  "sensitive_nets": [],
+  "supply_nets": [
+   "VDD",
+   "VSS"
+  ],
+  "bias_nets": [
+   "VBN"
+  ],
+  "noisy_nets": [
+   "DA",
+   "DB",
+   "GA",
+   "GB",
+   "INN",
+   "INP",
+   "OA",
+   "OB",
+   "Y",
+   "YB"
+  ],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "DP1",
+    "kind": "diff_pair",
+    "devices": [
+     "XM1",
+     "XM2"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: Input pair (DLP / DLN).",
+    "shield": false
+   },
+   {
+    "tag": "CMA",
+    "kind": "current_mirror",
+    "devices": [
+     "XM3",
+     "XM6A",
+     "XM5B"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction; dummies: dummy finger at both ends; protection: guard ring around the mirror; routing: sources on one wide strap (equal IR drop); gate net short, away from clocks; description: GA mirror: diode M3 feeds M6A (branch A) and M5B (branch B).",
+    "shield": false
+   },
+   {
+    "tag": "CMB",
+    "kind": "current_mirror",
+    "devices": [
+     "XM4",
+     "XM5A",
+     "XM6B"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction; dummies: dummy finger at both ends; protection: guard ring around the mirror; routing: sources on one wide strap (equal IR drop); gate net short, away from clocks; description: GB mirror: diode M4 feeds M5A and M6B.",
+    "shield": false
+   },
+   {
+    "tag": "CMC",
+    "kind": "current_mirror",
+    "devices": [
+     "XM7A",
+     "XM8A"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction; dummies: dummy finger at both ends; protection: guard ring around the mirror; routing: sources on one wide strap (equal IR drop); gate net short, away from clocks; description: Branch-A NMOS mirror (DA diode -> OA).",
+    "shield": false
+   },
+   {
+    "tag": "CMD",
+    "kind": "current_mirror",
+    "devices": [
+     "XM7B",
+     "XM8B"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction; dummies: dummy finger at both ends; protection: guard ring around the mirror; routing: sources on one wide strap (equal IR drop); gate net short, away from clocks; description: Branch-B NMOS mirror.",
+    "shield": false
+   },
+   {
+    "tag": "RS1",
+    "kind": "group",
+    "devices": [
+     "XM6A",
+     "XM5A",
+     "XM7A",
+     "XM8A",
+     "XMPA",
+     "XMNA",
+     "XM6B",
+     "XM5B",
+     "XM7B",
+     "XM8B",
+     "XMPB",
+     "XMNB"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Branch A (-> YB) and branch B (-> Y) identical and mirrored about the cell axis: their delay difference is the rise / fall skew of the converted edge (duty cycle of the CMOS output).",
+    "shield": false
+   },
+   {
+    "tag": "MB1",
+    "kind": "group",
+    "devices": [
+     "XMT"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Tail.",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "S": {
+   "connections": [
+    "XMT.D",
+    "XM1.S",
+    "XM2.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VBN": {
+   "connections": [
+    "XMT.G"
+   ],
+   "type": "bias",
+   "is_pin": true,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded. | Tail bias: shielded. | Pre-amp tails: shielded bias line. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias. | Tail bias. | One shielded VBN rail along the row from BT. | Tail bias. | VBN line = diode gate / drain: from here to the tails short and shielded (the GHz tail switching kicks this line); from the pin to MB it carries the current and may be long. | Tail bias. | Tail bias. | Tail bias. | CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded. | CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded."
+  },
+  "VSS": {
+   "connections": [
+    "XMT.S",
+    "XMT.B",
+    "XM1.B",
+    "XM2.B",
+    "XM7A.S",
+    "XM7A.B",
+    "XM8A.S",
+    "XM8A.B",
+    "XMNA.S",
+    "XMNA.B",
+    "XM7B.S",
+    "XM7B.B",
+    "XM8B.S",
+    "XM8B.B",
+    "XMNB.S",
+    "XMNB.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "GA": {
+   "connections": [
+    "XM1.D",
+    "XM3.D",
+    "XM3.G",
+    "XM6A.G",
+    "XM5B.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "GB",
+   "designer_class": "clock",
+   "designer_rule": "Diode / mirror gate node: minimum, equal to GB. | Diode / mirror gate node: minimum, equal to GB. | Diode / mirror gate node: minimum, equal to GB."
+  },
+  "INP": {
+   "connections": [
+    "XM1.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "INN",
+   "designer_class": "clock",
+   "designer_rule": "Delay-line output -> CNV: abutted (<= 2 fF), equal to DLN. | DLP to the CML-to-CMOS input: abut CNV, <= 2 fF. | DLP: abut the converter. | CML input: abutted to the driver output, <= 2 fF. | Delay-line output -> CNV: abutted (<= 2 fF), equal to DLN. | Delay-line output -> CNV: abutted (<= 2 fF), equal to DLN."
+  },
+  "GB": {
+   "connections": [
+    "XM2.D",
+    "XM4.D",
+    "XM4.G",
+    "XM5A.G",
+    "XM6B.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "GA",
+   "designer_class": "clock",
+   "designer_rule": "Mirror of GA. | Mirror of GA. | Mirror of GA."
+  },
+  "INN": {
+   "connections": [
+    "XM2.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "INP",
+   "designer_class": "clock",
+   "designer_rule": "Mirror of DLP. | DLN: mirror of OUTP. | DLN. | Mirror of INP. | Mirror of DLP. | Mirror of DLP."
+  },
+  "VDD": {
+   "connections": [
+    "XM3.S",
+    "XM3.B",
+    "XM4.S",
+    "XM4.B",
+    "XM6A.S",
+    "XM6A.B",
+    "XM5A.S",
+    "XM5A.B",
+    "XMPA.S",
+    "XMPA.B",
+    "XM6B.S",
+    "XM6B.B",
+    "XM5B.S",
+    "XM5B.B",
+    "XMPB.S",
+    "XMPB.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "OA": {
+   "connections": [
+    "XM6A.D",
+    "XM8A.D",
+    "XMPA.G",
+    "XMNA.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "clock",
+   "designer_rule": "Branch output before the inverter: minimum. | Branch output before the inverter: minimum. | Branch output before the inverter: minimum."
+  },
+  "DA": {
+   "connections": [
+    "XM5A.D",
+    "XM7A.D",
+    "XM7A.G",
+    "XM8A.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "clock",
+   "designer_rule": "NMOS mirror diode node. | NMOS mirror diode node. | NMOS mirror diode node."
+  },
+  "YB": {
+   "connections": [
+    "XMPA.D",
+    "XMNA.D"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "clock",
+   "designer_rule": "CNV -> DA2P. | Y2B to DA2P input. | Retimed bit (DAC1: QR / QRB) or Y2 / Y2B (DAC2): equal length in both instances. | CNV -> DA2P. | CNV -> DA2P."
+  },
+  "OB": {
+   "connections": [
+    "XM6B.D",
+    "XM8B.D",
+    "XMPB.G",
+    "XMNB.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "clock",
+   "designer_rule": "Mirror of OA. | Mirror of OA. | Mirror of OA."
+  },
+  "DB": {
+   "connections": [
+    "XM5B.D",
+    "XM7B.D",
+    "XM7B.G",
+    "XM8B.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "clock",
+   "designer_rule": "Mirror of DA. | Mirror of DA. | Mirror of DA."
+  },
+  "Y": {
+   "connections": [
+    "XMPB.D",
+    "XMNB.D"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "clock",
+   "designer_rule": "CNV -> DA2N: abutted, equal to Y2B. | Y2 to DA2N input: abutted to the VDAC2 cell, equal to YB. | Retimed bit (DAC1: QR / QRB) or Y2 / Y2B (DAC2): equal length in both instances. | CNV -> DA2N: abutted, equal to Y2B. | CNV -> DA2N: abutted, equal to Y2B."
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "cml2cmos",
+  "kind": "cell",
+  "cell": "cml2cmos",
+  "floorplan_tag": "F8",
+  "instances": [
+   "CNV"
+  ]
+ },
+ "images": [
+  {
+   "file": "cml2cmos.png",
+   "kind": "schematic",
+   "cell": "cml2cmos",
+   "title": "adc_prefasi2009: schematic sheet of cell cml2cmos",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    732
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/cml2cmos.png"
+  }
+ ]
+}

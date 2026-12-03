@@ -1,0 +1,298 @@
+{
+ "name": "adc_prefasi2009__CFA_C0",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block CFA_C0 of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[cb_f] Half bank of the RC-filter capacitor C_f between MQP and MQN: 12 fixed + 15 switched units + 33 HR units (MODE) of 9.51 um MIM; two instances (CFA, CFB) wired anti-parallel give 7.49 pF (HB) / +12.40 pF (HR) differential.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: cap_bank (C0, C0S, C1S, C2S, C3S, CMS, cell cb_f): 60 units of ONE square MIM (9.51 um): 12 fixed + 1 / 2 / 4 / 8 switched + 33 HR units. The bank trims the RC time constant (+-40 % process spread); the bit weights only set the trim step (1 unit = 3.7 %), so what really matters is that the P and N instances of the bank are identical. The point-symmetric map keeps each bit centred on the bank; a contiguous-per-bit layout is acceptable if the T-bus routing gets too dense. C_f is built as TWO anti-parallel half banks (CFA: A = MQP, CFB: A = MQN): a single bank with all switches on one plate gave HD2 = -70 dBc in HR (single-ended TG nonlinearity), the split gives -89 dBc. | matched_switch (MN0, MP0, MN1, MP1, MN2, MP2, MN3, MP3, MNM, MPM, cell cb_f): Low-Vt transmission gates on the bottom-plate (op-amp-output) side; their on-resistance is in series with R_z and carries the capacitor current, so N and P of each gate sit side by side and the gates of a bit are identical in the P and N bank instances. Switch fingers scale with the bit (MN0/MN1 1, MN2 2, MN3 4, MNM 8 fingers). | digital (MIP0, MIN0, MIP1, MIN1, MIP2, MIN2, MIP3, MIN3, MIPM, MINM, cell cb_f): Static gate-drive inverters for the PMOS of each TG (S -> SB); std-cell style next to the switch row, outside the dummy ring. Guard rings wanted: p+ ring to VSS around the switch / inverter row, n-well ring to VDDA around the PMOS: The TG row is the only active part of the bank; keeps its junctions and the trim-line edges from the array and the virtual ground. Place in the ADC: C_f half banks: two identical columns at the bottom left (largest object, 46 % of device area), under RIN so MQ is short; anti-parallel wiring with equal MQP / MQN lengths.\n\nLabels given from outside for this block; they are part of the requirement:\n- CB1 (cap_bank; XCFA_C0, XCFA_C0S, XCFA_C1S, XCFA_C2S, XCFA_C3S, XCFA_CMS): matching: identical unit capacitors, every member built from the same unit; dummies: dummy units only when the members must match; none on an oscillator node; protection: p+ ring on ground; routing: each capacitor against the node it hangs on; wire on an oscillator node under about a tenth of the node's device capacitance; description: 60 units of ONE square MIM (9.51 um): 12 fixed + 1 / 2 / 4 / 8 switched + 33 HR units. The bank trims the RC time constant (+-40 % process spread); the bit weights only set the trim step (1 unit = 3.7 %), so what really matters is that the P and N instances of the bank are identical. The point-symmetric map keeps each bit centred on the bank; a contiguous-per-bit layout is acceptable if the T-bus routing gets too dense. C_f is built as TWO anti-parallel half banks (CFA: A = MQP, CFB: A = MQN): a single bank with all switches on one plate gave HD2 = -70 dBc in HR (single-ended TG nonlinearity), the split gives -89 dBc.",
+  "targets": {}
+ },
+ "pins": [
+  "VSS",
+  "CFA_T0",
+  "CFA_T1",
+  "CFA_T2",
+  "CFA_T3",
+  "CFA_TM",
+  "MQN",
+  "MQP"
+ ],
+ "netlist": ".subckt adc_prefasi2009__CFA_C0 VSS CFA_T0 CFA_T1 CFA_T2 CFA_T3 CFA_TM MQN MQP\nXCFA_C0 MQP MQN sky130_fd_pr__cap_mim_m3_1 W=9.51 L=9.51 m=12\nXCFA_C0S MQP CFA_T0 sky130_fd_pr__cap_mim_m3_1 W=9.51 L=9.51 m=1\nXCFA_C1S MQP CFA_T1 sky130_fd_pr__cap_mim_m3_1 W=9.51 L=9.51 m=2\nXCFA_C2S MQP CFA_T2 sky130_fd_pr__cap_mim_m3_1 W=9.51 L=9.51 m=4\nXCFA_C3S MQP CFA_T3 sky130_fd_pr__cap_mim_m3_1 W=9.51 L=9.51 m=8\nXCFA_CMS MQP CFA_TM sky130_fd_pr__cap_mim_m3_1 W=9.51 L=9.51 m=33\n.ends\n",
+ "devices": {
+  "XCFA_C0": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "MQP",
+   "BOT": "MQN",
+   "w": 9.51,
+   "l": 9.51,
+   "m": 12,
+   "path": [
+    "CFA",
+    "C0"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_C0S": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "MQP",
+   "BOT": "CFA_T0",
+   "w": 9.51,
+   "l": 9.51,
+   "m": 1,
+   "path": [
+    "CFA",
+    "C0S"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_C1S": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "MQP",
+   "BOT": "CFA_T1",
+   "w": 9.51,
+   "l": 9.51,
+   "m": 2,
+   "path": [
+    "CFA",
+    "C1S"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_C2S": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "MQP",
+   "BOT": "CFA_T2",
+   "w": 9.51,
+   "l": 9.51,
+   "m": 4,
+   "path": [
+    "CFA",
+    "C2S"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_C3S": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "MQP",
+   "BOT": "CFA_T3",
+   "w": 9.51,
+   "l": 9.51,
+   "m": 8,
+   "path": [
+    "CFA",
+    "C3S"
+   ],
+   "cell": "cb_f"
+  },
+  "XCFA_CMS": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "MQP",
+   "BOT": "CFA_TM",
+   "w": 9.51,
+   "l": 9.51,
+   "m": 33,
+   "path": [
+    "CFA",
+    "CMS"
+   ],
+   "cell": "cb_f"
+  }
+ },
+ "notes": {
+  "matching": [
+   {
+    "devices": [
+     "XCFA_C0",
+     "XCFA_C0S"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCFA_C0",
+     "XCFA_C1S"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCFA_C0",
+     "XCFA_C2S"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCFA_C0",
+     "XCFA_C3S"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCFA_C0",
+     "XCFA_CMS"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   }
+  ],
+  "matched_net_pairs": [],
+  "sensitive_nets": [],
+  "supply_nets": [
+   "VSS"
+  ],
+  "bias_nets": [],
+  "noisy_nets": [],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "CB1",
+    "kind": "cap_bank",
+    "devices": [
+     "XCFA_C0",
+     "XCFA_C0S",
+     "XCFA_C1S",
+     "XCFA_C2S",
+     "XCFA_C3S",
+     "XCFA_CMS"
+    ],
+    "match": false,
+    "dummies": true,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: identical unit capacitors, every member built from the same unit; dummies: dummy units only when the members must match; none on an oscillator node; protection: p+ ring on ground; routing: each capacitor against the node it hangs on; wire on an oscillator node under about a tenth of the node's device capacitance; description: 60 units of ONE square MIM (9.51 um): 12 fixed + 1 / 2 / 4 / 8 switched + 33 HR units. The bank trims the RC time constant (+-40 % process spread); the bit weights only set the trim step (1 unit = 3.7 %), so what really matters is that the P and N instances of the bank are identical. The point-symmetric map keeps each bit centred on the bank; a contiguous-per-bit layout is acceptable if the T-bus routing gets too dense. C_f is built as TWO anti-parallel half banks (CFA: A = MQP, CFB: A = MQN): a single bank with all switches on one plate gave HD2 = -70 dBc in HR (single-ended TG nonlinearity), the split gives -89 dBc.",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "MQP": {
+   "connections": [
+    "XCFA_C0.TOP",
+    "XCFA_C0S.TOP",
+    "XCFA_C1S.TOP",
+    "XCFA_C2S.TOP",
+    "XCFA_C3S.TOP",
+    "XCFA_CMS.TOP"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "MQN": {
+   "connections": [
+    "XCFA_C0.BOT"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CFA_T0": {
+   "connections": [
+    "XCFA_C0S.BOT"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CFA_T1": {
+   "connections": [
+    "XCFA_C1S.BOT"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CFA_T2": {
+   "connections": [
+    "XCFA_C2S.BOT"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CFA_T3": {
+   "connections": [
+    "XCFA_C3S.BOT"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CFA_TM": {
+   "connections": [
+    "XCFA_CMS.BOT"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VSS": {
+   "connections": [],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "CFA_C0",
+  "kind": "group",
+  "cell": null,
+  "floorplan_tag": "F2",
+  "instances": [
+   "CFA_C0"
+  ]
+ },
+ "images": [
+  {
+   "file": "cb_f.png",
+   "kind": "schematic",
+   "cell": "cb_f",
+   "title": "adc_prefasi2009: schematic sheet of cell cb_f",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2375,
+    1842
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/cb_f.png"
+  }
+ ]
+}

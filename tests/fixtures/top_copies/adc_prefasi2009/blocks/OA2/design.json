@@ -1,0 +1,1353 @@
+{
+ "name": "adc_prefasi2009__OA2",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block OA2 of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[opamp12] Opamp1 / Opamp2 (paper Fig. 8): two-stage Miller op-amp, PMOS low-Vt input pair M2 / M3 with NMOS loads M4 / M5, NMOS common-source second stage M8 / M9 with PMOS sources M6 / M7, R_M / C_M compensation, continuous-time CMFB (RCMFB / CCMFB sense, M11 / M12 pair, M13 / M14 diodes). 52 dB, 480 MHz GBW, 1 mA.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: diff_pair (M2, M3, cell opamp12): PMOS low-Vt input pair (16 fingers of 10 / 0.6 um each), bodies on the source node S. In OA1 this pair is the dominant noise source (75 uV of 82 uV in HR) and its mismatch is the input offset; common centroid also keeps the 1/f noise and the offset drift symmetric. | matched_bias (M1, M6, M7, M10, cell opamp12): All PMOS current sources on VBP (W 10 / L 1 unit, 16 + 32 + 32 + 8 fingers): M6 / M7 must match each other (output-stage currents of the two halves: symmetric slewing and output CM), M1 / M10 set the first-stage and CMFB currents. One array on the VDDA well, mirrored from OAB.MP0. | current_mirror (M4, M5, M14, M13, cell opamp12): First-stage NMOS loads M4 / M5 (gate NB from the CMFB diode M14); M13 is the matching diode on the other CMFB branch. M4 / M5 mismatch is input offset (gm4 / gm2) and asymmetry of the first-stage poles: interdigitate with M13 / M14 in the centre (arch: M14 inside the M4 / M5 array). | matched_pair (M8, M9, cell opamp12): Second-stage NMOS (10 fingers each, short L): P / N symmetric for the output stage (HD2 of the op-amp, CM balance). Sources directly on a wide VSS bus. | diff_pair (M11, M12, cell opamp12): CMFB error pair (VCM vs VCMFB) in its own n-well tied to SC: offset here is an output CM error only, but keep it a compact ABBA next to its tail M10. | matched_res (RM1p1, RM1p2, RM1p3, RM1p4, RM1p5, RM1p6, RM1p7, RM1p8, RM1p9, RM1p10, RM1p11, RM1p12, RM1p13, RM1p14, RM1p15, RM1p16, RM1p17, RM1p18, RM1p19, RM1p20, RM1p21, RM1p22, RM1p23, RM1p24, RM1p25, RM2p1, RM2p2, RM2p3, RM2p4, RM2p5, RM2p6, RM2p7, RM2p8, RM2p9, RM2p10, RM2p11, RM2p12, RM2p13, RM2p14, RM2p15, RM2p16, RM2p17, RM2p18, RM2p19, RM2p20, RM2p21, RM2p22, RM2p23, RM2p24, RM2p25, cell opamp12): Miller zero resistors (12 parallel strips each; dump.py prints m = 144, the schematic has mult = 12): set the phase margin of each half, interdigitated P / N strips next to their Miller caps. | matched_cap (CM1, CM2, cell opamp12): Miller caps (12.08 um MIM): equal P / N; place between the first-stage and the output-stage devices so XN -> RM -> CM -> OUT is short. Prefer the met3 bottom plate on OUT (low-Z) if LVS treats the MIM pins as permutable; otherwise keep as drawn. | matched_res (RCMFB1, RCMFB2, cell opamp12): CM sense resistors (xhigh poly, ~40 k): equal, so VCMFB is the true midpoint of OUTP / OUTN (a mismatch converts the differential output into a CM error and loads the outputs unequally). | matched_cap (CCMFB1, CCMFB2, cell opamp12): CM sense feed-through caps (4.84 um MIM): equal, next to MR2. Guard rings wanted: n-well ring on S (the input-pair well) inside a p+ ring to VSS: Input-pair well at a non-supply potential: separate well, its own ring; keeps substrate noise and the neighbouring VDDA well away from the most sensitive devices. | separate n-well on SC with its own n+ tie: Second floating well (CMFB pair body = SC). | p+ ring to VSS around the whole op-amp, n-well ring to VDDA outside: Each op-amp in its own ring; the loop filter sits next to the comparator / DAC switching.\n\nLabels given from outside for this block; they are part of the requirement:\n- DP1 (diff_pair; XOA2_M2, XOA2_M3): matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: PMOS low-Vt input pair (16 fingers of 10 / 0.6 um each), bodies on the source node S. In OA1 this pair is the dominant noise source (75 uV of 82 uV in HR) and its mismatch is the input offset; common centroid also keeps the 1/f noise and the offset drift symmetric.\n- MB1 (matched_bias; XOA2_M1, XOA2_M6, XOA2_M7, XOA2_M10): matching: match: unit devices interdigitated; dummies: dummy finger at both ends; protection: guard ring; away from switching blocks; routing: bias net short and shielded by distance; sources on one strap; description: All PMOS current sources on VBP (W 10 / L 1 unit, 16 + 32 + 32 + 8 fingers): M6 / M7 must match each other (output-stage currents of the two halves: symmetric slewing and output CM), M1 / M10 set the first-stage and CMFB currents. One array on the VDDA well, mirrored from OAB.MP0.\n- CM1 (current_mirror; XOA2_M4, XOA2_M5, XOA2_M14, XOA2_M13): matching: match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction; dummies: dummy finger at both ends; protection: guard ring around the mirror; routing: sources on one wide strap (equal IR drop); gate net short, away from clocks; description: First-stage NMOS loads M4 / M5 (gate NB from the CMFB diode M14); M13 is the matching diode on the other CMFB branch. M4 / M5 mismatch is input offset (gm4 / gm2) and asymmetry of the first-stage poles: interdigitate with M13 / M14 in the centre (arch: M14 inside the M4 / M5 array).\n- MP1 (matched_pair; XOA2_M8, XOA2_M9): matching: match: identical units side by side (mirrored) or interdigitated, same orientation; dummies: dummy finger at both ends; protection: shared guard ring; routing: equal wire length, layers and neighbours to both; description: Second-stage NMOS (10 fingers each, short L): P / N symmetric for the output stage (HD2 of the op-amp, CM balance). Sources directly on a wide VSS bus.\n- DP2 (diff_pair; XOA2_M11, XOA2_M12): matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: CMFB error pair (VCM vs VCMFB) in its own n-well tied to SC: offset here is an output CM error only, but keep it a compact ABBA next to its tail M10.\n- MR1 (group; XOA2_RM1p1, XOA2_RM1p2, XOA2_RM1p3, XOA2_RM1p4, XOA2_RM1p5, XOA2_RM1p6, XOA2_RM1p7, XOA2_RM1p8, XOA2_RM1p9, XOA2_RM1p10, XOA2_RM1p11, XOA2_RM1p12, XOA2_RM2p1, XOA2_RM2p2, XOA2_RM2p3, XOA2_RM2p4, XOA2_RM2p5, XOA2_RM2p6, XOA2_RM2p7, XOA2_RM2p8, XOA2_RM2p9, XOA2_RM2p10, XOA2_RM2p11, XOA2_RM2p12): matching: see the note; dummies: -; protection: -; routing: -; description: Miller zero resistors (12 parallel strips each; dump.py prints m = 144, the schematic has mult = 12): set the phase margin of each half, interdigitated P / N strips next to their Miller caps.\n- MC1 (matched_cap; XOA2_CM1, XOA2_CM2): matching: match: unit capacitors, common centroid; dummies: dummy units around the array (they are shorted capacitors in this flow); NOT on a node of the oscillator; protection: p+ ring on ground; routing: top plate (less stray capacitance) on the sensitive node; equal wire to each unit; description: Miller caps (12.08 um MIM): equal P / N; place between the first-stage and the output-stage devices so XN -> RM -> CM -> OUT is short. Prefer the met3 bottom plate on OUT (low-Z) if LVS treats the MIM pins as permutable; otherwise keep as drawn.\n- MR2 (group; XOA2_RCMFB1, XOA2_RCMFB2): matching: see the note; dummies: -; protection: -; routing: -; description: CM sense resistors (xhigh poly, ~40 k): equal, so VCMFB is the true midpoint of OUTP / OUTN (a mismatch converts the differential output into a CM error and loads the outputs unequally).\n- MC2 (matched_cap; XOA2_CCMFB1, XOA2_CCMFB2): matching: match: unit capacitors, common centroid; dummies: dummy units around the array (they are shorted capacitors in this flow); NOT on a node of the oscillator; protection: p+ ring on ground; routing: top plate (less stray capacitance) on the sensitive node; equal wire to each unit; description: CM sense feed-through caps (4.84 um MIM): equal, next to MR2.",
+  "targets": {}
+ },
+ "pins": [
+  "VDDA",
+  "VSS",
+  "O2N",
+  "O2P",
+  "VBP",
+  "VCM",
+  "X2N",
+  "X2P"
+ ],
+ "netlist": ".subckt adc_prefasi2009__OA2 VDDA VSS O2N O2P VBP VCM X2N X2P\nXOA2_M1 OA2_S VBP VDDA VDDA sky130_fd_pr__pfet_01v8_lvt W=5 L=1 m=32\nXOA2_M2 OA2_XN X2N OA2_S OA2_S sky130_fd_pr__pfet_01v8_lvt W=5 L=0.6 m=32\nXOA2_M3 OA2_XP X2P OA2_S OA2_S sky130_fd_pr__pfet_01v8_lvt W=5 L=0.6 m=32\nXOA2_M4 OA2_XN OA2_NB VSS VSS sky130_fd_pr__nfet_01v8 W=5 L=0.7 m=8\nXOA2_M5 OA2_XP OA2_NB VSS VSS sky130_fd_pr__nfet_01v8 W=5 L=0.7 m=8\nXOA2_M6 O2N VBP VDDA VDDA sky130_fd_pr__pfet_01v8_lvt W=5 L=1 m=64\nXOA2_M7 O2P VBP VDDA VDDA sky130_fd_pr__pfet_01v8_lvt W=5 L=1 m=64\nXOA2_M8 O2N OA2_XN VSS VSS sky130_fd_pr__nfet_01v8 W=5 L=0.2 m=10\nXOA2_M9 O2P OA2_XP VSS VSS sky130_fd_pr__nfet_01v8 W=5 L=0.2 m=10\nXOA2_RM1p1 OA2_XN OA2_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM1p2 OA2_XN OA2_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM1p3 OA2_XN OA2_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM1p4 OA2_XN OA2_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM1p5 OA2_XN OA2_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM1p6 OA2_XN OA2_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM1p7 OA2_XN OA2_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM1p8 OA2_XN OA2_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM1p9 OA2_XN OA2_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM1p10 OA2_XN OA2_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM1p11 OA2_XN OA2_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM1p12 OA2_XN OA2_ZN VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_CM1 O2N OA2_ZN sky130_fd_pr__cap_mim_m3_1 W=12.08 L=12.08 m=1\nXOA2_RM2p1 OA2_XP OA2_ZP VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM2p2 OA2_XP OA2_ZP VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM2p3 OA2_XP OA2_ZP VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM2p4 OA2_XP OA2_ZP VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM2p5 OA2_XP OA2_ZP VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM2p6 OA2_XP OA2_ZP VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM2p7 OA2_XP OA2_ZP VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM2p8 OA2_XP OA2_ZP VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM2p9 OA2_XP OA2_ZP VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM2p10 OA2_XP OA2_ZP VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM2p11 OA2_XP OA2_ZP VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_RM2p12 OA2_XP OA2_ZP VSS sky130_fd_pr__res_high_po_0p35 L=1.62 mult=1 m=1\nXOA2_CM2 O2P OA2_ZP sky130_fd_pr__cap_mim_m3_1 W=12.08 L=12.08 m=1\nXOA2_RCMFB1 O2N OA2_VCMFB VSS sky130_fd_pr__res_xhigh_po_0p35 L=6.9 mult=1 m=1\nXOA2_RCMFB2 O2P OA2_VCMFB VSS sky130_fd_pr__res_xhigh_po_0p35 L=6.9 mult=1 m=1\nXOA2_CCMFB1 O2N OA2_VCMFB sky130_fd_pr__cap_mim_m3_1 W=4.84 L=4.84 m=1\nXOA2_CCMFB2 O2P OA2_VCMFB sky130_fd_pr__cap_mim_m3_1 W=4.84 L=4.84 m=1\nXOA2_M10 OA2_SC VBP VDDA VDDA sky130_fd_pr__pfet_01v8_lvt W=5 L=1 m=16\nXOA2_M11 OA2_NA VCM OA2_SC OA2_SC sky130_fd_pr__pfet_01v8_lvt W=5 L=0.6 m=4\nXOA2_M12 OA2_NB OA2_VCMFB OA2_SC OA2_SC sky130_fd_pr__pfet_01v8_lvt W=5 L=0.6 m=4\nXOA2_M13 OA2_NA OA2_NA VSS VSS sky130_fd_pr__nfet_01v8 W=5 L=0.7 m=4\nXOA2_M14 OA2_NB OA2_NB VSS VSS sky130_fd_pr__nfet_01v8 W=5 L=0.7 m=4\n.ends\n",
+ "devices": {
+  "XOA2_M1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "split_from": {
+    "w": 10.0,
+    "m": 16
+   },
+   "D": "OA2_S",
+   "G": "VBP",
+   "S": "VDDA",
+   "B": "VDDA",
+   "w": 5.0,
+   "l": 1.0,
+   "m": 32,
+   "path": [
+    "OA2",
+    "M1"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_M2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "split_from": {
+    "w": 10.0,
+    "m": 16
+   },
+   "D": "OA2_XN",
+   "G": "X2N",
+   "S": "OA2_S",
+   "B": "OA2_S",
+   "w": 5.0,
+   "l": 0.6,
+   "m": 32,
+   "path": [
+    "OA2",
+    "M2"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_M3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "split_from": {
+    "w": 10.0,
+    "m": 16
+   },
+   "D": "OA2_XP",
+   "G": "X2P",
+   "S": "OA2_S",
+   "B": "OA2_S",
+   "w": 5.0,
+   "l": 0.6,
+   "m": 32,
+   "path": [
+    "OA2",
+    "M3"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_M4": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OA2_XN",
+   "G": "OA2_NB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 5.0,
+   "l": 0.7,
+   "m": 8,
+   "path": [
+    "OA2",
+    "M4"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_M5": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OA2_XP",
+   "G": "OA2_NB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 5.0,
+   "l": 0.7,
+   "m": 8,
+   "path": [
+    "OA2",
+    "M5"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_M6": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "split_from": {
+    "w": 10.0,
+    "m": 32
+   },
+   "D": "O2N",
+   "G": "VBP",
+   "S": "VDDA",
+   "B": "VDDA",
+   "w": 5.0,
+   "l": 1.0,
+   "m": 64,
+   "path": [
+    "OA2",
+    "M6"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_M7": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "split_from": {
+    "w": 10.0,
+    "m": 32
+   },
+   "D": "O2P",
+   "G": "VBP",
+   "S": "VDDA",
+   "B": "VDDA",
+   "w": 5.0,
+   "l": 1.0,
+   "m": 64,
+   "path": [
+    "OA2",
+    "M7"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_M8": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "O2N",
+   "G": "OA2_XN",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 5.0,
+   "l": 0.2,
+   "m": 10,
+   "path": [
+    "OA2",
+    "M8"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_M9": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "O2P",
+   "G": "OA2_XP",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 5.0,
+   "l": 0.2,
+   "m": 10,
+   "path": [
+    "OA2",
+    "M9"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM1p1": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XN",
+   "B_": "OA2_ZN",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM1p1"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM1p2": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XN",
+   "B_": "OA2_ZN",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM1p2"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM1p3": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XN",
+   "B_": "OA2_ZN",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM1p3"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM1p4": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XN",
+   "B_": "OA2_ZN",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM1p4"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM1p5": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XN",
+   "B_": "OA2_ZN",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM1p5"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM1p6": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XN",
+   "B_": "OA2_ZN",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM1p6"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM1p7": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XN",
+   "B_": "OA2_ZN",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM1p7"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM1p8": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XN",
+   "B_": "OA2_ZN",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM1p8"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM1p9": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XN",
+   "B_": "OA2_ZN",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM1p9"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM1p10": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XN",
+   "B_": "OA2_ZN",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM1p10"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM1p11": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XN",
+   "B_": "OA2_ZN",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM1p11"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM1p12": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XN",
+   "B_": "OA2_ZN",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM1p12"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_CM1": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "O2N",
+   "BOT": "OA2_ZN",
+   "w": 12.08,
+   "l": 12.08,
+   "m": 1,
+   "path": [
+    "OA2",
+    "CM1"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM2p1": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XP",
+   "B_": "OA2_ZP",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM2p1"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM2p2": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XP",
+   "B_": "OA2_ZP",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM2p2"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM2p3": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XP",
+   "B_": "OA2_ZP",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM2p3"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM2p4": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XP",
+   "B_": "OA2_ZP",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM2p4"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM2p5": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XP",
+   "B_": "OA2_ZP",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM2p5"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM2p6": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XP",
+   "B_": "OA2_ZP",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM2p6"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM2p7": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XP",
+   "B_": "OA2_ZP",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM2p7"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM2p8": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XP",
+   "B_": "OA2_ZP",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM2p8"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM2p9": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XP",
+   "B_": "OA2_ZP",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM2p9"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM2p10": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XP",
+   "B_": "OA2_ZP",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM2p10"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM2p11": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XP",
+   "B_": "OA2_ZP",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM2p11"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RM2p12": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "OA2_XP",
+   "B_": "OA2_ZP",
+   "SUB": "VSS",
+   "l": 1.62,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RM2p12"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_CM2": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "O2P",
+   "BOT": "OA2_ZP",
+   "w": 12.08,
+   "l": 12.08,
+   "m": 1,
+   "path": [
+    "OA2",
+    "CM2"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RCMFB1": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_xhigh_po_0p35",
+   "A": "O2N",
+   "B_": "OA2_VCMFB",
+   "SUB": "VSS",
+   "l": 6.9,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RCMFB1"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_RCMFB2": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_xhigh_po_0p35",
+   "A": "O2P",
+   "B_": "OA2_VCMFB",
+   "SUB": "VSS",
+   "l": 6.9,
+   "m": 1,
+   "path": [
+    "OA2",
+    "RCMFB2"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_CCMFB1": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "O2N",
+   "BOT": "OA2_VCMFB",
+   "w": 4.84,
+   "l": 4.84,
+   "m": 1,
+   "path": [
+    "OA2",
+    "CCMFB1"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_CCMFB2": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "O2P",
+   "BOT": "OA2_VCMFB",
+   "w": 4.84,
+   "l": 4.84,
+   "m": 1,
+   "path": [
+    "OA2",
+    "CCMFB2"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_M10": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "split_from": {
+    "w": 10.0,
+    "m": 8
+   },
+   "D": "OA2_SC",
+   "G": "VBP",
+   "S": "VDDA",
+   "B": "VDDA",
+   "w": 5.0,
+   "l": 1.0,
+   "m": 16,
+   "path": [
+    "OA2",
+    "M10"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_M11": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "split_from": {
+    "w": 10.0,
+    "m": 2
+   },
+   "D": "OA2_NA",
+   "G": "VCM",
+   "S": "OA2_SC",
+   "B": "OA2_SC",
+   "w": 5.0,
+   "l": 0.6,
+   "m": 4,
+   "path": [
+    "OA2",
+    "M11"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_M12": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "split_from": {
+    "w": 10.0,
+    "m": 2
+   },
+   "D": "OA2_NB",
+   "G": "OA2_VCMFB",
+   "S": "OA2_SC",
+   "B": "OA2_SC",
+   "w": 5.0,
+   "l": 0.6,
+   "m": 4,
+   "path": [
+    "OA2",
+    "M12"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_M13": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OA2_NA",
+   "G": "OA2_NA",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 5.0,
+   "l": 0.7,
+   "m": 4,
+   "path": [
+    "OA2",
+    "M13"
+   ],
+   "cell": "opamp12"
+  },
+  "XOA2_M14": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OA2_NB",
+   "G": "OA2_NB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 5.0,
+   "l": 0.7,
+   "m": 4,
+   "path": [
+    "OA2",
+    "M14"
+   ],
+   "cell": "opamp12"
+  }
+ },
+ "notes": {
+  "matching": [
+   {
+    "devices": [
+     "XOA2_M2",
+     "XOA2_M3"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_M1",
+     "XOA2_M6"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_M6",
+     "XOA2_M7"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_M7",
+     "XOA2_M10"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_M4",
+     "XOA2_M5"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_M5",
+     "XOA2_M14"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_M14",
+     "XOA2_M13"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_M8",
+     "XOA2_M9"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_M11",
+     "XOA2_M12"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_M4",
+     "XOA2_M14"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_M1",
+     "XOA2_M7"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_M1",
+     "XOA2_M10"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_M4",
+     "XOA2_M13"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_CM1",
+     "XOA2_CM2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XOA2_CCMFB1",
+     "XOA2_CCMFB2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   }
+  ],
+  "matched_net_pairs": [
+   [
+    "X2N",
+    "X2P"
+   ],
+   [
+    "OA2_XN",
+    "OA2_XP"
+   ],
+   [
+    "O2N",
+    "O2P"
+   ]
+  ],
+  "sensitive_nets": [
+   "O2N",
+   "O2P",
+   "OA2_NA",
+   "OA2_NB",
+   "OA2_XN",
+   "OA2_XP",
+   "X2N",
+   "X2P"
+  ],
+  "supply_nets": [
+   "VDDA",
+   "VSS"
+  ],
+  "bias_nets": [
+   "OA2_NA",
+   "OA2_NB",
+   "VBP"
+  ],
+  "noisy_nets": [],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "DP1",
+    "kind": "diff_pair",
+    "devices": [
+     "XOA2_M2",
+     "XOA2_M3"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: PMOS low-Vt input pair (16 fingers of 10 / 0.6 um each), bodies on the source node S. In OA1 this pair is the dominant noise source (75 uV of 82 uV in HR) and its mismatch is the input offset; common centroid also keeps the 1/f noise and the offset drift symmetric.",
+    "shield": false
+   },
+   {
+    "tag": "MB1",
+    "kind": "matched_bias",
+    "devices": [
+     "XOA2_M1",
+     "XOA2_M6",
+     "XOA2_M7",
+     "XOA2_M10"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: unit devices interdigitated; dummies: dummy finger at both ends; protection: guard ring; away from switching blocks; routing: bias net short and shielded by distance; sources on one strap; description: All PMOS current sources on VBP (W 10 / L 1 unit, 16 + 32 + 32 + 8 fingers): M6 / M7 must match each other (output-stage currents of the two halves: symmetric slewing and output CM), M1 / M10 set the first-stage and CMFB currents. One array on the VDDA well, mirrored from OAB.MP0.",
+    "shield": true
+   },
+   {
+    "tag": "CM1",
+    "kind": "current_mirror",
+    "devices": [
+     "XOA2_M4",
+     "XOA2_M5",
+     "XOA2_M14",
+     "XOA2_M13"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: interdigitated in unit fingers (ratio = finger count), reference device in the middle, current in the same direction; dummies: dummy finger at both ends; protection: guard ring around the mirror; routing: sources on one wide strap (equal IR drop); gate net short, away from clocks; description: First-stage NMOS loads M4 / M5 (gate NB from the CMFB diode M14); M13 is the matching diode on the other CMFB branch. M4 / M5 mismatch is input offset (gm4 / gm2) and asymmetry of the first-stage poles: interdigitate with M13 / M14 in the centre (arch: M14 inside the M4 / M5 array).",
+    "shield": false
+   },
+   {
+    "tag": "MP1",
+    "kind": "matched_pair",
+    "devices": [
+     "XOA2_M8",
+     "XOA2_M9"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "interdigitated",
+    "text": "matching: match: identical units side by side (mirrored) or interdigitated, same orientation; dummies: dummy finger at both ends; protection: shared guard ring; routing: equal wire length, layers and neighbours to both; description: Second-stage NMOS (10 fingers each, short L): P / N symmetric for the output stage (HD2 of the op-amp, CM balance). Sources directly on a wide VSS bus.",
+    "shield": false
+   },
+   {
+    "tag": "DP2",
+    "kind": "diff_pair",
+    "devices": [
+     "XOA2_M11",
+     "XOA2_M12"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: CMFB error pair (VCM vs VCMFB) in its own n-well tied to SC: offset here is an output CM error only, but keep it a compact ABBA next to its tail M10.",
+    "shield": false
+   },
+   {
+    "tag": "MR1",
+    "kind": "group",
+    "devices": [
+     "XOA2_RM1p1",
+     "XOA2_RM1p2",
+     "XOA2_RM1p3",
+     "XOA2_RM1p4",
+     "XOA2_RM1p5",
+     "XOA2_RM1p6",
+     "XOA2_RM1p7",
+     "XOA2_RM1p8",
+     "XOA2_RM1p9",
+     "XOA2_RM1p10",
+     "XOA2_RM1p11",
+     "XOA2_RM1p12",
+     "XOA2_RM2p1",
+     "XOA2_RM2p2",
+     "XOA2_RM2p3",
+     "XOA2_RM2p4",
+     "XOA2_RM2p5",
+     "XOA2_RM2p6",
+     "XOA2_RM2p7",
+     "XOA2_RM2p8",
+     "XOA2_RM2p9",
+     "XOA2_RM2p10",
+     "XOA2_RM2p11",
+     "XOA2_RM2p12"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Miller zero resistors (12 parallel strips each; dump.py prints m = 144, the schematic has mult = 12): set the phase margin of each half, interdigitated P / N strips next to their Miller caps.",
+    "shield": false
+   },
+   {
+    "tag": "MC1",
+    "kind": "matched_cap",
+    "devices": [
+     "XOA2_CM1",
+     "XOA2_CM2"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: unit capacitors, common centroid; dummies: dummy units around the array (they are shorted capacitors in this flow); NOT on a node of the oscillator; protection: p+ ring on ground; routing: top plate (less stray capacitance) on the sensitive node; equal wire to each unit; description: Miller caps (12.08 um MIM): equal P / N; place between the first-stage and the output-stage devices so XN -> RM -> CM -> OUT is short. Prefer the met3 bottom plate on OUT (low-Z) if LVS treats the MIM pins as permutable; otherwise keep as drawn.",
+    "shield": false
+   },
+   {
+    "tag": "MR2",
+    "kind": "group",
+    "devices": [
+     "XOA2_RCMFB1",
+     "XOA2_RCMFB2"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: CM sense resistors (xhigh poly, ~40 k): equal, so VCMFB is the true midpoint of OUTP / OUTN (a mismatch converts the differential output into a CM error and loads the outputs unequally).",
+    "shield": false
+   },
+   {
+    "tag": "MC2",
+    "kind": "matched_cap",
+    "devices": [
+     "XOA2_CCMFB1",
+     "XOA2_CCMFB2"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: unit capacitors, common centroid; dummies: dummy units around the array (they are shorted capacitors in this flow); NOT on a node of the oscillator; protection: p+ ring on ground; routing: top plate (less stray capacitance) on the sensitive node; equal wire to each unit; description: CM sense feed-through caps (4.84 um MIM): equal, next to MR2.",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "OA2_S": {
+   "connections": [
+    "XOA2_M1.D",
+    "XOA2_M2.S",
+    "XOA2_M2.B",
+    "XOA2_M3.S",
+    "XOA2_M3.B"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VBP": {
+   "connections": [
+    "XOA2_M1.G",
+    "XOA2_M6.G",
+    "XOA2_M7.G",
+    "XOA2_M10.G"
+   ],
+   "type": "bias",
+   "is_pin": true,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "OAB -> three op-amps: star, shielded, VDDA reference taken from the op-amp trunk. | PMOS current-source gate line from OAB: shielded, no clock nearby; gate taps symmetric over the MB1 array. | PMOS current-source gate line from OAB: shielded, no clock nearby; gate taps symmetric over the MB1 array. | PMOS current-source gate line from OAB: shielded, no clock nearby; gate taps symmetric over the MB1 array. | Voltage-mode bias to OA1 / OA2 / OA3: star from MP0 to the three op-amps, VSS-shielded, decap to VDDA at MP0 if a decap cell is added to the schematic; VDDA of MP0 taken from the same trunk as the op-amp current sources (an IR drop between them is a current error). | OAB -> three op-amps: star, shielded, VDDA reference taken from the op-amp trunk. | OAB -> three op-amps: star, shielded, VDDA reference taken from the op-amp trunk."
+  },
+  "VDDA": {
+   "connections": [
+    "XOA2_M1.S",
+    "XOA2_M1.B",
+    "XOA2_M6.S",
+    "XOA2_M6.B",
+    "XOA2_M7.S",
+    "XOA2_M7.B",
+    "XOA2_M10.S",
+    "XOA2_M10.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "OA2_XN": {
+   "connections": [
+    "XOA2_M2.D",
+    "XOA2_M4.D",
+    "XOA2_M8.G",
+    "XOA2_RM1p1.A",
+    "XOA2_RM1p2.A",
+    "XOA2_RM1p3.A",
+    "XOA2_RM1p4.A",
+    "XOA2_RM1p5.A",
+    "XOA2_RM1p6.A",
+    "XOA2_RM1p7.A",
+    "XOA2_RM1p8.A",
+    "XOA2_RM1p9.A",
+    "XOA2_RM1p10.A",
+    "XOA2_RM1p11.A",
+    "XOA2_RM1p12.A"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "OA2_XP"
+  },
+  "X2N": {
+   "connections": [
+    "XOA2_M2.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "X2P",
+   "designer_class": "sensitive",
+   "designer_rule": "Mirror of X2P. | Mirror of X2P. | Top plates (c0, capm) of all units = the virtual ground X of the integrator: met4 grid inside the array, one short exit straight to the op-amp input; VSS shield ring; nothing switching above or beside it. | Mirror of INP. | Mirror of X2P. | Mirror of X2P."
+  },
+  "OA2_XP": {
+   "connections": [
+    "XOA2_M3.D",
+    "XOA2_M5.D",
+    "XOA2_M9.G",
+    "XOA2_RM2p1.A",
+    "XOA2_RM2p2.A",
+    "XOA2_RM2p3.A",
+    "XOA2_RM2p4.A",
+    "XOA2_RM2p5.A",
+    "XOA2_RM2p6.A",
+    "XOA2_RM2p7.A",
+    "XOA2_RM2p8.A",
+    "XOA2_RM2p9.A",
+    "XOA2_RM2p10.A",
+    "XOA2_RM2p11.A",
+    "XOA2_RM2p12.A"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "OA2_XN"
+  },
+  "X2P": {
+   "connections": [
+    "XOA2_M3.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "X2N",
+   "designer_class": "sensitive",
+   "designer_rule": "Opamp2 virtual ground: R2, C_i2 top plates, OA2 gate; shielded, equal to X2N. | Virtual ground of Opamp2: short from R2P to OA2 input and the C_i2 top plates, VSS-shielded, equal to X2N. | Top plates (c0, capm) of all units = the virtual ground X of the integrator: met4 grid inside the array, one short exit straight to the op-amp input; VSS shield ring; nothing switching above or beside it. | Virtual ground (X1P / X2P / X3P): gate wire to the M3 fingers short and equal to INN, VSS shield both sides, no crossing of OUT / clock / DAC lines. | Opamp2 virtual ground: R2, C_i2 top plates, OA2 gate; shielded, equal to X2N. | Opamp2 virtual ground: R2, C_i2 top plates, OA2 gate; shielded, equal to X2N."
+  },
+  "OA2_NB": {
+   "connections": [
+    "XOA2_M4.G",
+    "XOA2_M5.G",
+    "XOA2_M12.D",
+    "XOA2_M14.D",
+    "XOA2_M14.G"
+   ],
+   "type": "bias",
+   "is_pin": false,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "CMFB output (M14 diode) to the M4 / M5 gates: symmetric taps. | CMFB output (M14 diode) to the M4 / M5 gates: symmetric taps. | CMFB output (M14 diode) to the M4 / M5 gates: symmetric taps."
+  },
+  "VSS": {
+   "connections": [
+    "XOA2_M4.S",
+    "XOA2_M4.B",
+    "XOA2_M5.S",
+    "XOA2_M5.B",
+    "XOA2_M8.S",
+    "XOA2_M8.B",
+    "XOA2_M9.S",
+    "XOA2_M9.B",
+    "XOA2_RM1p1.SUB",
+    "XOA2_RM1p2.SUB",
+    "XOA2_RM1p3.SUB",
+    "XOA2_RM1p4.SUB",
+    "XOA2_RM1p5.SUB",
+    "XOA2_RM1p6.SUB",
+    "XOA2_RM1p7.SUB",
+    "XOA2_RM1p8.SUB",
+    "XOA2_RM1p9.SUB",
+    "XOA2_RM1p10.SUB",
+    "XOA2_RM1p11.SUB",
+    "XOA2_RM1p12.SUB",
+    "XOA2_RM2p1.SUB",
+    "XOA2_RM2p2.SUB",
+    "XOA2_RM2p3.SUB",
+    "XOA2_RM2p4.SUB",
+    "XOA2_RM2p5.SUB",
+    "XOA2_RM2p6.SUB",
+    "XOA2_RM2p7.SUB",
+    "XOA2_RM2p8.SUB",
+    "XOA2_RM2p9.SUB",
+    "XOA2_RM2p10.SUB",
+    "XOA2_RM2p11.SUB",
+    "XOA2_RM2p12.SUB",
+    "XOA2_RCMFB1.SUB",
+    "XOA2_RCMFB2.SUB",
+    "XOA2_M13.S",
+    "XOA2_M13.B",
+    "XOA2_M14.S",
+    "XOA2_M14.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "O2N": {
+   "connections": [
+    "XOA2_M6.D",
+    "XOA2_M8.D",
+    "XOA2_CM1.TOP",
+    "XOA2_RCMFB1.A",
+    "XOA2_CCMFB1.TOP"
+   ],
+   "type": "differential_pair",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": true,
+   "matched_with": "O2P"
+  },
+  "O2P": {
+   "connections": [
+    "XOA2_M7.D",
+    "XOA2_M9.D",
+    "XOA2_CM2.TOP",
+    "XOA2_RCMFB2.A",
+    "XOA2_CCMFB2.TOP"
+   ],
+   "type": "differential_pair",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": true,
+   "matched_with": "O2N"
+  },
+  "OA2_ZN": {
+   "connections": [
+    "XOA2_RM1p1.B",
+    "XOA2_RM1p2.B",
+    "XOA2_RM1p3.B",
+    "XOA2_RM1p4.B",
+    "XOA2_RM1p5.B",
+    "XOA2_RM1p6.B",
+    "XOA2_RM1p7.B",
+    "XOA2_RM1p8.B",
+    "XOA2_RM1p9.B",
+    "XOA2_RM1p10.B",
+    "XOA2_RM1p11.B",
+    "XOA2_RM1p12.B",
+    "XOA2_CM1.BOT"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "OA2_ZP": {
+   "connections": [
+    "XOA2_RM2p1.B",
+    "XOA2_RM2p2.B",
+    "XOA2_RM2p3.B",
+    "XOA2_RM2p4.B",
+    "XOA2_RM2p5.B",
+    "XOA2_RM2p6.B",
+    "XOA2_RM2p7.B",
+    "XOA2_RM2p8.B",
+    "XOA2_RM2p9.B",
+    "XOA2_RM2p10.B",
+    "XOA2_RM2p11.B",
+    "XOA2_RM2p12.B",
+    "XOA2_CM2.BOT"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "OA2_VCMFB": {
+   "connections": [
+    "XOA2_RCMFB1.B",
+    "XOA2_RCMFB2.B",
+    "XOA2_CCMFB1.BOT",
+    "XOA2_CCMFB2.BOT",
+    "XOA2_M12.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "OA2_SC": {
+   "connections": [
+    "XOA2_M10.D",
+    "XOA2_M11.S",
+    "XOA2_M11.B",
+    "XOA2_M12.S",
+    "XOA2_M12.B"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "OA2_NA": {
+   "connections": [
+    "XOA2_M11.D",
+    "XOA2_M13.D",
+    "XOA2_M13.G"
+   ],
+   "type": "bias",
+   "is_pin": false,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "M13 diode node (CMFB branch). | M13 diode node (CMFB branch). | M13 diode node (CMFB branch)."
+  },
+  "VCM": {
+   "connections": [
+    "XOA2_M11.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "OA2",
+  "kind": "group",
+  "cell": null,
+  "floorplan_tag": null,
+  "instances": [
+   "OA2"
+  ]
+ },
+ "images": [
+  {
+   "file": "opamp12.png",
+   "kind": "schematic",
+   "cell": "opamp12",
+   "title": "adc_prefasi2009: schematic sheet of cell opamp12",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    460
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/opamp12.png"
+  }
+ ]
+}

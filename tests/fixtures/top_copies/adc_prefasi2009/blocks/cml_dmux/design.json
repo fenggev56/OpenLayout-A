@@ -1,0 +1,813 @@
+{
+ "name": "adc_prefasi2009__cml_dmux",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block cml_dmux of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[cml_dmux] 5 : 1 CML multiplexer selecting the delay-line tap (SEL1..5, one-hot, static): five pairs MAk / MBk with select switches MSk on a common tail MT and the shared loads RA / RB; odd taps enter inverted to keep the polarity.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: repeated_slice (MA1, MB1, MS1, MA2, MB2, MS2, MA3, MB3, MS3, MA4, MB4, MS4, MA5, MB5, MS5, cell cml_dmux): Five identical slices (pair + select switch) on one pitch: every tap sees the same gate load, so all unselected taps load the chain equally and the tap-to-tap step stays ~330 ps. | matched_res (RA, RB, cell cml_dmux): Mux loads (xhigh, same as the delay stages): the mux output node MP / MN carries all five drains + RA / RB, keep the output bus short. | bias (MT, cell cml_dmux): Tail unit. Place in the ADC: Loop-2 cluster below the comparator / OA3 (VDDC): folded delay line abutting CNV abutting DA2P / DA2N; BT inside (deviation from arch: VBN short). Minimum wiring C on every net of this cluster.\n\nLabels given from outside for this block; they are part of the requirement:\n- RS1 (group; XMA1, XMB1, XMS1, XMA2, XMB2, XMS2, XMA3, XMB3, XMS3, XMA4, XMB4, XMS4, XMA5, XMB5, XMS5): matching: see the note; dummies: -; protection: -; routing: -; description: Five identical slices (pair + select switch) on one pitch: every tap sees the same gate load, so all unselected taps load the chain equally and the tap-to-tap step stays ~330 ps.\n- MR1 (group; XRA, XRB): matching: see the note; dummies: -; protection: -; routing: -; description: Mux loads (xhigh, same as the delay stages): the mux output node MP / MN carries all five drains + RA / RB, keep the output bus short.\n- MB1 (group; XMT): matching: see the note; dummies: -; protection: -; routing: -; description: Tail unit.",
+  "targets": {}
+ },
+ "pins": [
+  "VDD",
+  "VSS",
+  "IN1",
+  "IN2",
+  "IN3",
+  "IN4",
+  "IN5",
+  "IP1",
+  "IP2",
+  "IP3",
+  "IP4",
+  "IP5",
+  "OUTN",
+  "OUTP",
+  "SEL1",
+  "SEL2",
+  "SEL3",
+  "SEL4",
+  "SEL5",
+  "VBN"
+ ],
+ "netlist": ".subckt adc_prefasi2009__cml_dmux VDD VSS IN1 IN2 IN3 IN4 IN5 IP1 IP2 IP3 IP4 IP5 OUTN OUTP SEL1 SEL2 SEL3 SEL4 SEL5 VBN\nXMT T VBN VSS VSS sky130_fd_pr__nfet_01v8 W=4 L=0.5 m=1\nXRA VDD OUTP VSS sky130_fd_pr__res_xhigh_po_0p35 L=3.39 mult=1 m=1\nXRB VDD OUTN VSS sky130_fd_pr__res_xhigh_po_0p35 L=3.39 mult=1 m=1\nXMA1 OUTP IP1 S1 VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXMB1 OUTN IN1 S1 VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXMS1 S1 SEL1 T VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXMA2 OUTP IP2 S2 VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXMB2 OUTN IN2 S2 VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXMS2 S2 SEL2 T VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXMA3 OUTP IP3 S3 VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXMB3 OUTN IN3 S3 VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXMS3 S3 SEL3 T VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXMA4 OUTP IP4 S4 VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXMB4 OUTN IN4 S4 VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXMS4 S4 SEL4 T VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXMA5 OUTP IP5 S5 VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXMB5 OUTN IN5 S5 VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXMS5 S5 SEL5 T VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\n.ends\n",
+ "devices": {
+  "XMT": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "T",
+   "G": "VBN",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MT"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XRA": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_xhigh_po_0p35",
+   "A": "VDD",
+   "B_": "OUTP",
+   "SUB": "VSS",
+   "l": 3.39,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "RA"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XRB": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_xhigh_po_0p35",
+   "A": "VDD",
+   "B_": "OUTN",
+   "SUB": "VSS",
+   "l": 3.39,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "RB"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMA1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUTP",
+   "G": "IP1",
+   "S": "S1",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MA1"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMB1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUTN",
+   "G": "IN1",
+   "S": "S1",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MB1"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMS1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "S1",
+   "G": "SEL1",
+   "S": "T",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MS1"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMA2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUTP",
+   "G": "IP2",
+   "S": "S2",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MA2"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMB2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUTN",
+   "G": "IN2",
+   "S": "S2",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MB2"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMS2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "S2",
+   "G": "SEL2",
+   "S": "T",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MS2"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMA3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUTP",
+   "G": "IP3",
+   "S": "S3",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MA3"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMB3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUTN",
+   "G": "IN3",
+   "S": "S3",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MB3"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMS3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "S3",
+   "G": "SEL3",
+   "S": "T",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MS3"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMA4": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUTP",
+   "G": "IP4",
+   "S": "S4",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MA4"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMB4": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUTN",
+   "G": "IN4",
+   "S": "S4",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MB4"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMS4": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "S4",
+   "G": "SEL4",
+   "S": "T",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MS4"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMA5": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUTP",
+   "G": "IP5",
+   "S": "S5",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MA5"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMB5": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUTN",
+   "G": "IN5",
+   "S": "S5",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MB5"
+   ],
+   "cell": "cml_dmux"
+  },
+  "XMS5": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "S5",
+   "G": "SEL5",
+   "S": "T",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DL",
+    "MUX",
+    "MS5"
+   ],
+   "cell": "cml_dmux"
+  }
+ },
+ "notes": {
+  "matching": [],
+  "matched_net_pairs": [
+   [
+    "IN1",
+    "IP1"
+   ],
+   [
+    "IP2",
+    "IN2"
+   ],
+   [
+    "IN3",
+    "IP3"
+   ],
+   [
+    "IP4",
+    "IN4"
+   ],
+   [
+    "IN5",
+    "IP5"
+   ],
+   [
+    "OUTP",
+    "OUTN"
+   ]
+  ],
+  "sensitive_nets": [],
+  "supply_nets": [
+   "VDD",
+   "VSS"
+  ],
+  "bias_nets": [
+   "VBN"
+  ],
+  "noisy_nets": [
+   "IN1",
+   "IN2",
+   "IN3",
+   "IN4",
+   "IN5",
+   "IP1",
+   "IP2",
+   "IP3",
+   "IP4",
+   "IP5",
+   "OUTN",
+   "OUTP"
+  ],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "RS1",
+    "kind": "group",
+    "devices": [
+     "XMA1",
+     "XMB1",
+     "XMS1",
+     "XMA2",
+     "XMB2",
+     "XMS2",
+     "XMA3",
+     "XMB3",
+     "XMS3",
+     "XMA4",
+     "XMB4",
+     "XMS4",
+     "XMA5",
+     "XMB5",
+     "XMS5"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Five identical slices (pair + select switch) on one pitch: every tap sees the same gate load, so all unselected taps load the chain equally and the tap-to-tap step stays ~330 ps.",
+    "shield": false
+   },
+   {
+    "tag": "MR1",
+    "kind": "group",
+    "devices": [
+     "XRA",
+     "XRB"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Mux loads (xhigh, same as the delay stages): the mux output node MP / MN carries all five drains + RA / RB, keep the output bus short.",
+    "shield": false
+   },
+   {
+    "tag": "MB1",
+    "kind": "group",
+    "devices": [
+     "XMT"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Tail unit.",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "T": {
+   "connections": [
+    "XMT.D",
+    "XMS1.S",
+    "XMS2.S",
+    "XMS3.S",
+    "XMS4.S",
+    "XMS5.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VBN": {
+   "connections": [
+    "XMT.G"
+   ],
+   "type": "bias",
+   "is_pin": true,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded. | Tail bias: shielded. | Pre-amp tails: shielded bias line. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias. | Tail bias. | One shielded VBN rail along the row from BT. | Tail bias. | VBN line = diode gate / drain: from here to the tails short and shielded (the GHz tail switching kicks this line); from the pin to MB it carries the current and may be long. | Tail bias. | Tail bias. | Tail bias. | CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded. | CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded."
+  },
+  "VSS": {
+   "connections": [
+    "XMT.S",
+    "XMT.B",
+    "XRA.SUB",
+    "XRB.SUB",
+    "XMA1.B",
+    "XMB1.B",
+    "XMS1.B",
+    "XMA2.B",
+    "XMB2.B",
+    "XMS2.B",
+    "XMA3.B",
+    "XMB3.B",
+    "XMS3.B",
+    "XMA4.B",
+    "XMB4.B",
+    "XMS4.B",
+    "XMA5.B",
+    "XMB5.B",
+    "XMS5.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VDD": {
+   "connections": [
+    "XRA.A",
+    "XRB.A"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "OUTP": {
+   "connections": [
+    "XRA.B",
+    "XMA1.D",
+    "XMA2.D",
+    "XMA3.D",
+    "XMA4.D",
+    "XMA5.D"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "OUTN",
+   "designer_class": "clock",
+   "designer_rule": "Mux -> driver: abutted. | Mux output bus (MP): joins five drains; shortest bus, equal to OUTN. | Mux output MP: abutted. | Mux -> driver: abutted. | Mux -> driver: abutted."
+  },
+  "OUTN": {
+   "connections": [
+    "XRB.B",
+    "XMB1.D",
+    "XMB2.D",
+    "XMB3.D",
+    "XMB4.D",
+    "XMB5.D"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "OUTP",
+   "designer_class": "clock",
+   "designer_rule": "Mux -> driver. | Mirror of OUTP. | Mux output MN. | Mux -> driver. | Mux -> driver."
+  },
+  "IP1": {
+   "connections": [
+    "XMA1.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "IN1",
+   "designer_class": "clock",
+   "designer_rule": "Tap 1. | Mirror of OUTP. | Mirror of INP. | Tap 1 input: short; all ten tap inputs equal length (arch). | Tap 1. | Tap 1."
+  },
+  "S1": {
+   "connections": [
+    "XMA1.S",
+    "XMB1.S",
+    "XMS1.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "IN1": {
+   "connections": [
+    "XMB1.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "IP1",
+   "designer_class": "clock",
+   "designer_rule": "Tap 1: <= 2 fF, equal to TN1. | Tap node TPk: the delay node. Minimum wire C (<= 2 fF, i.e. <= ~20 um of narrow met2), equal to OUTN; the screen: wiring C on these nets moved the DAC2 delay 1659 -> 2258 ps and fc 60.6 -> 51.6 MHz (SNDR -1.9 dB, 2x wiring -4.4 dB). | Previous tap: arrives from the adjacent stage (abutted pitch). | Tap 1. | Tap 1: <= 2 fF, equal to TN1. | Tap 1: <= 2 fF, equal to TN1."
+  },
+  "SEL1": {
+   "connections": [
+    "XMS1.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Static tap selects SEL1..5: digital DC to the delay line, from the right edge. | Static select: digital DC line, minimum width, away from the taps. | Static tap select (SEL1..SEL5): digital DC lines routed outside the CML row. | Static tap selects SEL1..5: digital DC to the delay line, from the right edge. | Static tap selects SEL1..5: digital DC to the delay line, from the right edge."
+  },
+  "IP2": {
+   "connections": [
+    "XMA2.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "IN2",
+   "designer_class": "clock",
+   "designer_rule": "Tap 2 (selected): <= 2 fF. | Tap node TPk: the delay node. Minimum wire C (<= 2 fF, i.e. <= ~20 um of narrow met2), equal to OUTN; the screen: wiring C on these nets moved the DAC2 delay 1659 -> 2258 ps and fc 60.6 -> 51.6 MHz (SNDR -1.9 dB, 2x wiring -4.4 dB). | Previous tap: arrives from the adjacent stage (abutted pitch). | Tap 2 (selected, prefasi2009_base re-size). | Tap 2 (selected): <= 2 fF. | Tap 2 (selected): <= 2 fF."
+  },
+  "S2": {
+   "connections": [
+    "XMA2.S",
+    "XMB2.S",
+    "XMS2.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "IN2": {
+   "connections": [
+    "XMB2.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "IP2",
+   "designer_class": "clock",
+   "designer_rule": "Tap 2. | Mirror of OUTP. | Mirror of INP. | Tap 2. | Tap 2. | Tap 2."
+  },
+  "SEL2": {
+   "connections": [
+    "XMS2.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "IP3": {
+   "connections": [
+    "XMA3.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "IN3",
+   "designer_class": "clock",
+   "designer_rule": "Tap 3. | Mirror of OUTP. | Mirror of INP. | Tap 3. | Tap 3. | Tap 3."
+  },
+  "S3": {
+   "connections": [
+    "XMA3.S",
+    "XMB3.S",
+    "XMS3.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "IN3": {
+   "connections": [
+    "XMB3.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "IP3",
+   "designer_class": "clock",
+   "designer_rule": "Tap 3: <= 2 fF. | Tap node TPk: the delay node. Minimum wire C (<= 2 fF, i.e. <= ~20 um of narrow met2), equal to OUTN; the screen: wiring C on these nets moved the DAC2 delay 1659 -> 2258 ps and fc 60.6 -> 51.6 MHz (SNDR -1.9 dB, 2x wiring -4.4 dB). | Previous tap: arrives from the adjacent stage (abutted pitch). | Tap 3. | Tap 3: <= 2 fF. | Tap 3: <= 2 fF."
+  },
+  "SEL3": {
+   "connections": [
+    "XMS3.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "IP4": {
+   "connections": [
+    "XMA4.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "IN4",
+   "designer_class": "clock",
+   "designer_rule": "Tap 4. | Tap node TPk: the delay node. Minimum wire C (<= 2 fF, i.e. <= ~20 um of narrow met2), equal to OUTN; the screen: wiring C on these nets moved the DAC2 delay 1659 -> 2258 ps and fc 60.6 -> 51.6 MHz (SNDR -1.9 dB, 2x wiring -4.4 dB). | Previous tap: arrives from the adjacent stage (abutted pitch). | Tap 4. | Tap 4. | Tap 4."
+  },
+  "S4": {
+   "connections": [
+    "XMA4.S",
+    "XMB4.S",
+    "XMS4.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "IN4": {
+   "connections": [
+    "XMB4.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "IP4",
+   "designer_class": "clock",
+   "designer_rule": "Tap 4. | Mirror of OUTP. | Mirror of INP. | Tap 4. | Tap 4. | Tap 4."
+  },
+  "SEL4": {
+   "connections": [
+    "XMS4.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "IP5": {
+   "connections": [
+    "XMA5.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "IN5",
+   "designer_class": "clock",
+   "designer_rule": "Tap 5. | Mirror of OUTP. | Tap 5. | Tap 5. | Tap 5."
+  },
+  "S5": {
+   "connections": [
+    "XMA5.S",
+    "XMB5.S",
+    "XMS5.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "IN5": {
+   "connections": [
+    "XMB5.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "IP5",
+   "designer_class": "clock",
+   "designer_rule": "Tap 5. | Tap node TPk: the delay node. Minimum wire C (<= 2 fF, i.e. <= ~20 um of narrow met2), equal to OUTN; the screen: wiring C on these nets moved the DAC2 delay 1659 -> 2258 ps and fc 60.6 -> 51.6 MHz (SNDR -1.9 dB, 2x wiring -4.4 dB). | Tap 5. | Tap 5. | Tap 5."
+  },
+  "SEL5": {
+   "connections": [
+    "XMS5.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "cml_dmux",
+  "kind": "cell",
+  "cell": "cml_dmux",
+  "floorplan_tag": "F8",
+  "instances": [
+   "DL_MUX"
+  ]
+ },
+ "images": [
+  {
+   "file": "cml_dmux.png",
+   "kind": "schematic",
+   "cell": "cml_dmux",
+   "title": "adc_prefasi2009: schematic sheet of cell cml_dmux",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    771
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/cml_dmux.png"
+  }
+ ]
+}

@@ -1,0 +1,755 @@
+{
+ "name": "adc_prefasi2009__dffn_d",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block dffn_d of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[dffn_d] Small master-slave flip-flop of the output interface (shift register, divider, output registers).",
+ "sizing": "",
+ "requirement": {
+  "text": "Place in the ADC: Output interface at the right / bottom edge next to the DO pads, farthest from X1 / X3; own VDDD branch. This layout is used 10 times in the ADC (DES_SH0, DES_SH1, DES_SH2, DES_SH3, DES_DV0, DES_DV1, DES_RG0, DES_RG1, DES_RG2, DES_RG3), so it must work with any neighbour.\n\nLabels given from outside for this block; they are part of the requirement:\n- A1 (inverter; XMCKN, XMCKP): matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate CK, output CKB. Found in the netlist; the designer's notes do not list it.\n- A2 (inverter; XMT1N, XMT2P): matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate CKB, output M1. Found in the netlist; the designer's notes do not list it.\n- A3 (inverter; XMI1N, XMI1P): matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate M1, output M2. Found in the netlist; the designer's notes do not list it.\n- A4 (inverter; XMF1N, XMF1P): matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate M2, output M1F. Found in the netlist; the designer's notes do not list it.\n- A5 (inverter; XMT2N, XMT1P): matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate CK, output M1. Found in the netlist; the designer's notes do not list it.\n- A6 (inverter; XMT3N, XMT4P): matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate CK, output S1. Found in the netlist; the designer's notes do not list it.\n- A7 (inverter; XMI2N, XMI2P): matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate S1, output Q. Found in the netlist; the designer's notes do not list it.\n- A8 (inverter; XMF2N, XMF2P): matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate Q, output S1F. Found in the netlist; the designer's notes do not list it.\n- A9 (inverter; XMT4N, XMT3P): matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate CKB, output S1. Found in the netlist; the designer's notes do not list it.\n- A10 (inverter; XMQBN, XMQBP): matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate Q, output QB. Found in the netlist; the designer's notes do not list it.",
+  "targets": {}
+ },
+ "pins": [
+  "VDD",
+  "VSS",
+  "CK",
+  "D",
+  "Q",
+  "QB"
+ ],
+ "netlist": ".subckt adc_prefasi2009__dffn_d VDD VSS CK D Q QB\nXMCKP CKB CK VDD VDD sky130_fd_pr__pfet_01v8 W=0.84 L=0.15 m=1\nXMCKN CKB CK VSS VSS sky130_fd_pr__nfet_01v8 W=0.42 L=0.15 m=1\nXMT1N M1 CKB D VSS sky130_fd_pr__nfet_01v8 W=0.42 L=0.15 m=1\nXMT1P M1 CK D VDD sky130_fd_pr__pfet_01v8 W=0.84 L=0.15 m=1\nXMI1P M2 M1 VDD VDD sky130_fd_pr__pfet_01v8 W=0.84 L=0.15 m=1\nXMI1N M2 M1 VSS VSS sky130_fd_pr__nfet_01v8 W=0.42 L=0.15 m=1\nXMF1P M1F M2 VDD VDD sky130_fd_pr__pfet_01v8 W=0.42 L=0.15 m=1\nXMF1N M1F M2 VSS VSS sky130_fd_pr__nfet_01v8 W=0.42 L=0.15 m=1\nXMT2N M1 CK M1F VSS sky130_fd_pr__nfet_01v8 W=0.42 L=0.15 m=1\nXMT2P M1 CKB M1F VDD sky130_fd_pr__pfet_01v8 W=0.42 L=0.15 m=1\nXMT3N S1 CK M2 VSS sky130_fd_pr__nfet_01v8 W=0.42 L=0.15 m=1\nXMT3P S1 CKB M2 VDD sky130_fd_pr__pfet_01v8 W=0.84 L=0.15 m=1\nXMI2P Q S1 VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXMI2N Q S1 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXMF2P S1F Q VDD VDD sky130_fd_pr__pfet_01v8 W=0.42 L=0.15 m=1\nXMF2N S1F Q VSS VSS sky130_fd_pr__nfet_01v8 W=0.42 L=0.15 m=1\nXMT4N S1 CKB S1F VSS sky130_fd_pr__nfet_01v8 W=0.42 L=0.15 m=1\nXMT4P S1 CK S1F VDD sky130_fd_pr__pfet_01v8 W=0.42 L=0.15 m=1\nXMQBP QB Q VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXMQBN QB Q VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\n.ends\n",
+ "devices": {
+  "XMCKP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CKB",
+   "G": "CK",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 0.84,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MCKP"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMCKN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CKB",
+   "G": "CK",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.42,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MCKN"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMT1N": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "M1",
+   "G": "CKB",
+   "S": "D",
+   "B": "VSS",
+   "w": 0.42,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MT1N"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMT1P": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "M1",
+   "G": "CK",
+   "S": "D",
+   "B": "VDD",
+   "w": 0.84,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MT1P"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMI1P": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "M2",
+   "G": "M1",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 0.84,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MI1P"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMI1N": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "M2",
+   "G": "M1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.42,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MI1N"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMF1P": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "M1F",
+   "G": "M2",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 0.42,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MF1P"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMF1N": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "M1F",
+   "G": "M2",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.42,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MF1N"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMT2N": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "M1",
+   "G": "CK",
+   "S": "M1F",
+   "B": "VSS",
+   "w": 0.42,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MT2N"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMT2P": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "M1",
+   "G": "CKB",
+   "S": "M1F",
+   "B": "VDD",
+   "w": 0.42,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MT2P"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMT3N": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "S1",
+   "G": "CK",
+   "S": "M2",
+   "B": "VSS",
+   "w": 0.42,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MT3N"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMT3P": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "S1",
+   "G": "CKB",
+   "S": "M2",
+   "B": "VDD",
+   "w": 0.84,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MT3P"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMI2P": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "Q",
+   "G": "S1",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MI2P"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMI2N": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "Q",
+   "G": "S1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MI2N"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMF2P": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "S1F",
+   "G": "Q",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 0.42,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MF2P"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMF2N": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "S1F",
+   "G": "Q",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.42,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MF2N"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMT4N": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "S1",
+   "G": "CKB",
+   "S": "S1F",
+   "B": "VSS",
+   "w": 0.42,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MT4N"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMT4P": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "S1",
+   "G": "CK",
+   "S": "S1F",
+   "B": "VDD",
+   "w": 0.42,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MT4P"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMQBP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "QB",
+   "G": "Q",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MQBP"
+   ],
+   "cell": "dffn_d"
+  },
+  "XMQBN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "QB",
+   "G": "Q",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DES",
+    "SH0",
+    "MQBN"
+   ],
+   "cell": "dffn_d"
+  }
+ },
+ "notes": {
+  "matching": [],
+  "matched_net_pairs": [],
+  "sensitive_nets": [],
+  "supply_nets": [
+   "VDD",
+   "VSS"
+  ],
+  "bias_nets": [],
+  "noisy_nets": [
+   "CK",
+   "CKB"
+  ],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "A1",
+    "kind": "inverter",
+    "devices": [
+     "XMCKN",
+     "XMCKP"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate CK, output CKB. Found in the netlist; the designer's notes do not list it.",
+    "shield": false
+   },
+   {
+    "tag": "A2",
+    "kind": "inverter",
+    "devices": [
+     "XMT1N",
+     "XMT2P"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate CKB, output M1. Found in the netlist; the designer's notes do not list it.",
+    "shield": false
+   },
+   {
+    "tag": "A3",
+    "kind": "inverter",
+    "devices": [
+     "XMI1N",
+     "XMI1P"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate M1, output M2. Found in the netlist; the designer's notes do not list it.",
+    "shield": false
+   },
+   {
+    "tag": "A4",
+    "kind": "inverter",
+    "devices": [
+     "XMF1N",
+     "XMF1P"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate M2, output M1F. Found in the netlist; the designer's notes do not list it.",
+    "shield": false
+   },
+   {
+    "tag": "A5",
+    "kind": "inverter",
+    "devices": [
+     "XMT2N",
+     "XMT1P"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate CK, output M1. Found in the netlist; the designer's notes do not list it.",
+    "shield": false
+   },
+   {
+    "tag": "A6",
+    "kind": "inverter",
+    "devices": [
+     "XMT3N",
+     "XMT4P"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate CK, output S1. Found in the netlist; the designer's notes do not list it.",
+    "shield": false
+   },
+   {
+    "tag": "A7",
+    "kind": "inverter",
+    "devices": [
+     "XMI2N",
+     "XMI2P"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate S1, output Q. Found in the netlist; the designer's notes do not list it.",
+    "shield": false
+   },
+   {
+    "tag": "A8",
+    "kind": "inverter",
+    "devices": [
+     "XMF2N",
+     "XMF2P"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate Q, output S1F. Found in the netlist; the designer's notes do not list it.",
+    "shield": false
+   },
+   {
+    "tag": "A9",
+    "kind": "inverter",
+    "devices": [
+     "XMT4N",
+     "XMT3P"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate CKB, output S1. Found in the netlist; the designer's notes do not list it.",
+    "shield": false
+   },
+   {
+    "tag": "A10",
+    "kind": "inverter",
+    "devices": [
+     "XMQBN",
+     "XMQBP"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": true,
+    "pattern": null,
+    "text": "matching: no matching; N device below its P device, the common gate on one poly line (one stage cell); dummies: none; protection: inside the guard ring of its block; routing: output strap short; input from the side of the previous stage; description: Gate Q, output QB. Found in the netlist; the designer's notes do not list it.",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "CKB": {
+   "connections": [
+    "XMCKP.D",
+    "XMCKN.D",
+    "XMT1N.G",
+    "XMT2P.G",
+    "XMT3P.G",
+    "XMT4N.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CK": {
+   "connections": [
+    "XMCKP.G",
+    "XMCKN.G",
+    "XMT1P.G",
+    "XMT2N.G",
+    "XMT3N.G",
+    "XMT4P.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "clock",
+   "designer_rule": "One trunk from CKB: first, equal-length branches to FFP / FFN (jitter-critical DAC1 edge) and the comparator latch; DES on a separate later branch. Shielded (VSS both sides), never parallel to X1 / X3 / MQ. | One trunk up the symmetry axis, branches to M3 / M4, M7 / M10, M14 of equal length; never parallel to INP / INN or the pre-amp. | From CKB: enters on the axis from below (clock side), shielded, not across the pre-amp. | CLK from CKB: the jitter-critical edge of the modulator (DAC1 edges are not noise-shaped; ~1.9 ps rms costs the HR SNR at -7 dBFS). Same tap and equal length to FFP and FFN, shielded. | CLK from CKB: the jitter-critical edge of the modulator (DAC1 edges are not noise-shaped; ~1.9 ps rms costs the HR SNR at -7 dBFS). Same tap and equal length to FFP and FFN, shielded. | CLK / CLKB trunk. | Main clock trunk (see adc). | CLK / CKB / LE: digital clock, minimum width, inside the interface. | CLK / CKB / LE: digital clock, minimum width, inside the interface. | CLK / CKB / LE: digital clock, minimum width, inside the interface. | CLK / CKB / LE: digital clock, minimum width, inside the interface. | Branch of the CLK trunk after the FF / CMP taps. | One trunk from CKB: first, equal-length branches to FFP / FFN (jitter-critical DAC1 edge) and the comparator latch; DES on a separate later branch. Shielded (VSS both sides), never parallel to X1 / X3 / MQ. | One trunk from CKB: first, equal-length branches to FFP / FFN (jitter-critical DAC1 edge) and the comparator latch; DES on a separate later branch. Shielded (VSS both sides), never parallel to X1 / X3 / MQ."
+  },
+  "VDD": {
+   "connections": [
+    "XMCKP.S",
+    "XMCKP.B",
+    "XMT1P.B",
+    "XMI1P.S",
+    "XMI1P.B",
+    "XMF1P.S",
+    "XMF1P.B",
+    "XMT2P.B",
+    "XMT3P.B",
+    "XMI2P.S",
+    "XMI2P.B",
+    "XMF2P.S",
+    "XMF2P.B",
+    "XMT4P.B",
+    "XMQBP.S",
+    "XMQBP.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VSS": {
+   "connections": [
+    "XMCKN.S",
+    "XMCKN.B",
+    "XMT1N.B",
+    "XMI1N.S",
+    "XMI1N.B",
+    "XMF1N.S",
+    "XMF1N.B",
+    "XMT2N.B",
+    "XMT3N.B",
+    "XMI2N.S",
+    "XMI2N.B",
+    "XMF2N.S",
+    "XMF2N.B",
+    "XMT4N.B",
+    "XMQBN.S",
+    "XMQBN.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "M1": {
+   "connections": [
+    "XMT1N.D",
+    "XMT1P.D",
+    "XMI1P.G",
+    "XMI1N.G",
+    "XMT2N.D",
+    "XMT2P.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "D": {
+   "connections": [
+    "XMT1N.S",
+    "XMT1P.S"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "FFP QB -> output interface: buffered from QR by the flip-flop inverter; short to DES. If it gets long, add an equal stub on QRBX so FFP / FFN see the same load. | QRX (FFP, to the output interface) / QRBX (FFN, unused): isolated from Q by MQBP / MQBN. | QRX from FFP. | FFP QB -> output interface: buffered from QR by the flip-flop inverter; short to DES. If it gets long, add an equal stub on QRBX so FFP / FFN see the same load. | FFP QB -> output interface: buffered from QR by the flip-flop inverter; short to DES. If it gets long, add an equal stub on QRBX so FFP / FFN see the same load."
+  },
+  "M2": {
+   "connections": [
+    "XMI1P.D",
+    "XMI1N.D",
+    "XMF1P.G",
+    "XMF1N.G",
+    "XMT3N.S",
+    "XMT3P.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "M1F": {
+   "connections": [
+    "XMF1P.D",
+    "XMF1N.D",
+    "XMT2N.S",
+    "XMT2P.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "S1": {
+   "connections": [
+    "XMT3N.D",
+    "XMT3P.D",
+    "XMI2P.G",
+    "XMI2N.G",
+    "XMT4N.D",
+    "XMT4P.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "Q": {
+   "connections": [
+    "XMI2P.D",
+    "XMI2N.D",
+    "XMF2P.G",
+    "XMF2N.G",
+    "XMQBP.G",
+    "XMQBN.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "S1F": {
+   "connections": [
+    "XMF2P.D",
+    "XMF2N.D",
+    "XMT4N.S",
+    "XMT4P.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "QB": {
+   "connections": [
+    "XMQBP.D",
+    "XMQBN.D"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "dffn_d",
+  "kind": "cell",
+  "cell": "dffn_d",
+  "floorplan_tag": "F13",
+  "instances": [
+   "DES_SH0",
+   "DES_SH1",
+   "DES_SH2",
+   "DES_SH3",
+   "DES_DV0",
+   "DES_DV1",
+   "DES_RG0",
+   "DES_RG1",
+   "DES_RG2",
+   "DES_RG3"
+  ]
+ },
+ "images": [
+  {
+   "file": "dffn_d.png",
+   "kind": "schematic",
+   "cell": "dffn_d",
+   "title": "adc_prefasi2009: schematic sheet of cell dffn_d",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2400,
+    843
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/dffn_d.png"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+# Synthesis of one small module to sky130_fd_sc_hd (yosys). Template: ola/digital.py fills the fields in double braces.
+#   READ       read_verilog lines, one per source file
+#   CHPARAM    chparam -set <name> <value> <top> lines (parameters of the top module), or empty
+#   TIE        tie_high / tie_low: the top is renamed to <top>__core and a wrapper module <top> without the tied
+#              inputs is read in, so that constant propagation removes the logic behind them (no tie cell left)
+#   DONT_USE   -dont_use <cell> ... : cells the flow keeps away from (drc_exclude.cells of the PDK, low-power cells)
+#   LATCH_MAP  techmap of generic latches to the library's (openlane/sky130_fd_sc_hd/latch_map.v)
+{{READ}}
+{{CHPARAM}}
+hierarchy -check -top {{TOP}}
+{{TIE}}
+# generic synthesis, hierarchy flattened: the macro is one flat module of library cells
+synth -top {{TOP}} -flatten
+opt -purge
+{{LATCH_MAP}}
+# flip-flops first, then the logic with a delay target (ps)
+dfflibmap -liberty {{LIB}} {{DONT_USE}}
+abc -liberty {{LIB}} -D {{PERIOD_PS}} {{DONT_USE}}
+setundef -zero
+# every internal net its own wire, so that the clean-up can drop all aliases (else insbuf below buffers them)
+splitnets
+opt_clean -purge
+# a constant that is left (an output tied to 0 / 1) becomes one conb_1 tie cell; inputs wired straight to outputs get a buffer
+hilomap -singleton -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+insbuf -buf sky130_fd_sc_hd__buf_2 A X
+opt_clean -purge
+check
+write_verilog -noattr -noexpr -nohex -nodec {{OUT_V}}
+write_json {{OUT_JSON}}
+tee -o {{OUT_STAT}} stat -json -liberty {{LIB}}
+stat -liberty {{LIB}}

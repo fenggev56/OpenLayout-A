@@ -1,0 +1,350 @@
+{
+ "name": "opamp_miller",
+ "level": "medium-hard-level",
+ "category": "opamp",
+ "title": "Two-stage Miller op-amp with nulling resistor (Cc 1 pF MIM, Rz poly)",
+ "description": "Classic two-stage op-amp: a 5-transistor first stage (NMOS pair M1/M2, PMOS mirror M3/M4, tail M5 from the diode M6) drives a PMOS common-source second stage M7 with an NMOS current-sink load M8 (mirrored from M6). The MIM bottom plate (larger substrate C) is on OUT, the low-impedance node.",
+ "sizing": "First stage as in ota_5t (10 uA per side). M7 16 x (2/1) and M8 16 x (2/1): 8x the current of M4 / 4x M5, so about 80 uA in the second stage, which is the zero-systematic-offset ratio (W/L)7/(W/L)4 = 2 (W/L)8/(W/L)5. Cc and Rz from a sweep (flow/sizing/miller.spice) into CL 2 pF: Cc 1 pF + Rz 8 kOhm gives 35 MHz and 85 deg; Cc 0.5 pF gives 57 deg. The first-stage inputs are wired so the overall gain from INP is non-inverting (the CS stage inverts).",
+ "requirement": {
+  "text": "DC open-loop gain >= 70 dB; Unity-gain bandwidth (CL 2 pF) >= 25 MHz; Phase margin >= 60 deg; Slew rate (min of rise/fall) >= 10 V/us; 1 % settling, 50 mV step, unity gain <= 60 ns; Power incl. bias <= 220 uW; Systematic offset, magnitude (unity gain) <= 1 mV",
+  "targets": {
+   "a0_dB": ">= 70 dB",
+   "ugb_Hz": ">= 25 MHz",
+   "pm_deg": ">= 60 deg",
+   "sr_min": ">= 10 V/us",
+   "ts1_ns": "<= 60 ns",
+   "pwr_uW": "<= 220 uW",
+   "vos_abs": "<= 1 mV"
+  }
+ },
+ "pins": [
+  "INP",
+  "INN",
+  "OUT",
+  "IB",
+  "VDD",
+  "VSS"
+ ],
+ "netlist": ".subckt opamp_miller INP INN OUT IB VDD VSS\nXM1 X INN TAIL VSS sky130_fd_pr__nfet_01v8 W=4 L=0.5 m=2\nXM2 X1 INP TAIL VSS sky130_fd_pr__nfet_01v8 W=4 L=0.5 m=2\nXM3 X X VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=1 m=2\nXM4 X1 X VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=1 m=2\nXM5 TAIL IB VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=1 m=4\nXM6 IB IB VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=1 m=2\nXM7 OUT X1 VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=1 m=16\nXM8 OUT IB VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=1 m=16\nXRZ_0 RZ_1 X1 VSS sky130_fd_pr__res_high_po_0p35 L=3 mult=1 m=1\nXRZ_1 Z RZ_1 VSS sky130_fd_pr__res_high_po_0p35 L=3 mult=1 m=1\nXCC Z OUT sky130_fd_pr__cap_mim_m3_1 W=8 L=8 m=8\n.ends\n",
+ "devices": {
+  "XM1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "X",
+   "G": "INN",
+   "S": "TAIL",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.5,
+   "m": 2
+  },
+  "XM2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "X1",
+   "G": "INP",
+   "S": "TAIL",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.5,
+   "m": 2
+  },
+  "XM3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "X",
+   "G": "X",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 2
+  },
+  "XM4": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "X1",
+   "G": "X",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 2
+  },
+  "XM5": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "TAIL",
+   "G": "IB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 4
+  },
+  "XM6": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "IB",
+   "G": "IB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 2
+  },
+  "XM7": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "OUT",
+   "G": "X1",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 16
+  },
+  "XM8": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUT",
+   "G": "IB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 16
+  },
+  "XRZ_0": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "RZ_1",
+   "B_": "X1",
+   "SUB": "VSS",
+   "l": 3.0,
+   "m": 1
+  },
+  "XRZ_1": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "Z",
+   "B_": "RZ_1",
+   "SUB": "VSS",
+   "l": 3.0,
+   "m": 1
+  },
+  "XCC": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "Z",
+   "BOT": "OUT",
+   "w": 8.0,
+   "l": 8.0,
+   "m": 8
+  }
+ },
+ "notes": {
+  "matching": [
+   {
+    "devices": [
+     "XM1",
+     "XM2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "design notes"
+   },
+   {
+    "devices": [
+     "XM3",
+     "XM4"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "design notes"
+   },
+   {
+    "devices": [
+     "XM5",
+     "XM6"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "design notes"
+   },
+   {
+    "devices": [
+     "XM8",
+     "XM6"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "derived from the netlist: current mirror (same gate, source, W and L)"
+   }
+  ],
+  "matched_net_pairs": [
+   [
+    "INN",
+    "INP"
+   ]
+  ],
+  "sensitive_nets": [
+   "INN",
+   "INP",
+   "TAIL",
+   "X",
+   "X1"
+  ],
+  "supply_nets": [
+   "VDD",
+   "VSS"
+  ],
+  "bias_nets": [
+   "IB"
+  ],
+  "noisy_nets": [],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically."
+ },
+ "nets": {
+  "X": {
+   "connections": [
+    "XM1.D",
+    "XM3.D",
+    "XM3.G",
+    "XM4.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": null
+  },
+  "INN": {
+   "connections": [
+    "XM1.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "INP"
+  },
+  "TAIL": {
+   "connections": [
+    "XM1.S",
+    "XM2.S",
+    "XM5.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": true,
+   "matched_with": null
+  },
+  "VSS": {
+   "connections": [
+    "XM1.B",
+    "XM2.B",
+    "XM5.S",
+    "XM5.B",
+    "XM6.S",
+    "XM6.B",
+    "XM8.S",
+    "XM8.B",
+    "XRZ_0.SUB",
+    "XRZ_1.SUB"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "X1": {
+   "connections": [
+    "XM2.D",
+    "XM4.D",
+    "XM7.G",
+    "XRZ_0.B"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": null
+  },
+  "INP": {
+   "connections": [
+    "XM2.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "INN"
+  },
+  "VDD": {
+   "connections": [
+    "XM3.S",
+    "XM3.B",
+    "XM4.S",
+    "XM4.B",
+    "XM7.S",
+    "XM7.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "IB": {
+   "connections": [
+    "XM5.G",
+    "XM6.D",
+    "XM6.G",
+    "XM8.G"
+   ],
+   "type": "bias",
+   "is_pin": true,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "OUT": {
+   "connections": [
+    "XM7.D",
+    "XM8.D",
+    "XCC.BOT"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "RZ_1": {
+   "connections": [
+    "XRZ_0.A",
+    "XRZ_1.B"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "Z": {
+   "connections": [
+    "XRZ_1.A",
+    "XCC.TOP"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ }
+}

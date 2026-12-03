@@ -1,0 +1,92 @@
+{
+ "source": "pdk/sky130_key_rules.json + generator constants; made by scripts/extract_skills.py",
+ "mim_capacitor": {
+  "rules": {
+   "capm.1": {
+    "value_um": 1.0,
+    "meaning": "min capm width"
+   },
+   "capm.2a": {
+    "value_um": 0.84,
+    "meaning": "min capm spacing"
+   },
+   "capm.2b": {
+    "value_um": 1.2,
+    "meaning": "min spacing between met3 bottom plates"
+   },
+   "capm.3": {
+    "value_um": 0.14,
+    "meaning": "min met3 enclosure of capm"
+   },
+   "capm.6": {
+    "value_um": 20.0,
+    "meaning": "max capm length/width ratio"
+   },
+   "capm.11": {
+    "value_um": 0.5,
+    "meaning": "min capm spacing to unrelated met3 / met2"
+   }
+  },
+  "generator": {
+   "bottom_plate_enclosure_um": 0.2,
+   "gap_between_units_in_a_row_um": 1.6,
+   "gap_to_other_met3_um": 1.4,
+   "track_pitch_um": 0.5,
+   "track_width_um": 0.3
+  },
+  "unit_pitch_x_um": "w + 1.60",
+  "row_pitch_um": "w + 2.25 + 0.50 x (bottom-plate nets in the row)",
+  "array_width_um": "C x w + (C - 1) x 1.60 + 0.40",
+  "free_choices": [
+   "number of rows (1 .. number of units)",
+   "rows of unequal length when the capacitor is not matched (L, T or staircase outline)",
+   "dummy ring only when matched",
+   "order of the units (matched: common centroid)"
+  ],
+  "fixed": [
+   "the unit size w x w and the number of units (they set the capacitance)",
+   "one component per top-plate net and unit size",
+   "nothing on met3 or met4 over the array; met5 may cross it"
+  ]
+ },
+ "poly_resistor": {
+  "rules": {
+   "rpm.1a": {
+    "value_um": 1.27,
+    "meaning": "min. rpm width : 1.27um"
+   },
+   "rpm.2": {
+    "value_um": 0.84,
+    "meaning": "min. rpm spacing : 0.84um"
+   },
+   "rpm.3": {
+    "value_um": 0.2,
+    "meaning": "min. rpm enclosure of poly resistor : 0.2um"
+   },
+   "rpm.7": {
+    "value_um": 0.2,
+    "meaning": "min. rpm spacing poly: 0.2um"
+   }
+  },
+  "generator": {
+   "stripe_pitch_um": 0.83,
+   "row_side_margin_um": 0.6,
+   "track_pitch_um": 0.5
+  },
+  "row_width_um": "1.2 + (n - 1) x 0.83 for n stripes (dummies count)",
+  "row_height_um": "stripe length L + contact pads + one met2 track per net below and above (about L + 3)",
+  "free_choices": [
+   "number of rows (a chain of n stripes in 1 row is wide and low; in k rows it is n/k wide and k times as high)",
+   "rows of unequal length",
+   "dummy stripes only when matched (a single stripe always needs one on each side: rpm.1a)"
+  ],
+  "fixed": [
+   "stripe width, length L and the number of stripes (they set the resistance)",
+   "at least 2 stripes in a row (implant width rpm.1a)"
+  ]
+ },
+ "ring": {
+  "gap_array_to_tap_ring_um": 0.45,
+  "note": "a p+ tap ring adds about 1.1 um on every side"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "vdd": 1.8,
+ "ground": [
+  "VSS"
+ ],
+ "sources": [
+  {
+   "pin": "VDD",
+   "kind": "v",
+   "value": 1.8,
+   "supply": true
+  },
+  {
+   "pin": "ICP",
+   "kind": "i",
+   "from": "VDD",
+   "value": 7.8e-06
+  },
+  {
+   "pin": "IB",
+   "kind": "i",
+   "from": "VDD",
+   "value": 1e-05
+  },
+  {
+   "pin": "VREF",
+   "kind": "v",
+   "value": 1.35
+  },
+  {
+   "pin": "NRESET",
+   "kind": "pwl",
+   "points": [
+    0,
+    0,
+    "0.3n",
+    0,
+    "0.35n",
+    1.8
+   ]
+  }
+ ],
+ "ref": {
+  "pin": "REF",
+  "f_Hz": 50000000.0
+ },
+ "control": [
+  {
+   "pin": "VLF",
+   "lock_V": 0.4823,
+   "step_V": 0.05
+  }
+ ],
+ "out": {
+  "pin": "OUT",
+  "f_Hz": 350000000.0
+ },
+ "settle_s": 6e-08,
+ "kick": [
+  [
+   "VCO_OP",
+   "VCO_ON"
+  ]
+ ],
+ "bench": "open loop: control pins held at lock (and lock -/+ step), reference input low; measured on pins",
+ "source": "PLL dataset, shi2007/base/perf.json and the ideal bias sources of its testbenches"
+}

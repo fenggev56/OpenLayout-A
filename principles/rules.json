@@ -1,0 +1,507 @@
+{
+ "_comment": "Thresholds of the checkable principles. checks.py reads this file; the stage .md files quote the same numbers.",
+ "FP-01": {
+  "stage": "floorplan",
+  "severity": "hard",
+  "title": "every device in one component, every component has a box"
+ },
+ "FP-02": {
+  "stage": "floorplan",
+  "severity": "hard",
+  "title": "a matched group sits in one component"
+ },
+ "FP-03": {
+  "stage": "floorplan",
+  "severity": "hard",
+  "title": "box = real trial size, with dummies and tap ring",
+  "max_padding_pct": 10
+ },
+ "FP-04": {
+  "stage": "floorplan",
+  "severity": "hard",
+  "title": "compact",
+  "min_utilization": 0.6
+ },
+ "FP-05": {
+  "stage": "floorplan",
+  "severity": "hard",
+  "title": "near-rectangular",
+  "aspect_min": 0.5,
+  "aspect_max": 2.0
+ },
+ "FP-06": {
+  "stage": "floorplan",
+  "severity": "hard",
+  "title": "no overlap, required clearance"
+ },
+ "FP-07": {
+  "stage": "floorplan",
+  "severity": "hard",
+  "title": "first quadrant near the origin",
+  "max_origin_offset_um": 1.0
+ },
+ "FP-08": {
+  "stage": "floorplan",
+  "severity": "hard",
+  "title": "symmetric",
+  "max_symmetry_error_um": 0.5
+ },
+ "FP-09": {
+  "stage": "floorplan",
+  "severity": "soft",
+  "title": "routing channels",
+  "pitch_per_net_um": 0.8
+ },
+ "FP-10": {
+  "stage": "floorplan",
+  "severity": "soft",
+  "title": "signal flow / wire-length estimate"
+ },
+ "FP-11": {
+  "stage": "floorplan",
+  "severity": "soft",
+  "title": "noisy away from sensitive",
+  "min_distance_um": 2.0
+ },
+ "PL-01": {
+  "stage": "placement",
+  "severity": "hard",
+  "title": "common centroid",
+  "max_centroid_offset_um": 0.5,
+  "max_mirror_row_offset_um": 2.0
+ },
+ "PL-02": {
+  "stage": "placement",
+  "severity": "hard",
+  "title": "end dummies on matched rows"
+ },
+ "PL-03": {
+  "stage": "placement",
+  "severity": "hard",
+  "title": "tap ring on the body net",
+  "max_tap_distance_um": 15.0
+ },
+ "PL-04": {
+  "stage": "placement",
+  "severity": "hard",
+  "title": "fits and fills its box",
+  "min_fill": 0.8
+ },
+ "PL-05": {
+  "stage": "placement",
+  "severity": "hard",
+  "title": "component DRC clean"
+ },
+ "PL-07": {
+  "stage": "placement",
+  "severity": "soft",
+  "title": "mirror reference in the middle",
+  "max_offset_pitches": 1.0
+ },
+ "PL-08": {
+  "stage": "placement",
+  "severity": "soft",
+  "title": "equal diffusion strips on matched nets"
+ },
+ "PL-09": {
+  "stage": "placement",
+  "severity": "soft",
+  "title": "second-order gradient",
+  "max_bowl_um": 2.0
+ },
+ "PL-10": {
+  "stage": "placement",
+  "severity": "soft",
+  "title": "guard ring on sensitive components"
+ },
+ "RT-01": {
+  "stage": "routing",
+  "severity": "hard",
+  "title": "no opens, no shorts"
+ },
+ "RT-02": {
+  "stage": "routing",
+  "severity": "hard",
+  "title": "LVS clean"
+ },
+ "RT-03": {
+  "stage": "routing",
+  "severity": "hard",
+  "title": "DRC clean (Magic)"
+ },
+ "RT-04": {
+  "stage": "routing",
+  "severity": "hard",
+  "title": "all pins labelled"
+ },
+ "RT-05": {
+  "stage": "routing",
+  "severity": "hard",
+  "title": "matched nets equal length",
+  "max_length_diff_pct": 5.0
+ },
+ "RT-06": {
+  "stage": "routing",
+  "severity": "hard",
+  "title": "over matched devices only the component's own nets, and those cover the matched devices equally",
+  "max_area_um2": 0.0,
+  "max_cover_diff_pct": 10.0
+ },
+ "RT-07": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "matched-net capacitance",
+  "max_c_diff_pct": 5.0
+ },
+ "RT-08": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "voltage nets short",
+  "max_detour_ratio": 1.5
+ },
+ "RT-09": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "wide supply",
+  "min_supply_width_um": 0.6
+ },
+ "RT-10": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "no long parallel runs of a sensitive net beside another net, or of a clocked / noisy net along a sensitive net on the next layer",
+  "max_parallel_run_um": 5.0
+ },
+ "RT-11": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "pins at the edge on upper metal",
+  "max_pin_edge_distance_um": 1.0
+ },
+ "RT-12": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "layer directions",
+  "max_wrong_direction_um": 0.0
+ },
+ "RT-13": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "critical nets first"
+ },
+ "RT-14": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "compact after routing",
+  "min_final_utilization": 0.5
+ },
+ "VF-01": {
+  "stage": "verification",
+  "severity": "hard",
+  "title": "LVS clean"
+ },
+ "VF-02": {
+  "stage": "verification",
+  "severity": "hard",
+  "title": "Magic DRC clean"
+ },
+ "VF-03": {
+  "stage": "verification",
+  "severity": "hard",
+  "title": "KLayout DRC clean"
+ },
+ "VF-05": {
+  "stage": "verification",
+  "severity": "soft",
+  "title": "extraction done"
+ },
+ "FP-15": {
+  "stage": "floorplan",
+  "severity": "hard",
+  "title": "every pin exists in the layout (supply pins without a device need a guard ring)"
+ },
+ "FP-16": {
+  "stage": "floorplan",
+  "severity": "soft",
+  "title": "dummy capacitor units on a net of a feedback loop add little stray capacitance",
+  "max_stray_over_device": 0.05
+ },
+ "FP-17": {
+  "stage": "floorplan",
+  "severity": "hard",
+  "title": "labels given from outside are followed: one component per device type of a group, its matching pattern, dummies, guard ring and shielding distance where the label asks for them",
+  "min_shield_gap_um": 2.0
+ },
+ "RT-16": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "post-layout simulation meets the requirement targets"
+ },
+ "VF-07": {
+  "stage": "verification",
+  "severity": "soft",
+  "title": "post-layout simulation done"
+ },
+ "RT-17": {
+  "stage": "routing",
+  "severity": "hard",
+  "title": "block of a larger design: every pin ends on a met3 column the top level can reach: the full height of the block, or (a net the full-height column would load too much) over its own terminals with a free track to the top edge",
+  "column_fF_per_um": 0.16,
+  "max_column_share_of_device_C": 0.5,
+  "short_column_min_um": 4.0
+ },
+ "HA-01": {
+  "stage": "architecture",
+  "severity": "hard",
+  "title": "every device in exactly one block"
+ },
+ "HA-02": {
+  "stage": "architecture",
+  "severity": "hard",
+  "title": "block size",
+  "max_devices": 45
+ },
+ "HA-03": {
+  "stage": "architecture",
+  "severity": "soft",
+  "title": "repeated sub-circuits are laid out once and reused"
+ },
+ "HA-04": {
+  "stage": "architecture",
+  "severity": "soft",
+  "title": "large passive arrays are their own block",
+  "min_array_area_um2": 2000
+ },
+ "HA-05": {
+  "stage": "architecture",
+  "severity": "soft",
+  "title": "tiny cells join a neighbour block",
+  "min_devices": 5
+ },
+ "TF-01": {
+  "stage": "top_floorplan",
+  "severity": "hard",
+  "title": "every block placed once"
+ },
+ "TF-02": {
+  "stage": "top_floorplan",
+  "severity": "hard",
+  "title": "outline close to a rectangle",
+  "min_aspect": 0.5,
+  "max_aspect": 2.0
+ },
+ "TF-03": {
+  "stage": "top_floorplan",
+  "severity": "hard",
+  "title": "compact: little empty area",
+  "min_utilization": 0.6,
+  "min_used_with_channels": 0.8
+ },
+ "TF-04": {
+  "stage": "top_floorplan",
+  "severity": "soft",
+  "title": "sensitive nets short, their blocks in one row",
+  "max_len_over_half_perimeter": 0.5
+ },
+ "TF-05": {
+  "stage": "top_floorplan",
+  "severity": "soft",
+  "title": "signal flow as a ring: few nets between rows",
+  "max_spine_share": 0.5
+ },
+ "TF-06": {
+  "stage": "top_floorplan",
+  "severity": "soft",
+  "title": "noisy blocks not next to the loop filter and charge pump"
+ },
+ "TR-01": {
+  "stage": "top_routing",
+  "severity": "hard",
+  "title": "every net connected, no shorts"
+ },
+ "TR-02": {
+  "stage": "top_routing",
+  "severity": "hard",
+  "title": "LVS clean"
+ },
+ "TR-03": {
+  "stage": "top_routing",
+  "severity": "hard",
+  "title": "Magic DRC clean"
+ },
+ "TR-04": {
+  "stage": "top_routing",
+  "severity": "hard",
+  "title": "every pin labelled"
+ },
+ "TR-05": {
+  "stage": "top_routing",
+  "severity": "soft",
+  "title": "wide supply trunks",
+  "min_width_um": 1.0
+ },
+ "TR-06": {
+  "stage": "top_routing",
+  "severity": "soft",
+  "title": "no sensitive net on the track next to a clock"
+ },
+ "TR-07": {
+  "stage": "top_routing",
+  "severity": "soft",
+  "title": "matched net pairs equal in length",
+  "max_length_diff_pct": 10
+ },
+ "TR-08": {
+  "stage": "top_routing",
+  "severity": "soft",
+  "title": "critical nets on the lowest tracks"
+ },
+ "TR-09": {
+  "stage": "top_routing",
+  "severity": "hard",
+  "title": "no top-level wire over matched devices (differential pairs, mirrors); capacitors, resistors and other devices may be crossed"
+ },
+ "TF-07": {
+  "stage": "top_floorplan",
+  "severity": "hard",
+  "title": "the most compact arrangement among those tried, and the shortest wires among the compact ones",
+  "max_area_over_best": 1.1,
+  "max_wire_over_best": 1.25,
+  "min_tried": 3
+ },
+ "TF-08": {
+  "stage": "top_floorplan",
+  "severity": "hard",
+  "title": "every net between blocks is connected by the trial route"
+ },
+ "TF-09": {
+  "stage": "top_floorplan",
+  "severity": "soft",
+  "title": "free areas inside the boxes of blocks are used: small blocks are nested there",
+  "min_area_um2": 150
+ },
+ "FP-12": {
+  "stage": "floorplan",
+  "severity": "soft",
+  "title": "resistors and capacitors are shaped to fit: no dummies on unmatched passives"
+ },
+ "TR-11": {
+  "stage": "top_routing",
+  "severity": "soft",
+  "title": "matched nets see the same parasitics: equal extracted capacitance",
+  "max_c_diff_pct": 10.0
+ },
+ "HA-07": {
+  "stage": "architecture",
+  "severity": "hard",
+  "title": "a dominant passive array is a block of its own: its box has no empty corner",
+  "min_array_area_um2": 2000,
+  "min_share": 0.6
+ },
+ "PS-01": {
+  "stage": "post_route",
+  "severity": "soft",
+  "title": "post-layout output frequency close to the schematic (same control voltage)",
+  "max_change_pct": 20.0
+ },
+ "PS-02": {
+  "stage": "post_route",
+  "severity": "soft",
+  "title": "the dividers still divide by the same ratio after layout"
+ },
+ "PS-03": {
+  "stage": "post_route",
+  "severity": "soft",
+  "title": "post-layout supply power close to the schematic",
+  "max_change_pct": 25.0
+ },
+ "PS-04": {
+  "stage": "post_route",
+  "severity": "soft",
+  "title": "no dummy device is a real load on a net (LVS cannot see it: the reference lists the dummies)"
+ },
+ "RT-18": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "switching nets carry little wire capacitance (it is what slows the circuit after layout)",
+  "max_wire_over_device": 1.0,
+  "max_wire_over_device_loop": 0.25,
+  "min_wire_fF": 3.0
+ },
+ "RT-19": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "a block of a hierarchical design, extracted alone inside the schematic of the whole design, keeps the bench results (module-level post-layout simulation)",
+  "max_change_pct": 10.0
+ },
+ "RT-20": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "the wire resistance from a supply pin to the devices it feeds is small",
+  "max_ohm": 25.0
+ },
+ "PL-11": {
+  "stage": "placement",
+  "severity": "hard",
+  "title": "the two nets of a matched pair carry the same diffusion strips and the same dummy gates",
+  "switch": "balance"
+ },
+ "RT-21": {
+  "stage": "routing",
+  "severity": "hard",
+  "title": "the two nets of a matched pair couple equally to every aggressor net (clocked or noisy nets; without any, every other signal net)",
+  "max_diff_fF": 0.15,
+  "max_diff_pct_of_net_C": 1.0,
+  "switch": "balance",
+  "trim_to_fF": 0.01,
+  "null_offset_to_mV": 0.1,
+  "equalise_unreset_above_fF": 0.03,
+  "equalise_most": 4
+ },
+ "RT-22": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "a clocked or noisy net couples little into a sensitive net",
+  "max_fF": 0.3,
+  "max_pct_of_net_C": 3.0,
+  "switch": "balance"
+ },
+ "RT-23": {
+  "stage": "routing",
+  "severity": "hard",
+  "title": "no wire runs on past its last connection",
+  "max_dangling_um": 0.5
+ },
+ "RT-24": {
+  "stage": "routing",
+  "severity": "hard",
+  "title": "a net that carries load current reaches its devices through metal that can carry it (voltage drop from the pin to the devices, and the part of it a sense terminal sees)",
+  "max_drop_mV": 50.0,
+  "max_sense_error_mV": 10.0,
+  "min_current_mA": 1.0
+ },
+ "RT-25": {
+  "stage": "routing",
+  "severity": "soft",
+  "title": "current density on a load-current net: metal width at the pin and via cuts between the layers",
+  "mA_per_um": 4.0,
+  "mA_per_via_cut": 0.3
+ },
+ "PS-11": {
+  "stage": "post_route",
+  "severity": "soft",
+  "title": "a converter still converts after layout: the bench runs on the extracted netlist, the output codes and the number of compare pulses are those of the schematic"
+ },
+ "PS-10": {
+  "stage": "post_route",
+  "severity": "soft",
+  "title": "post-layout performance stays close to the schematic: no simulated metric more than this much worse (extracted C or R+C), every target kept, every metric still measurable",
+  "max_drop_pct": 20.0
+ },
+ "FP-18": {
+  "stage": "floorplan",
+  "severity": "hard",
+  "title": "the device that carries a load current has a shape that keeps its current path short (estimated resistance of its stripes and trunk)",
+  "max_times_best": 1.5,
+  "ok_drop_mV": 3.0
+ }
+}

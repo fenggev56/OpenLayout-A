@@ -1,0 +1,100 @@
+{
+ "postsim": {
+  "views": {
+   "sch": {
+    "load_in_regulation_mA": 200.0,
+    "in_regulation_at_full_load": 1,
+    "rout_10_to_25pct_load_ohm": 0.01206366666666921,
+    "vout_imin_V": 1.20232667,
+    "iq_imin_uA": 23.5112867,
+    "vout_imax_V": 1.19746491,
+    "iq_imax_uA": 20.331999999984028,
+    "load_reg_mV_per_mA": 0.02430879999999913,
+    "line_reg_imax_mV_per_V": 1.531057142857125,
+    "vin_min_imax_V": 1.31625,
+    "dropout_imax_mV": 130.35679,
+    "psrr_1kHz_imax_dB": -53.13011382107913,
+    "psrr_100kHz_imax_dB": -28.398554565740003,
+    "psrr_1MHz_imax_dB": -17.50558429116716,
+    "load_step_undershoot_mV": 48.36036999999993,
+    "load_step_overshoot_mV": 4.269649999999903,
+    "load_step_settle_up_us": 1.4994837999999977,
+    "load_step_settle_down_us": 0.0,
+    "line_reg_imin_mV_per_V": 5.873628571428288,
+    "psrr_100kHz_imin_dB": -76.49007630896536,
+    "psrr_1MHz_imin_dB": -83.56626654872903,
+    "psrr_1kHz_imin_dB": -51.99459867406606
+   },
+   "pex": {
+    "load_in_regulation_mA": 200.0,
+    "in_regulation_at_full_load": 1,
+    "rout_10_to_25pct_load_ohm": 0.01206499999999444,
+    "vout_imin_V": 1.20233787,
+    "iq_imin_uA": 23.4901593,
+    "vout_imax_V": 1.19746459,
+    "iq_imax_uA": 20.30499999999824,
+    "load_reg_mV_per_mA": 0.0243663999999999,
+    "line_reg_imax_mV_per_V": 1.531342857143006,
+    "vin_min_imax_V": 1.31625,
+    "dropout_imax_mV": 130.3951699999999,
+    "psrr_1kHz_imax_dB": -53.11288857058571,
+    "psrr_100kHz_imax_dB": -27.99592436378137,
+    "psrr_1MHz_imax_dB": -17.367839189341506,
+    "load_step_undershoot_mV": 53.87918000000003,
+    "load_step_overshoot_mV": 4.315599999999975,
+    "load_step_settle_up_us": 1.6294236999999991,
+    "load_step_settle_down_us": 0.0,
+    "line_reg_imin_mV_per_V": 5.917742857142827,
+    "psrr_100kHz_imin_dB": -76.13583307858234,
+    "psrr_1MHz_imin_dB": -83.63014396403014,
+    "psrr_1kHz_imin_dB": -52.08651534814719
+   },
+   "rc": {
+    "load_in_regulation_mA": 2.5652968677590344,
+    "in_regulation_at_full_load": 0,
+    "rout_10_to_25pct_load_ohm": 3.7383143333333293,
+    "vout_imin_V": 1.20232078,
+    "iq_imin_uA": 23.4082035,
+    "vout_imax_V": null,
+    "iq_imax_uA": null,
+    "load_reg_mV_per_mA": null,
+    "line_reg_imax_mV_per_V": null,
+    "vin_min_imax_V": null,
+    "dropout_imax_mV": null,
+    "psrr_1kHz_imax_dB": null,
+    "psrr_100kHz_imax_dB": null,
+    "psrr_1MHz_imax_dB": null,
+    "load_step_undershoot_mV": null,
+    "load_step_overshoot_mV": null,
+    "load_step_settle_up_us": null,
+    "load_step_settle_down_us": null,
+    "line_reg_imin_mV_per_V": 6.053742857142297,
+    "psrr_100kHz_imin_dB": -76.18951652012127,
+    "psrr_1MHz_imin_dB": -83.65671125342044,
+    "psrr_1kHz_imin_dB": -52.1711393409187
+   }
+  },
+  "targets": {
+   "sch": [],
+   "pex": [],
+   "rc": []
+  },
+  "added_after_run": true
+ },
+ "rules": {},
+ "extract": {
+  "matched_nets": [
+   {
+    "nets": [
+     "N1",
+     "N2"
+    ],
+    "C_fF": [
+     9.274,
+     5.561
+    ],
+    "diff_pct": 50.06
+   }
+  ]
+ }
+}

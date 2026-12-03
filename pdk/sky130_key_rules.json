@@ -1,0 +1,4443 @@
+{
+ "pdk": "sky130A",
+ "grid_um": 0.005,
+ "source": {
+  "full_deck": "/home/USER/PV_agent/opensource/pdks/sky130A/libs.tech/klayout/drc/sky130A.lydrc",
+  "mr_deck": "/home/USER/PV_agent/opensource/pdks/sky130A/libs.tech/klayout/drc/sky130A_mr.drc",
+  "note": "values parsed from the .output() statements of the KLayout decks; layer table curated (spec section 6)"
+ },
+ "layers": {
+  "li1": {
+   "min_width": 0.17,
+   "min_space": 0.17,
+   "wide_space": null,
+   "min_area": 0.0561,
+   "pdk_direction": "vertical",
+   "pitch": 0.46,
+   "sheet_r": 12.8,
+   "rule_ids": {
+    "width": "li.1",
+    "space": "li.3",
+    "area": "li.6"
+   },
+   "flow_use": "device-internal only (source/drain and gate contacts); ~100x the resistance of metal; not a routing layer"
+  },
+  "met1": {
+   "min_width": 0.14,
+   "min_space": 0.14,
+   "wide_space": 0.28,
+   "min_area": 0.083,
+   "pdk_direction": "horizontal",
+   "pitch": 0.34,
+   "sheet_r": 0.125,
+   "rule_ids": {
+    "width": "m1.1",
+    "space": "m1.2",
+    "wide": "m1.3ab",
+    "area": "m1.6"
+   },
+   "flow_use": "device-internal only: vertical stubs from the contacts to the met2 tracks, and the tap/guard rings"
+  },
+  "met2": {
+   "min_width": 0.14,
+   "min_space": 0.14,
+   "wide_space": 0.28,
+   "min_area": 0.0676,
+   "pdk_direction": "vertical",
+   "pitch": 0.46,
+   "sheet_r": 0.125,
+   "rule_ids": {
+    "width": "m2.1",
+    "space": "m2.2",
+    "wide": "m2.3ab",
+    "area": "m2.6"
+   },
+   "flow_use": "routing layer. Inside every component the generator draws one HORIZONTAL met2 track per net per row band (these tracks are the component's terminals). Default wire width 0.30, track pitch 0.50",
+   "route_default": {
+    "width": 0.3,
+    "pitch": 0.5
+   }
+  },
+  "met3": {
+   "min_width": 0.3,
+   "min_space": 0.3,
+   "wide_space": 0.4,
+   "min_area": 0.24,
+   "pdk_direction": "horizontal",
+   "pitch": 0.68,
+   "sheet_r": 0.047,
+   "rule_ids": {
+    "width": "m3.1",
+    "space": "m3.2",
+    "wide": "m3.3cd",
+    "area": "m3.6"
+   },
+   "flow_use": "routing layer, normally VERTICAL columns/trunks that tie the met2 tracks of one net together (via2). Default width 0.40, column pitch 0.80",
+   "route_default": {
+    "width": 0.4,
+    "pitch": 0.8
+   }
+  },
+  "met4": {
+   "min_width": 0.3,
+   "min_space": 0.3,
+   "wide_space": 0.4,
+   "min_area": 0.24,
+   "pdk_direction": "vertical",
+   "pitch": 0.92,
+   "sheet_r": 0.047,
+   "rule_ids": {
+    "width": "m4.1",
+    "space": "m4.2",
+    "wide": "m4.5ab",
+    "area": "m4.4a"
+   },
+   "flow_use": "routing layer, normally HORIZONTAL trunks that join met3 columns (via3). Default width 0.40, pitch 0.80",
+   "route_default": {
+    "width": 0.4,
+    "pitch": 0.8
+   }
+  },
+  "met5": {
+   "min_width": 1.6,
+   "min_space": 1.6,
+   "wide_space": null,
+   "min_area": 4.0,
+   "pdk_direction": "horizontal",
+   "pitch": 3.4,
+   "sheet_r": 0.0285,
+   "rule_ids": {
+    "width": "m5.1",
+    "space": "m5.2",
+    "area": "m5.4"
+   },
+   "flow_use": "not used by the route action (min width 1.6 um): top-level power only"
+  }
+ },
+ "vias": [
+  {
+   "cut": "licon",
+   "connects": [
+    "diff/poly",
+    "li1"
+   ],
+   "size": 0.17,
+   "min_space": 0.17,
+   "bottom_enclosure": "diff 0.04 / poly 0.05",
+   "top_enclosure": "li 0.08 (2 opposite edges)",
+   "rules": [
+    "licon.1",
+    "licon.2",
+    "licon.5",
+    "licon.8"
+   ]
+  },
+  {
+   "cut": "mcon",
+   "connects": [
+    "li1",
+    "met1"
+   ],
+   "size": 0.17,
+   "min_space": 0.19,
+   "bottom_enclosure": "must be covered by li",
+   "top_enclosure": "met1 0.06 (2 adjacent edges)",
+   "rules": [
+    "ct.1",
+    "ct.2",
+    "ct.4"
+   ]
+  },
+  {
+   "cut": "via",
+   "connects": [
+    "met1",
+    "met2"
+   ],
+   "size": 0.15,
+   "min_space": 0.17,
+   "bottom_enclosure": "met1 0.055 (0.085 on 2 adjacent edges)",
+   "top_enclosure": "met2 0.055 (0.085 on 2 adjacent edges)",
+   "rules": [
+    "via.1a",
+    "via.2",
+    "via.4a",
+    "via.5a",
+    "m2.4",
+    "m2.5"
+   ]
+  },
+  {
+   "cut": "via2",
+   "connects": [
+    "met2",
+    "met3"
+   ],
+   "size": 0.2,
+   "min_space": 0.2,
+   "bottom_enclosure": "met2 0.04",
+   "top_enclosure": "met3 0.065 (0.085 on 2 adjacent edges)",
+   "rules": [
+    "via2.1a",
+    "via2.2",
+    "via2.4",
+    "via2.5",
+    "m3.4"
+   ]
+  },
+  {
+   "cut": "via3",
+   "connects": [
+    "met3",
+    "met4"
+   ],
+   "size": 0.2,
+   "min_space": 0.2,
+   "bottom_enclosure": "met3 0.06 (0.09 on 2 adjacent edges)",
+   "top_enclosure": "met4 0.065",
+   "rules": [
+    "via3.1",
+    "via3.2",
+    "via3.4",
+    "via3.5",
+    "m4.3"
+   ]
+  },
+  {
+   "cut": "via4",
+   "connects": [
+    "met4",
+    "met5"
+   ],
+   "size": 0.8,
+   "min_space": 0.8,
+   "bottom_enclosure": "met4 0.19",
+   "top_enclosure": "met5 0.31",
+   "rules": [
+    "via4.1",
+    "via4.2",
+    "via4.4",
+    "m5.3"
+   ]
+  }
+ ],
+ "key_rule_ids": [
+  "capm.1",
+  "capm.11",
+  "capm.2a",
+  "capm.2b",
+  "capm.3",
+  "capm.6",
+  "ct.1",
+  "ct.2",
+  "ct.4",
+  "difftap.1",
+  "difftap.10",
+  "difftap.11",
+  "difftap.3",
+  "difftap.8",
+  "difftap.9",
+  "li.1",
+  "li.3",
+  "li.6",
+  "licon.1",
+  "licon.11",
+  "licon.14",
+  "licon.15",
+  "licon.2",
+  "licon.5",
+  "licon.8",
+  "m1.1",
+  "m1.2",
+  "m1.3ab",
+  "m1.6",
+  "m2.1",
+  "m2.2",
+  "m2.3ab",
+  "m2.4",
+  "m2.5",
+  "m2.6",
+  "m3.1",
+  "m3.2",
+  "m3.3cd",
+  "m3.4",
+  "m3.6",
+  "m4.1",
+  "m4.2",
+  "m4.3",
+  "m4.4a",
+  "m4.5ab",
+  "m5.1",
+  "m5.2",
+  "m5.3",
+  "m5.4",
+  "npc.1",
+  "nwell.1",
+  "nwell.2a",
+  "poly.1a",
+  "poly.2",
+  "poly.4",
+  "poly.6",
+  "poly.7",
+  "poly.8",
+  "via.1a",
+  "via.2",
+  "via.4a",
+  "via.5a",
+  "via2.1a",
+  "via2.2",
+  "via2.4",
+  "via2.5",
+  "via3.1",
+  "via3.2",
+  "via3.4",
+  "via3.5",
+  "via4.1",
+  "via4.2",
+  "via4.4"
+ ],
+ "rules": [
+  {
+   "rule_id": "791_m1.4",
+   "layer": "791_m1",
+   "type": "enclosure",
+   "value_um": 0.03,
+   "description": "min. m1 enclosure of mcon : 0.03um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "MR_li.WID.4",
+   "layer": "li1",
+   "type": "width",
+   "value_um": 0.29,
+   "description": "li:res minimum width : 0.29um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "MR_licon.SP.1",
+   "layer": "licon",
+   "type": "other",
+   "value_um": 0.17,
+   "description": "0.17um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "MR_lvtn.OVL.2",
+   "layer": "lvtn",
+   "type": "other",
+   "value_um": null,
+   "description": "lvtn must not straddle nwell",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "MR_rdl.CON.1",
+   "layer": "rdl",
+   "type": "other",
+   "value_um": null,
+   "description": "use of rdl layer is prohibited",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "MR_thkox.CON.1",
+   "layer": "thkox",
+   "type": "other",
+   "value_um": null,
+   "description": "thkox must not straddle diff",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "MR_tunm.CON.1",
+   "layer": "tunm",
+   "type": "other",
+   "value_um": null,
+   "description": "use of layer tunm is prohibited",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "areaid_re_OFFGRID",
+   "layer": "areaid_re_OFFGRID",
+   "type": "area",
+   "value_um": null,
+   "description": "OFFGRID vertex on areaid.re",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "cap2m.1",
+   "layer": "cap2m",
+   "type": "width",
+   "value_um": 1.0,
+   "description": "min. cap2m width : 1.0um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "cap2m.11",
+   "layer": "cap2m",
+   "type": "enclosure",
+   "value_um": 0.5,
+   "description": "Min spacing of cap2m and met4 not overlapping cap2m : 0.5um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "cap2m.2a",
+   "layer": "cap2m",
+   "type": "space",
+   "value_um": 0.84,
+   "description": "min. cap2m spacing : 0.84um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "cap2m.2b",
+   "layer": "cap2m",
+   "type": "space",
+   "value_um": 1.2,
+   "description": "min. cap2m spacing : 1.2um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "cap2m.2b_a",
+   "layer": "cap2m",
+   "type": "space",
+   "value_um": 1.2,
+   "description": "min. spacing of m4_bot_plate : 1.2um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "cap2m.3",
+   "layer": "cap2m",
+   "type": "enclosure",
+   "value_um": 0.14,
+   "description": "min. m4 enclosure of cap2m : 0.14um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "cap2m.3_a",
+   "layer": "cap2m",
+   "type": "enclosure",
+   "value_um": 0.14,
+   "description": "min. m4 enclosure of cap2m : 0.14um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "cap2m.4",
+   "layer": "cap2m",
+   "type": "enclosure",
+   "value_um": 0.2,
+   "description": "min. cap2m enclosure of via4 : 0.2um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "cap2m.5",
+   "layer": "cap2m",
+   "type": "space",
+   "value_um": 0.2,
+   "description": "min. cap2m spacing to via4 : 0.2um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "capm.1",
+   "layer": "capm",
+   "type": "width",
+   "value_um": 1.0,
+   "description": "min. capm width : 1.0um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "meaning": "min capm width",
+   "key": true
+  },
+  {
+   "rule_id": "capm.10",
+   "layer": "capm",
+   "type": "other",
+   "value_um": null,
+   "description": "capm must not straddle m1",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "capm.11",
+   "layer": "capm",
+   "type": "enclosure",
+   "value_um": 0.5,
+   "description": "min. capm spacing to m2 not overlapping capm : 0.5um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "meaning": "min capm spacing to unrelated met3 / met2",
+   "key": true
+  },
+  {
+   "rule_id": "capm.2a",
+   "layer": "capm",
+   "type": "space",
+   "value_um": 0.84,
+   "description": "min. capm spacing : 0.84um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "meaning": "min capm spacing",
+   "key": true
+  },
+  {
+   "rule_id": "capm.2b",
+   "layer": "capm",
+   "type": "space",
+   "value_um": 1.2,
+   "description": "min. capm spacing : 1.2um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "meaning": "min spacing between met3 bottom plates",
+   "key": true
+  },
+  {
+   "rule_id": "capm.2b_a",
+   "layer": "capm",
+   "type": "space",
+   "value_um": 1.2,
+   "description": "min. spacing between met3_bot_plate and met3 : 1.2um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "capm.3",
+   "layer": "capm",
+   "type": "enclosure",
+   "value_um": 0.14,
+   "description": "min. m2 enclosure of capm : 0.14um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "meaning": "min met3 enclosure of capm",
+   "key": true
+  },
+  {
+   "rule_id": "capm.4",
+   "layer": "capm",
+   "type": "enclosure",
+   "value_um": 0.14,
+   "description": "min. capm enclosure of via2 : 0.14um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "capm.5",
+   "layer": "capm",
+   "type": "space",
+   "value_um": 0.14,
+   "description": "min. capm spacing to via2 : 0.14um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "capm.6",
+   "layer": "capm",
+   "type": "width",
+   "value_um": 20.0,
+   "description": "max. capm lenght/width : 20um",
+   "deck": "sky130A.lydrc",
+   "meaning": "max capm length/width ratio",
+   "key": true
+  },
+  {
+   "rule_id": "capm.7",
+   "layer": "capm",
+   "type": "other",
+   "value_um": null,
+   "description": "capm not rectangle",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "capm.8",
+   "layer": "capm",
+   "type": "space",
+   "value_um": 0.14,
+   "description": "min. capm spacing to via : 0.14um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "ct.1",
+   "layer": "mcon",
+   "type": "width",
+   "value_um": 0.17,
+   "description": "minimum/maximum width of mcon : 0.17um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "ct.1_a",
+   "layer": "mcon",
+   "type": "width",
+   "value_um": 0.17,
+   "description": "minimum width of mcon : 0.17um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "ct.1_a/b",
+   "layer": "mcon",
+   "type": "width",
+   "value_um": 0.17,
+   "description": "minimum/maximum width of mcon : 0.17um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "ct.1_b",
+   "layer": "mcon",
+   "type": "width",
+   "value_um": 0.17,
+   "description": "maximum length of mcon : 0.17um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "ct.2",
+   "layer": "mcon",
+   "type": "space",
+   "value_um": 0.19,
+   "description": "min. mcon spacing : 0.19um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "ct.3",
+   "layer": "mcon",
+   "type": "width",
+   "value_um": 0.17,
+   "description": "min. width of ring-shaped mcon : 0.17um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "ct.3_a",
+   "layer": "mcon",
+   "type": "width",
+   "value_um": 0.175,
+   "description": "max. width of ring-shaped mcon : 0.175um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "ct.3_b",
+   "layer": "mcon",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "ct.3_b: ring-shaped mcon must be enclosed by areaid_sl",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "ct.4",
+   "layer": "mcon",
+   "type": "other",
+   "value_um": null,
+   "description": "mcon should covered by li",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "ct.irdrop.1",
+   "layer": "mcon",
+   "type": "other",
+   "value_um": 0.2,
+   "description": "min. li enclsoure of 1..10 mcon : 0.2um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "ct.irdrop.2",
+   "layer": "mcon",
+   "type": "other",
+   "value_um": 0.3,
+   "description": "min. li enclsoure of 11..100 mcon : 0.3um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "ct_OFFGRID",
+   "layer": "ct_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on mcon",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "ct_angle",
+   "layer": "ct_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 90 degree angle mcon",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "denmos.1",
+   "layer": "denmos",
+   "type": "width",
+   "value_um": 1.055,
+   "description": "min. de_nfet gate width : 1.055um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "denmos.10",
+   "layer": "denmos",
+   "type": "enclosure",
+   "value_um": 0.66,
+   "description": "min. nwell enclosure of de_nfet drain : 0.66um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "denmos.11",
+   "layer": "denmos",
+   "type": "space",
+   "value_um": 0.86,
+   "description": "min. de_nfet nwell spacing to tap : 0.86um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "denmos.12",
+   "layer": "denmos",
+   "type": "other",
+   "value_um": 2.4,
+   "description": "min. de_nfet nwell : 2.4um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "denmos.13",
+   "layer": "denmos",
+   "type": "enclosure",
+   "value_um": 0.13,
+   "description": "min. nsdm enclosure of de_nfet source : 0.13um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "denmos.2",
+   "layer": "denmos",
+   "type": "width",
+   "value_um": 0.28,
+   "description": "min. de_nfet source ouside poly width : 0.28um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "denmos.3",
+   "layer": "denmos",
+   "type": "width",
+   "value_um": 0.925,
+   "description": "min. de_nfet source inside poly width : 0.925um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "denmos.4",
+   "layer": "denmos",
+   "type": "width",
+   "value_um": 0.17,
+   "description": "min. de_nfet drain width : 0.17um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "denmos.5",
+   "layer": "denmos",
+   "type": "width",
+   "value_um": null,
+   "description": "min. de_nfet source inside nwell width : 0.225m",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "denmos.6",
+   "layer": "denmos",
+   "type": "space",
+   "value_um": 1.585,
+   "description": "min. de_nfet source spacing to drain : 1.585um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "denmos.7",
+   "layer": "denmos",
+   "type": "width",
+   "value_um": 5.0,
+   "description": "min. de_nfet channel width : 5.0um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "denmos.8",
+   "layer": "denmos",
+   "type": "other",
+   "value_um": null,
+   "description": "90deg. not allowed for de_nfet drain",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "denmos.9a",
+   "layer": "denmos",
+   "type": "other",
+   "value_um": 0.43,
+   "description": "45deg. bevels of de_nfet nwell should be 0.43um from corners",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "denmos.9b",
+   "layer": "denmos",
+   "type": "other",
+   "value_um": 0.05,
+   "description": "45deg. bevels of de_nfet drain should be 0.05um from corners",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "depmos.1",
+   "layer": "depmos",
+   "type": "width",
+   "value_um": 1.05,
+   "description": "min. de_pfet gate width : 1.05um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "depmos.10",
+   "layer": "depmos",
+   "type": "enclosure",
+   "value_um": 0.86,
+   "description": "min. pwell enclosure of de_pfet drain : 0.86um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "depmos.11",
+   "layer": "depmos",
+   "type": "space",
+   "value_um": 0.66,
+   "description": "min. de_pfet pwell spacing to tap : 0.66um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "depmos.12",
+   "layer": "depmos",
+   "type": "enclosure",
+   "value_um": 0.13,
+   "description": "min. psdm enclosure of de_pfet source : 0.13um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "depmos.2",
+   "layer": "depmos",
+   "type": "width",
+   "value_um": 0.28,
+   "description": "min. de_pfet source ouside poly width : 0.28um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "depmos.3",
+   "layer": "depmos",
+   "type": "width",
+   "value_um": 0.92,
+   "description": "min. de_pfet source inside poly width : 0.92um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "depmos.4",
+   "layer": "depmos",
+   "type": "width",
+   "value_um": 0.17,
+   "description": "min. de_pfet drain width : 0.17um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "depmos.5",
+   "layer": "depmos",
+   "type": "width",
+   "value_um": null,
+   "description": "min. de_pfet source inside nwell width : 0.26m",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "depmos.6",
+   "layer": "depmos",
+   "type": "space",
+   "value_um": 1.19,
+   "description": "min. de_pfet source spacing to drain : 1.19um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "depmos.7",
+   "layer": "depmos",
+   "type": "width",
+   "value_um": 5.0,
+   "description": "min. de_pfet channel width : 5.0um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "depmos.8",
+   "layer": "depmos",
+   "type": "other",
+   "value_um": null,
+   "description": "90deg. not allowed for de_pfet drain",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "depmos.9a",
+   "layer": "depmos",
+   "type": "other",
+   "value_um": 0.43,
+   "description": "45deg. bevels of de_pfet pwell should be 0.43um from corners",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "depmos.9b",
+   "layer": "depmos",
+   "type": "other",
+   "value_um": 0.05,
+   "description": "45deg. bevels of de_pfet drain should be 0.05um from corners",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "diff_OFFGRID",
+   "layer": "diff_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on diff",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "diff_angle",
+   "layer": "diff_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle diff",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "difftap.1",
+   "layer": "diff/tap",
+   "type": "width",
+   "value_um": 0.15,
+   "description": "min. difftap width : 0.15um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "meaning": "min diff / tap width",
+   "key": true
+  },
+  {
+   "rule_id": "difftap.10",
+   "layer": "diff/tap",
+   "type": "enclosure",
+   "value_um": 0.18,
+   "description": "min. n+tap enclosure by nwell : 0.18um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min nwell enclosure of n+ tap",
+   "key": true
+  },
+  {
+   "rule_id": "difftap.11",
+   "layer": "diff/tap",
+   "type": "space",
+   "value_um": 0.13,
+   "description": "min. p+tap spacing to nwell : 0.13um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min p+ tap spacing to nwell",
+   "key": true
+  },
+  {
+   "rule_id": "difftap.1_a",
+   "layer": "diff/tap",
+   "type": "width",
+   "value_um": 0.15,
+   "description": "min. diff width in periphery : 0.15um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "difftap.1_b",
+   "layer": "diff/tap",
+   "type": "area",
+   "value_um": 0.15,
+   "description": "min. tap width across areaid:ce : 0.15um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "difftap.1_c",
+   "layer": "diff/tap",
+   "type": "width",
+   "value_um": 0.15,
+   "description": "min. tap width in periphery : 0.15um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "difftap.2",
+   "layer": "diff/tap",
+   "type": "other",
+   "value_um": 0.36,
+   "description": "0.36um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "difftap.3",
+   "layer": "diff/tap",
+   "type": "space",
+   "value_um": 0.27,
+   "description": "min. difftap spacing : 0.27um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "meaning": "min diff/tap spacing",
+   "key": true
+  },
+  {
+   "rule_id": "difftap.4",
+   "layer": "diff/tap",
+   "type": "other",
+   "value_um": 0.29,
+   "description": "min. tap bound by diffusion : 0.29um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "difftap.5",
+   "layer": "diff/tap",
+   "type": "other",
+   "value_um": 0.4,
+   "description": "min. tap bound by 2 diffusions : 0.4um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "difftap.6",
+   "layer": "diff/tap",
+   "type": "other",
+   "value_um": null,
+   "description": "diff and tap not allowed to extend beyong their abutting ege",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "difftap.7",
+   "layer": "diff/tap",
+   "type": "space",
+   "value_um": 0.13,
+   "description": "min. diff/tap spacing to non-coincident tap edge : 0.13um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "difftap.8",
+   "layer": "diff/tap",
+   "type": "enclosure",
+   "value_um": 0.18,
+   "description": "min. p+diff enclosure by nwell : 0.18um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min nwell enclosure of p+ diff",
+   "key": true
+  },
+  {
+   "rule_id": "difftap.9",
+   "layer": "diff/tap",
+   "type": "space",
+   "value_um": 0.34,
+   "description": "min. n+diff spacing to nwell : 0.34um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min n+ diff spacing to nwell",
+   "key": true
+  },
+  {
+   "rule_id": "dnwell.1",
+   "layer": "dnwell",
+   "type": "other",
+   "value_um": 3.0,
+   "description": "3.0um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "dnwell.2",
+   "layer": "dnwell",
+   "type": "width",
+   "value_um": 3.0,
+   "description": "min. dnwell width : 3.0um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "dnwell.3",
+   "layer": "dnwell",
+   "type": "space",
+   "value_um": 6.3,
+   "description": "min. dnwell spacing : 6.3um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "dnwell.4",
+   "layer": "dnwell",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "dnwell must not overlap pnp",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "dnwell.5",
+   "layer": "dnwell",
+   "type": "other",
+   "value_um": null,
+   "description": "p+ must not straddle dnwell",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "dnwell_OFFGRID",
+   "layer": "dnwell_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on dnwell",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "dnwell_angle",
+   "layer": "dnwell_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle dnwell",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "extd.1",
+   "layer": "extd",
+   "type": "area",
+   "value_um": null,
+   "description": "difftap must not straddle areaid.en",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "extd.2",
+   "layer": "extd",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "poly must not overlapp entirely difftap in areaid.en",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hv.diff.1",
+   "layer": "hv",
+   "type": "space",
+   "value_um": 0.3,
+   "description": "min. vhvi diff spacing : 0.3um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hv.diff.2",
+   "layer": "hv",
+   "type": "space",
+   "value_um": 0.43,
+   "description": "min. vhvi nwell spacing n+diff : 0.43um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hv.diff.3a",
+   "layer": "hv",
+   "type": "space",
+   "value_um": 0.55,
+   "description": "min. vhvi n+diff spacing nwell : 0.55um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hv.nwell.1",
+   "layer": "hv",
+   "type": "space",
+   "value_um": 2.5,
+   "description": "min. vhvi nwell spacing to nwell : 2.5um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hv.poly.2",
+   "layer": "hv",
+   "type": "space",
+   "value_um": 0.3,
+   "description": "min. vhvi poly spacing to diff : 0.3um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hv.poly.3",
+   "layer": "hv",
+   "type": "space",
+   "value_um": 0.55,
+   "description": "min. vhvi poly spacing to nwell : 0.55um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hv.poly.4",
+   "layer": "hv",
+   "type": "enclosure",
+   "value_um": 0.3,
+   "description": "min. nwell enclosure of vhvi poly : 0.3um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hv.poly.6",
+   "layer": "hv",
+   "type": "enclosure",
+   "value_um": 0.16,
+   "description": "min. poly enclosure of hvfet gate : 0.16um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.14",
+   "layer": "hvdifftap",
+   "type": "width",
+   "value_um": 0.29,
+   "description": "min. diff inside hvi width : 0.29um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.14a",
+   "layer": "hvdifftap",
+   "type": "width",
+   "value_um": 0.15,
+   "description": "min. p+diff resistor inside hvi width : 0.15um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.15a",
+   "layer": "hvdifftap",
+   "type": "space",
+   "value_um": 0.3,
+   "description": "min. diff inside hvi spacing : 0.3um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.15b",
+   "layer": "hvdifftap",
+   "type": "space",
+   "value_um": 0.37,
+   "description": "min. n+diff inside hvi spacing to p+diff inside hvi except abutting: 0.37um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.16",
+   "layer": "hvdifftap",
+   "type": "other",
+   "value_um": 0.7,
+   "description": "min. tap inside hvi abuttng diff : 0.7um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.17",
+   "layer": "hvdifftap",
+   "type": "enclosure",
+   "value_um": 0.33,
+   "description": "min. hvnwell enclosure of p+diff : 0.33um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.18",
+   "layer": "hvdifftap",
+   "type": "space",
+   "value_um": 0.43,
+   "description": "min. hvnwell spacing to n+diff : 0.43um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.19",
+   "layer": "hvdifftap",
+   "type": "enclosure",
+   "value_um": 0.33,
+   "description": "min. hvnwell enclosure of n+tap : 0.33um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.20",
+   "layer": "hvdifftap",
+   "type": "space",
+   "value_um": 0.43,
+   "description": "min. hvnwell spacing to p+tap : 0.43um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.21",
+   "layer": "hvdifftap",
+   "type": "other",
+   "value_um": null,
+   "description": "tap must not straddle hvi",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.22",
+   "layer": "hvdifftap",
+   "type": "enclosure",
+   "value_um": 0.18,
+   "description": "min. hvi enclosure of diff or tap : 0.18um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.23",
+   "layer": "hvdifftap",
+   "type": "space",
+   "value_um": 0.18,
+   "description": "min. hvi spacing to diff or tap : 0.18um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.24",
+   "layer": "hvdifftap",
+   "type": "space",
+   "value_um": 0.43,
+   "description": "min. hv n+diff spacing to nwell : 0.43um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvdifftap.25",
+   "layer": "hvdifftap",
+   "type": "space",
+   "value_um": 1.07,
+   "description": "min. n+diff inside hvi spacing accros p+tap  : 1.07um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvi.1",
+   "layer": "hvi",
+   "type": "width",
+   "value_um": 0.6,
+   "description": "min. hvi width : 0.6um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvi.2",
+   "layer": "hvi",
+   "type": "space",
+   "value_um": 0.7,
+   "description": "min. hvi spacing, merge if less : 0.7um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvi.2a",
+   "layer": "hvi",
+   "type": "space",
+   "value_um": 0.7,
+   "description": "min. hvi spacing : 0.7um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvi.4",
+   "layer": "hvi",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "hvi must not overlapp tunm",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvi_OFFGRID",
+   "layer": "hvi_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on hvi",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvi_angle",
+   "layer": "hvi_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle hvi",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvntm.1",
+   "layer": "hvntm",
+   "type": "width",
+   "value_um": 0.7,
+   "description": "min. hvntm width : 0.7um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvntm.2",
+   "layer": "hvntm",
+   "type": "space",
+   "value_um": 0.7,
+   "description": "min. hvntm spacing : 0.7um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvntm.3",
+   "layer": "hvntm",
+   "type": "enclosure",
+   "value_um": 0.185,
+   "description": "min. hvntm enclosure of hv n+diff : 0.185um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvntm.4",
+   "layer": "hvntm",
+   "type": "space",
+   "value_um": 0.185,
+   "description": "min. hvntm spacing to n+diff : 0.185um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvntm.5",
+   "layer": "hvntm",
+   "type": "space",
+   "value_um": 0.185,
+   "description": "min. hvntm spacing to p+diff : 0.185um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvntm.6a",
+   "layer": "hvntm",
+   "type": "space",
+   "value_um": 0.185,
+   "description": "min. hvntm spacing to p+tap : 0.185um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvntm.9",
+   "layer": "hvntm",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "hvntm must not overlapp areaid.ce",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvntm_OFFGRID",
+   "layer": "hvntm_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on hvntm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvntm_angle",
+   "layer": "hvntm_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle hvntm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvnwel.9",
+   "layer": "hvnwel",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "hvi must overlapp hvnwell",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvnwell.8",
+   "layer": "hvnwell",
+   "type": "space",
+   "value_um": null,
+   "description": "min. hvnwel spacing to nwell : 2.0",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvpoly.13",
+   "layer": "hvpoly",
+   "type": "other",
+   "value_um": 0.5,
+   "description": "0.5um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvpoly.14",
+   "layer": "hvpoly",
+   "type": "other",
+   "value_um": null,
+   "description": "poly must not straddle hvi",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvtp",
+   "layer": "hvtp",
+   "type": "other",
+   "value_um": null,
+   "description": "hvtp must inside nwell",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvtp.1",
+   "layer": "hvtp",
+   "type": "width",
+   "value_um": 0.38,
+   "description": "min. hvtp width : 0.38um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvtp.2",
+   "layer": "hvtp",
+   "type": "space",
+   "value_um": 0.38,
+   "description": "min. hvtp spacing : 0.38um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvtp.3",
+   "layer": "hvtp",
+   "type": "enclosure",
+   "value_um": 0.18,
+   "description": "min. hvtp enclosure of pfet gate : 0.18um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvtp.4",
+   "layer": "hvtp",
+   "type": "space",
+   "value_um": 0.18,
+   "description": "min. hvtp spacing pfet gate: 0.18um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvtp.5",
+   "layer": "hvtp",
+   "type": "area",
+   "value_um": 0.265,
+   "description": "min. hvtp area : 0.265um\u00b2",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "hvtp_OFFGRID",
+   "layer": "hvtp_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on hvtp",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvtp_angle",
+   "layer": "hvtp_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle hvtp",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvtr.1",
+   "layer": "hvtr",
+   "type": "width",
+   "value_um": 0.38,
+   "description": "min. hvtr width : 0.38um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvtr.2",
+   "layer": "hvtr",
+   "type": "space",
+   "value_um": 0.38,
+   "description": "min. hvtr spacing : 0.38um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvtr.2_a",
+   "layer": "hvtr",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "hvtr must not overlap hvtp",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvtr_OFFGRID",
+   "layer": "hvtr_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on hvtr",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "hvtr_angle",
+   "layer": "hvtr_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle hvtr",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "ldntm.1",
+   "layer": "ldntm",
+   "type": "area",
+   "value_um": 0.7,
+   "description": "min. ldntm width inside areaid:core : 0.7um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "ldntm.2",
+   "layer": "ldntm",
+   "type": "space",
+   "value_um": 0.7,
+   "description": "min. ldntm spacing inside areaid:core : 0.7um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "li.1",
+   "layer": "li1",
+   "type": "width",
+   "value_um": 0.17,
+   "description": "min. li width : 0.17um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "li.1a",
+   "layer": "li1",
+   "type": "width",
+   "value_um": 0.14,
+   "description": "min. li width for the cells s8rf2_xcmvpp_hd5_* : 0.14um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "li.3",
+   "layer": "li1",
+   "type": "space",
+   "value_um": 0.17,
+   "description": "min. li spacing : 0.17um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "li.3a",
+   "layer": "li1",
+   "type": "space",
+   "value_um": 0.14,
+   "description": "min. li spacing for the cells s8rf2_xcmvpp_hd5_* : 0.14um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "li.5",
+   "layer": "li1",
+   "type": "enclosure",
+   "value_um": 0.08,
+   "description": "min. li enclosure of licon of 2 opposite edges : 0.08um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "li.6",
+   "layer": "li1",
+   "type": "area",
+   "value_um": 0.0561,
+   "description": "min. li area : 0.0561um\u00b2",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "li.7",
+   "layer": "li1",
+   "type": "space",
+   "value_um": 0.14,
+   "description": "min. li core spacing : 0.14um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "li.8",
+   "layer": "li1",
+   "type": "width",
+   "value_um": 0.14,
+   "description": "min. li core width : 0.14um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "li_OFFGRID",
+   "layer": "li_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on li",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "li_angle",
+   "layer": "li_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle li",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "licon.1",
+   "layer": "licon",
+   "type": "width",
+   "value_um": 0.17,
+   "description": "minimum/maximum width of licon : 0.17um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "meaning": "licon size (exactly 0.17 x 0.17)",
+   "key": true
+  },
+  {
+   "rule_id": "licon.10",
+   "layer": "licon",
+   "type": "space",
+   "value_um": 0.25,
+   "description": "min. licon spacing to varac channel : 0.25um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "licon.11",
+   "layer": "licon",
+   "type": "space",
+   "value_um": 0.055,
+   "description": "min. licon spacing to gate : 0.055um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min licon spacing to gate",
+   "key": true
+  },
+  {
+   "rule_id": "licon.11a",
+   "layer": "licon",
+   "type": "space",
+   "value_um": 0.05,
+   "description": "min. licon spacing to gate inside areaid.sc : 0.05um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "licon.11c",
+   "layer": "licon",
+   "type": "space",
+   "value_um": 0.04,
+   "description": "min. licon spacing to gate for specific cells: 0.04um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "licon.12",
+   "layer": "licon",
+   "type": "width",
+   "value_um": 5.7,
+   "description": "max. sd width without licon : 5.7um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "licon.13",
+   "layer": "licon",
+   "type": "space",
+   "value_um": 0.09,
+   "description": "min. difftap licon spacing to npc : 0.09um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "licon.13_a",
+   "layer": "licon",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "licon.13_a:  licon on diff in periphery can't overlap npc",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "licon.14",
+   "layer": "licon",
+   "type": "space",
+   "value_um": 0.19,
+   "description": "min. poly licon spacing to difftap : 0.19um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min poly-licon spacing to diff/tap",
+   "key": true
+  },
+  {
+   "rule_id": "licon.15",
+   "layer": "licon",
+   "type": "enclosure",
+   "value_um": 0.1,
+   "description": "min. npc enclosure of poly-licon : 0.1um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min npc enclosure of poly-licon",
+   "key": true
+  },
+  {
+   "rule_id": "licon.16",
+   "layer": "licon",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "tap must enclose one licon",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "licon.17",
+   "layer": "licon",
+   "type": "other",
+   "value_um": null,
+   "description": "tap must not straddle poly",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "licon.18",
+   "layer": "licon",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "npc mut enclosed one poly-licon",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "licon.1_c",
+   "layer": "licon",
+   "type": "other",
+   "value_um": null,
+   "description": "licon should be rectangle",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "licon.1b/c",
+   "layer": "licon",
+   "type": "width",
+   "value_um": 0.19,
+   "description": "minimum/maximum width/length of licon inside poly resistor : 2.0/0.19um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "licon.2",
+   "layer": "licon",
+   "type": "space",
+   "value_um": 0.17,
+   "description": "min. licon spacing : 0.17um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min licon spacing",
+   "key": true
+  },
+  {
+   "rule_id": "licon.2b",
+   "layer": "licon",
+   "type": "space",
+   "value_um": 0.35,
+   "description": "min. licon 0.19um edge on resistor spacing : 0.35um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "licon.2c",
+   "layer": "licon",
+   "type": "space",
+   "value_um": 0.51,
+   "description": "min. licon 2.0um edge on resistor spacing : 0.51um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "licon.2d",
+   "layer": "licon",
+   "type": "space",
+   "value_um": 0.51,
+   "description": "min. licon on resistor spacing other licon : 0.51um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "licon.4",
+   "layer": "licon",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "min. licon must overlap li and (poly or tap or diff)",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "licon.5",
+   "layer": "licon",
+   "type": "enclosure",
+   "value_um": 0.04,
+   "description": "min. diff enclosure of licon : 0.04um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min diff enclosure of licon",
+   "key": true
+  },
+  {
+   "rule_id": "licon.6",
+   "layer": "licon",
+   "type": "space",
+   "value_um": 0.06,
+   "description": "min. abutting edge spacing to licon tap : 0.06um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "licon.7",
+   "layer": "licon",
+   "type": "enclosure",
+   "value_um": 0.12,
+   "description": "min. tap enclosure of licon by one of 2 opposite edges : 0.12um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "licon.8",
+   "layer": "licon",
+   "type": "enclosure",
+   "value_um": 0.05,
+   "description": "min. poly enclosure of licon : 0.05um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min poly enclosure of licon",
+   "key": true
+  },
+  {
+   "rule_id": "licon.8a",
+   "layer": "licon",
+   "type": "enclosure",
+   "value_um": 0.08,
+   "description": "min. poly enclosure of licon by one of 2 opposite edges : 0.08um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "licon_OFFGRID",
+   "layer": "licon_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on licon",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "licon_angle",
+   "layer": "licon_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 90 degree angle licon",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "lvtn.1",
+   "layer": "lvtn",
+   "type": "width",
+   "value_um": 0.38,
+   "description": "min. lvtn width : 0.38um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "lvtn.12",
+   "layer": "lvtn",
+   "type": "space",
+   "value_um": 0.38,
+   "description": "min. lvtn spacing nwell inside areaid.ce : 0.38um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "lvtn.13",
+   "layer": "lvtn",
+   "type": "area",
+   "value_um": 0.265,
+   "description": "min. lvtn area : 0.265um\u00b2",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "lvtn.1a",
+   "layer": "lvtn",
+   "type": "width",
+   "value_um": 0.38,
+   "description": "min. lvtn width : 0.38um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "lvtn.2",
+   "layer": "lvtn",
+   "type": "space",
+   "value_um": 0.38,
+   "description": "min. lvtn spacing : 0.38um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "lvtn.3a",
+   "layer": "lvtn",
+   "type": "space",
+   "value_um": 0.18,
+   "description": "min. lvtn spacing to gate : 0.18um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "lvtn.3b",
+   "layer": "lvtn",
+   "type": "space",
+   "value_um": 0.18,
+   "description": "min. lvtn spacing to pfet s/d : 0.18um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "lvtn.4b",
+   "layer": "lvtn",
+   "type": "enclosure",
+   "value_um": 0.18,
+   "description": "min. lvtn enclosure of gate : 0.18um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "lvtn.9",
+   "layer": "lvtn",
+   "type": "space",
+   "value_um": 0.38,
+   "description": "min. lvtn spacing hvtp : 0.38um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "lvtn_OFFGRID",
+   "layer": "lvtn_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on lvtn",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "lvtn_angle",
+   "layer": "lvtn_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle lvtn",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m1.1",
+   "layer": "met1",
+   "type": "width",
+   "value_um": 0.14,
+   "description": "min. m1 width : 0.14um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m1.11",
+   "layer": "met1",
+   "type": "width",
+   "value_um": 4.0,
+   "description": "max. m1 width after slotting : 4.0um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "m1.2",
+   "layer": "met1",
+   "type": "space",
+   "value_um": 0.14,
+   "description": "min. m1 spacing : 0.14um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m1.3ab",
+   "layer": "met1",
+   "type": "space",
+   "value_um": 0.28,
+   "description": "min. 3um.m1 spacing m1 : 0.28um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m1.4",
+   "layer": "met1",
+   "type": "enclosure",
+   "value_um": 0.03,
+   "description": "min. m1 enclosure of mcon : 0.03um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m1.4a",
+   "layer": "met1",
+   "type": "enclosure",
+   "value_um": 0.005,
+   "description": "min. m1 enclosure of mcon for specific cells : 0.005um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m1.4a_a",
+   "layer": "met1",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "mcon periph must be enclosed by met1 for specific cells",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m1.5",
+   "layer": "met1",
+   "type": "enclosure",
+   "value_um": 0.06,
+   "description": "min. m1 enclosure of mcon of 2 opposite edges : 0.06um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m1.6",
+   "layer": "met1",
+   "type": "area",
+   "value_um": 0.083,
+   "description": "min. m1 area : 0.083um\u00b2",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m1.7",
+   "layer": "met1",
+   "type": "area",
+   "value_um": 0.14,
+   "description": "min. m1 holes area : 0.14um\u00b2",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m1.x",
+   "layer": "met1",
+   "type": "other",
+   "value_um": null,
+   "description": "floating met1, must interact with via1",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m1_OFFGRID",
+   "layer": "m1_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on m1",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m1_angle",
+   "layer": "m1_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle m1",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m2.1",
+   "layer": "met2",
+   "type": "width",
+   "value_um": 0.14,
+   "description": "min. m2 width : 0.14um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m2.11",
+   "layer": "met2",
+   "type": "width",
+   "value_um": 4.0,
+   "description": "max. m2 width after slotting : 4.0um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "m2.2",
+   "layer": "met2",
+   "type": "space",
+   "value_um": 0.14,
+   "description": "min. m2 spacing : 0.14um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m2.3ab",
+   "layer": "met2",
+   "type": "space",
+   "value_um": 0.28,
+   "description": "min. 3um.m2 spacing m2 : 0.28um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m2.4",
+   "layer": "met2",
+   "type": "enclosure",
+   "value_um": 0.055,
+   "description": "min. m2 enclosure of via : 0.055um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m2.4_a",
+   "layer": "met2",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "via in periphery must be enclosed by met2",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m2.4_b",
+   "layer": "met2",
+   "type": "enclosure",
+   "value_um": 0.045,
+   "description": "min. m2 enclosure of via inside areaid:core : 0.045um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m2.5",
+   "layer": "met2",
+   "type": "enclosure",
+   "value_um": 0.085,
+   "description": "min. m2 enclosure of via of 2 opposite edges : 0.085um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m2.6",
+   "layer": "met2",
+   "type": "area",
+   "value_um": 0.0676,
+   "description": "min. m2 area : 0.0676um\u00b2",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m2.7",
+   "layer": "met2",
+   "type": "area",
+   "value_um": 0.14,
+   "description": "min. m2 holes area : 0.14um\u00b2",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m2.via",
+   "layer": "met2",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "m2 must enclose via",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "m2.x",
+   "layer": "met2",
+   "type": "other",
+   "value_um": null,
+   "description": "floating met2, must interact with via1 or via2",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m2_OFFGRID",
+   "layer": "m2_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on m2",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m2_angle",
+   "layer": "m2_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle m2",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m3.1",
+   "layer": "met3",
+   "type": "width",
+   "value_um": 0.3,
+   "description": "min. m3 width : 0.3um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m3.11",
+   "layer": "met3",
+   "type": "width",
+   "value_um": 4.0,
+   "description": "max. m3 width after slotting : 4.0um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "m3.2",
+   "layer": "met3",
+   "type": "space",
+   "value_um": 0.3,
+   "description": "min. m3 spacing : 0.3um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m3.3ab",
+   "layer": "met3",
+   "type": "space",
+   "value_um": 0.4,
+   "description": "min. 3um.m3 spacing m3 : 0.4um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "m3.3cd",
+   "layer": "met3",
+   "type": "space",
+   "value_um": 0.4,
+   "description": "min. 3um.m3 spacing m3 : 0.4um",
+   "deck": "sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m3.4",
+   "layer": "met3",
+   "type": "enclosure",
+   "value_um": 0.065,
+   "description": "min. m3 enclosure of via2 : 0.065um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m3.4_a",
+   "layer": "met3",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "via2 must be enclosed by met3",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m3.5",
+   "layer": "met3",
+   "type": "enclosure",
+   "value_um": 0.085,
+   "description": "min. m3 enclosure of via2 of 2 opposite edges : 0.085um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "m3.6",
+   "layer": "met3",
+   "type": "area",
+   "value_um": 0.24,
+   "description": "min. m3 area : 0.24um\u00b2",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m3.7",
+   "layer": "met3",
+   "type": "area",
+   "value_um": 0.2,
+   "description": "min. m3 holes area : 0.2um\u00b2",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m3.via2",
+   "layer": "met3",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "m3 must enclose via2",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "m3.x",
+   "layer": "met3",
+   "type": "other",
+   "value_um": null,
+   "description": "floating met3, must interact with via2 or via3",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m3_OFFGRID",
+   "layer": "m3_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on m3",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m3_angle",
+   "layer": "m3_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle m3",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m4.1",
+   "layer": "met4",
+   "type": "width",
+   "value_um": 0.3,
+   "description": "min. m4 width : 0.3um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m4.11",
+   "layer": "met4",
+   "type": "width",
+   "value_um": 10.0,
+   "description": "max. m4 width after slotting : 10.0um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "m4.15",
+   "layer": "met4",
+   "type": "enclosure",
+   "value_um": 0.06,
+   "description": "min. m4 enclosure of via3 : 0.06um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "m4.2",
+   "layer": "met4",
+   "type": "space",
+   "value_um": 0.3,
+   "description": "min. m4 spacing : 0.3um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m4.3",
+   "layer": "met4",
+   "type": "enclosure",
+   "value_um": 0.065,
+   "description": "min. m4 enclosure of via3 : 0.065um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m4.3_a",
+   "layer": "met4",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "via3 must be enclosed by met4",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m4.4",
+   "layer": "met4",
+   "type": "area",
+   "value_um": 0.24,
+   "description": "min. m4 area : 0.24um\u00b2",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "m4.4a",
+   "layer": "met4",
+   "type": "area",
+   "value_um": 0.24,
+   "description": "min. m4 area : 0.240um\u00b2",
+   "deck": "sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m4.5",
+   "layer": "met4",
+   "type": "enclosure",
+   "value_um": 0.085,
+   "description": "min. m4 enclosure of via3 of 2 opposite edges : 0.085um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "m4.5ab",
+   "layer": "met4",
+   "type": "space",
+   "value_um": 0.4,
+   "description": "min. 3um.m4 spacing m4 : 0.4um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m4.7",
+   "layer": "met4",
+   "type": "area",
+   "value_um": 0.2,
+   "description": "min. m4 holes area : 0.2um\u00b2",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m4.via3",
+   "layer": "met4",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "m4 must enclose via3",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "m4.x",
+   "layer": "met4",
+   "type": "other",
+   "value_um": null,
+   "description": "floating met3, must interact with via3 or via4",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m4_OFFGRID",
+   "layer": "m4_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on m4",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m4_angle",
+   "layer": "m4_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle m4",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m5.1",
+   "layer": "met5",
+   "type": "width",
+   "value_um": 1.6,
+   "description": "min. m5 width : 1.6um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m5.2",
+   "layer": "met5",
+   "type": "space",
+   "value_um": 1.6,
+   "description": "min. m5 spacing : 1.6um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m5.3",
+   "layer": "met5",
+   "type": "enclosure",
+   "value_um": 0.31,
+   "description": "min. m5 enclosure of via4 : 0.31um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m5.3_a",
+   "layer": "met5",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "via must be enclosed by m5",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m5.4",
+   "layer": "met5",
+   "type": "area",
+   "value_um": 4.0,
+   "description": "min. m5 area : 4.0um\u00b2",
+   "deck": "sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "m5.7",
+   "layer": "met5",
+   "type": "area",
+   "value_um": 0.14,
+   "description": "min. m5 holes area : 0.14um\u00b2",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m5.via4",
+   "layer": "met5",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "m5 must enclose via4",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "m5.x",
+   "layer": "met5",
+   "type": "other",
+   "value_um": null,
+   "description": "floating met5, must interact with via4",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m5_OFFGRID",
+   "layer": "m5_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on m5",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "m5_angle",
+   "layer": "m5_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle m5",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "mf.1",
+   "layer": "mf",
+   "type": "width",
+   "value_um": 0.8,
+   "description": "minimum/maximum width of fuse : 0.8um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "mf.2",
+   "layer": "mf",
+   "type": "width",
+   "value_um": 7.2,
+   "description": "minimum/maximum length of fuse : 7.2um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "mf.3",
+   "layer": "mf",
+   "type": "space",
+   "value_um": 2.76,
+   "description": "min. fuse center spacing : 2.76um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "mf_OFFGRID",
+   "layer": "mf_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on mf",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "mf_angle",
+   "layer": "mf_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 90 degree angle mf",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "moduleCut.1",
+   "layer": "moduleCut",
+   "type": "other",
+   "value_um": null,
+   "description": "moduleCut layer is for SkyWater use only",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "n/psdm.1",
+   "layer": "n/psdm",
+   "type": "space",
+   "value_um": 0.38,
+   "description": "min. psdm spacing, should be mnually merge if less : 0.38um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "n/psdm.10a",
+   "layer": "n/psdm",
+   "type": "area",
+   "value_um": 0.265,
+   "description": "min. nsdm area : 0.265um\u00b2",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "n/psdm.10b",
+   "layer": "n/psdm",
+   "type": "area",
+   "value_um": 0.265,
+   "description": "min. psdm area : 0.265um\u00b2",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "n/psdm.5a",
+   "layer": "n/psdm",
+   "type": "enclosure",
+   "value_um": 0.125,
+   "description": "min. n/psdm enclosure diff except butting edge : 0.125um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "n/psdm.5b",
+   "layer": "n/psdm",
+   "type": "enclosure",
+   "value_um": 0.125,
+   "description": "min. n/psdm enclosure tap except butting edge : 0.125um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "n/psdm.6",
+   "layer": "n/psdm",
+   "type": "enclosure",
+   "value_um": 0.0,
+   "description": "min. n/psdm enclosure of butting edge : 0.0um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "n/psdm.7",
+   "layer": "n/psdm",
+   "type": "space",
+   "value_um": 0.13,
+   "description": "min. nsdm diff spacing to psdm diff except butting edge : 0.13um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "n/psdm.8",
+   "layer": "n/psdm",
+   "type": "other",
+   "value_um": null,
+   "description": "tap should be the same type of well/substrate underneath",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "ncm.1",
+   "layer": "ncm",
+   "type": "width",
+   "value_um": 0.38,
+   "description": "min. ncm width : 0.38um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "ncm.2",
+   "layer": "ncm",
+   "type": "space",
+   "value_um": 0.38,
+   "description": "min. ncm spacing manual merge if smaller : 0.38um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "ncm.2a",
+   "layer": "ncm",
+   "type": "space",
+   "value_um": 0.38,
+   "description": "min. ncm spacing : 0.38um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "ncm.3",
+   "layer": "ncm",
+   "type": "enclosure",
+   "value_um": 0.18,
+   "description": "min. ncm enclosure of p+diff : 0.18um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "ncm.5",
+   "layer": "ncm",
+   "type": "space",
+   "value_um": 0.23,
+   "description": "min. ncm spacing lvtn diff : 0.23um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "ncm.6",
+   "layer": "ncm",
+   "type": "space",
+   "value_um": 0.2,
+   "description": "min. ncm spacing nfet : 0.2um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "ncm.7",
+   "layer": "ncm",
+   "type": "area",
+   "value_um": 0.265,
+   "description": "min. ncm area : 0.265um\u00b2",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "ncm.x.3",
+   "layer": "ncm",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "ncm must not overlap n+diff",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "ncm_OFFGRID",
+   "layer": "ncm_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on ncm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "ncm_angle",
+   "layer": "ncm_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle ncm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "npc.1",
+   "layer": "npc",
+   "type": "width",
+   "value_um": 0.27,
+   "description": "min. npc width : 0.27um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "meaning": "min npc width (needed around poly contacts)",
+   "key": true
+  },
+  {
+   "rule_id": "npc.2",
+   "layer": "npc",
+   "type": "space",
+   "value_um": 0.27,
+   "description": "min. npc spacing, should be mnually merge if less : 0.27um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "npc.4",
+   "layer": "npc",
+   "type": "space",
+   "value_um": 0.09,
+   "description": "min. npc spacing to gate : 0.09um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "npc_OFFGRID",
+   "layer": "npc_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on npc",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "npc_angle",
+   "layer": "npc_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle npc",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsdm.1",
+   "layer": "nsdm",
+   "type": "width",
+   "value_um": 0.38,
+   "description": "min. nsdm width : 0.38um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsdm.2",
+   "layer": "nsdm",
+   "type": "width",
+   "value_um": 0.38,
+   "description": "min. nsdm width in periphery : 0.38um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsdm.3",
+   "layer": "nsdm",
+   "type": "area",
+   "value_um": 0.38,
+   "description": "min. diff width across areaid:ce : 0.38um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsdm.4",
+   "layer": "nsdm",
+   "type": "space",
+   "value_um": 0.38,
+   "description": "min. spacing across areaid:ce : 0.38um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsdm.5",
+   "layer": "nsdm",
+   "type": "area",
+   "value_um": 0.29,
+   "description": "min. nsdm width in areaid:ce : 0.29um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsdm.6",
+   "layer": "nsdm",
+   "type": "space",
+   "value_um": 0.29,
+   "description": "min. nsdm spacing in areaid:ce : 0.29um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsdm.6a",
+   "layer": "nsdm",
+   "type": "space",
+   "value_um": 0.38,
+   "description": "min. nsdm spacing on parallel edges in areaid:ce : 0.38um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsdm_OFFGRID",
+   "layer": "nsdm_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on nsdm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsdm_angle",
+   "layer": "nsdm_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle nsdm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsdm_psdm_overlap",
+   "layer": "nsdm_psdm_overlap",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "nsdm overlaps psdm over active",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsm.1",
+   "layer": "nsm",
+   "type": "width",
+   "value_um": 3.0,
+   "description": "min. nsm width : 3.0um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsm.2",
+   "layer": "nsm",
+   "type": "space",
+   "value_um": 4.0,
+   "description": "min. nsm spacing : 4.0um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsm.3",
+   "layer": "nsm",
+   "type": "space",
+   "value_um": 1.0,
+   "description": "min. nsm spacing to cfom : 1.0um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "nsm.4",
+   "layer": "nsm",
+   "type": "enclosure",
+   "value_um": 3.0,
+   "description": "min. nsm enclosure of cfom : 3.0um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "nsm_OFFGRID",
+   "layer": "nsm_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on nsm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nsm_angle",
+   "layer": "nsm_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle nsm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nwell.1",
+   "layer": "nwell",
+   "type": "width",
+   "value_um": 0.84,
+   "description": "min. nwell width : 0.84um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "meaning": "min nwell width",
+   "key": true
+  },
+  {
+   "rule_id": "nwell.2a",
+   "layer": "nwell",
+   "type": "space",
+   "value_um": 1.27,
+   "description": "min. nwell spacing (merged if less) : 1.27um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "meaning": "min nwell spacing (merge if closer)",
+   "key": true
+  },
+  {
+   "rule_id": "nwell.4",
+   "layer": "nwell",
+   "type": "other",
+   "value_um": null,
+   "description": "all nwell exempt inside uhvi must contain a n+tap",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "nwell.5",
+   "layer": "nwell",
+   "type": "enclosure",
+   "value_um": 0.4,
+   "description": "min. nwell enclosing dnwell exempt unside uhvi : 0.4um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "nwell.6",
+   "layer": "nwell",
+   "type": "enclosure",
+   "value_um": 1.03,
+   "description": "min. dnwell enclosing nwell exempt unside uhvi : 1.03um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nwell.7",
+   "layer": "nwell",
+   "type": "space",
+   "value_um": 4.5,
+   "description": "min. dnwell separation nwell : 4.5um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "nwell.9",
+   "layer": "nwell",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "HVnwell must be enclosed by hv marker",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nwell_OFFGRID",
+   "layer": "nwell_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on nwell",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "nwell_angle",
+   "layer": "nwell_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle nwell",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "pad.2",
+   "layer": "pad",
+   "type": "space",
+   "value_um": 1.27,
+   "description": "min. pad spacing : 1.27um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "pad_OFFGRID",
+   "layer": "pad_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on pad",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "pad_angle",
+   "layer": "pad_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle pad",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "photo.10",
+   "layer": "photo",
+   "type": "width",
+   "value_um": 0.41,
+   "description": "minimum/maximum width of tap inside photodiode : 0.41um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "photo.2",
+   "layer": "photo",
+   "type": "width",
+   "value_um": 3.0,
+   "description": "minimum/maximum width of photodiode : 3.0um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "photo.3",
+   "layer": "photo",
+   "type": "space",
+   "value_um": 5.0,
+   "description": "mini. photodiode spacing : 5.0um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "photo.4",
+   "layer": "photo",
+   "type": "space",
+   "value_um": 5.3,
+   "description": "mini. photodiode spacing to dnwell : 5.3um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "photo.5.6",
+   "layer": "photo",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "photodiode edges must coincide areaid.po and enclosed by dnwell",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "photo.7",
+   "layer": "photo",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "photodiode must be enclosed by p+tap ring",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "photo.8",
+   "layer": "photo",
+   "type": "width",
+   "value_um": 0.84,
+   "description": "minimum/maximum width of nwell inside photodiode : 0.84um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "photo.9",
+   "layer": "photo",
+   "type": "enclosure",
+   "value_um": 1.08,
+   "description": "minimum/maximum enclosure of nwell by photodiode : 1.08um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "poly.10",
+   "layer": "poly",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "poly must not overlap diff corner",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "poly.11",
+   "layer": "poly",
+   "type": "other",
+   "value_um": null,
+   "description": "non 90 degree angle gate",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "poly.12",
+   "layer": "poly",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "poly must not overlap tap",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "poly.15",
+   "layer": "poly",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "poly must not overlap diff resistor",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "poly.1a",
+   "layer": "poly",
+   "type": "width",
+   "value_um": 0.15,
+   "description": "min. poly width : 0.15um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "meaning": "min poly width (min gate length)",
+   "key": true
+  },
+  {
+   "rule_id": "poly.1b",
+   "layer": "poly",
+   "type": "other",
+   "value_um": 0.35,
+   "description": "0.35um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "poly.2",
+   "layer": "poly",
+   "type": "space",
+   "value_um": 0.21,
+   "description": "min. poly spacing : 0.21um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "meaning": "min poly spacing",
+   "key": true
+  },
+  {
+   "rule_id": "poly.3",
+   "layer": "poly",
+   "type": "width",
+   "value_um": 0.33,
+   "description": "min. poly resistor width : 0.33um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "poly.4",
+   "layer": "poly",
+   "type": "space",
+   "value_um": 0.075,
+   "description": "min. poly on field spacing to diff : 0.075um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min poly (on field) spacing to diff",
+   "key": true
+  },
+  {
+   "rule_id": "poly.5",
+   "layer": "poly",
+   "type": "space",
+   "value_um": 0.055,
+   "description": "min. poly on field spacing to tap : 0.055um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "poly.6",
+   "layer": "poly",
+   "type": "space",
+   "value_um": 0.3,
+   "description": "min. gate spacing to tap : 0.3um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min gate spacing to tap",
+   "key": true
+  },
+  {
+   "rule_id": "poly.7",
+   "layer": "poly",
+   "type": "width",
+   "value_um": 0.25,
+   "description": "min. source/drain length : 0.25um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min diff extension past gate (source/drain length)",
+   "key": true
+  },
+  {
+   "rule_id": "poly.8",
+   "layer": "poly",
+   "type": "extension",
+   "value_um": 0.13,
+   "description": "min. poly extention gate (endcap) : 0.13um",
+   "deck": "sky130A.lydrc",
+   "meaning": "min poly extension past gate (endcap)",
+   "key": true
+  },
+  {
+   "rule_id": "poly.9",
+   "layer": "poly",
+   "type": "space",
+   "value_um": 0.48,
+   "description": "min. poly resistor space to poly or diff/tap : 0.48um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "poly_OFFGRID",
+   "layer": "poly_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on poly",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "poly_angle",
+   "layer": "poly_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 90 degree angle poly",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "psdm.1",
+   "layer": "psdm",
+   "type": "width",
+   "value_um": 0.38,
+   "description": "min. psdm width : 0.38um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "psdm.2",
+   "layer": "psdm",
+   "type": "width",
+   "value_um": 0.38,
+   "description": "min. psdm width in periphery : 0.38um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "psdm.3",
+   "layer": "psdm",
+   "type": "area",
+   "value_um": 0.38,
+   "description": "min. diff width across areaid:ce : 0.38um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "psdm.4",
+   "layer": "psdm",
+   "type": "space",
+   "value_um": 0.38,
+   "description": "min. spacing across areaid:ce : 0.38um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "psdm.5",
+   "layer": "psdm",
+   "type": "area",
+   "value_um": 0.29,
+   "description": "min. psdm width in areaid:ce : 0.29um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "psdm.6",
+   "layer": "psdm",
+   "type": "space",
+   "value_um": 0.29,
+   "description": "min. psdm spacing in areaid:ce : 0.29um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "psdm.6a",
+   "layer": "psdm",
+   "type": "space",
+   "value_um": 0.38,
+   "description": "min. psdm spacing on parallel edges in areaid:ce : 0.38um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "psdm_OFFGRID",
+   "layer": "psdm_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on psdm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "psdm_angle",
+   "layer": "psdm_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle psdm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "pwbm",
+   "layer": "pwbm",
+   "type": "other",
+   "value_um": null,
+   "description": "pwbm must be inside uhvi",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "pwbm.4",
+   "layer": "pwbm",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "dnwell inside uhvi must be enclosed by pwbm",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "pwbm_OFFGRID",
+   "layer": "pwbm_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on pwbm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "pwbm_angle",
+   "layer": "pwbm_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle pwbm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "pwde.1",
+   "layer": "pwde",
+   "type": "width",
+   "value_um": 0.84,
+   "description": "min. pwde width : 0.84um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "pwde.2",
+   "layer": "pwde",
+   "type": "space",
+   "value_um": 1.27,
+   "description": "min. pwde inside v20 spacing : 1.27um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "pwde_OFFGRID",
+   "layer": "pwde_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on pwde",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "pwde_angle",
+   "layer": "pwde_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle pwde",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "pwdem.3",
+   "layer": "pwdem",
+   "type": "other",
+   "value_um": null,
+   "description": "pwde must be inside pwbm",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "pwdem.4",
+   "layer": "pwdem",
+   "type": "other",
+   "value_um": null,
+   "description": "pwde must be inside uhvi",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "pwdem.5",
+   "layer": "pwdem",
+   "type": "other",
+   "value_um": null,
+   "description": "pwde must be inside dnwell",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "pwell_rs_OFFGRID",
+   "layer": "pwell_rs_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on pwell_rs",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "pwell_rs_angle",
+   "layer": "pwell_rs_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle pwell_rs",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "pwres.2",
+   "layer": "pwres",
+   "type": "width",
+   "value_um": 2.65,
+   "description": "max. pwell resistor width : 2.65um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "pwres.3",
+   "layer": "pwres",
+   "type": "width",
+   "value_um": 26.5,
+   "description": "min. pwell resistor length : 26.5um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "pwres.4",
+   "layer": "pwres",
+   "type": "width",
+   "value_um": 265.0,
+   "description": "max. pwell resistor length : 265um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "pwres.5",
+   "layer": "pwres",
+   "type": "space",
+   "value_um": 0.22,
+   "description": "max. pwell resistor tap spacing to nwell : 0.22um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "pwres.6",
+   "layer": "pwres",
+   "type": "width",
+   "value_um": 0.53,
+   "description": "max. width of tap inside pwell resistor : 0.53um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "pwres.8",
+   "layer": "pwres",
+   "type": "other",
+   "value_um": null,
+   "description": "poly not allowed inside pwell resistor",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "rdl.1",
+   "layer": "rdl",
+   "type": "width",
+   "value_um": 10.0,
+   "description": "min. rdl width : 10um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "rdl.2",
+   "layer": "rdl",
+   "type": "space",
+   "value_um": 10.0,
+   "description": "min. rdl spacing : 10um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "rfdiode.1",
+   "layer": "rfdiode",
+   "type": "area",
+   "value_um": null,
+   "description": "non 90 degree angle areaid.re",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "rfdiode.2",
+   "layer": "rfdiode",
+   "type": "area",
+   "value_um": null,
+   "description": "areaid.re must coincide rf nwell diode",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "rpm.10",
+   "layer": "rpm",
+   "type": "space",
+   "value_um": null,
+   "description": "min. rpm spacing pwbm: na",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "rpm.1a",
+   "layer": "rpm",
+   "type": "width",
+   "value_um": 1.27,
+   "description": "min. rpm width : 1.27um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "rpm.2",
+   "layer": "rpm",
+   "type": "space",
+   "value_um": 0.84,
+   "description": "min. rpm spacing : 0.84um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "rpm.3",
+   "layer": "rpm",
+   "type": "enclosure",
+   "value_um": 0.2,
+   "description": "min. rpm enclosure of poly resistor : 0.2um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "rpm.4",
+   "layer": "rpm",
+   "type": "enclosure",
+   "value_um": 0.11,
+   "description": "min. psdm enclosure of poly resistor : 0.11um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "rpm.5",
+   "layer": "rpm",
+   "type": "enclosure",
+   "value_um": 0.095,
+   "description": "min. npc enclosure of poly resistor : 0.095um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "rpm.6",
+   "layer": "rpm",
+   "type": "space",
+   "value_um": 0.2,
+   "description": "min. rpm spacing nsdm: 0.2um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "rpm.7",
+   "layer": "rpm",
+   "type": "space",
+   "value_um": 0.2,
+   "description": "min. rpm spacing poly: 0.2um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "rpm.8",
+   "layer": "rpm",
+   "type": "other",
+   "value_um": null,
+   "description": "poly must not straddle rpm",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "rpm.9",
+   "layer": "rpm",
+   "type": "space",
+   "value_um": 0.185,
+   "description": "min. poly resistor spacing hvntm: 0.185um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "rpm_OFFGRID",
+   "layer": "rpm_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on rpm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "rpm_angle",
+   "layer": "rpm_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle rpm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "tap and diff",
+   "layer": "tap and diff",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "tap and diff must not overlap",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "tap_OFFGRID",
+   "layer": "tap_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on tap",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "tap_angle",
+   "layer": "tap_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle tap",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "thkox.1",
+   "layer": "thkox",
+   "type": "width",
+   "value_um": 0.6,
+   "description": "min. thkox width inside periphery : 0.6um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "thkox.2",
+   "layer": "thkox",
+   "type": "space",
+   "value_um": 0.7,
+   "description": "min. thkox spacing inside periphery : 0.7um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "tunm.1",
+   "layer": "tunm",
+   "type": "width",
+   "value_um": 0.41,
+   "description": "min. tunm width : 0.41um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "tunm.2",
+   "layer": "tunm",
+   "type": "space",
+   "value_um": 0.5,
+   "description": "min. tunm spacing : 0.5um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "tunm.3",
+   "layer": "tunm",
+   "type": "other",
+   "value_um": 0.095,
+   "description": "min. tunm beyond gate : 0.095um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "tunm.4",
+   "layer": "tunm",
+   "type": "space",
+   "value_um": 0.095,
+   "description": "min. tunm spacing to gate outside tunm: 0.095um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "tunm.5",
+   "layer": "tunm",
+   "type": "other",
+   "value_um": null,
+   "description": "gate must not straddle tunm",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "tunm.6a",
+   "layer": "tunm",
+   "type": "other",
+   "value_um": null,
+   "description": "tunm not allowed outside dnwell",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "tunm.7",
+   "layer": "tunm",
+   "type": "area",
+   "value_um": 0.672,
+   "description": "min. tunm area : 0.672um\u00b2",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "tunm_OFFGRID",
+   "layer": "tunm_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on tunm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "tunm_angle",
+   "layer": "tunm_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle tunm",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "uhvi.1",
+   "layer": "uhvi",
+   "type": "other",
+   "value_um": null,
+   "description": "tap must not straddle uhvi",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "uhvi.2",
+   "layer": "uhvi",
+   "type": "other",
+   "value_um": null,
+   "description": "poly must not straddle uhvi",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "uhvi.3",
+   "layer": "uhvi",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "uhvi must not enclose pwbm",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "uhvi.4",
+   "layer": "uhvi",
+   "type": "other",
+   "value_um": null,
+   "description": "dnwell must not straddle uhvi",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "uhvi.5",
+   "layer": "uhvi",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "uhvi must not enclose areaid.en20",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "uhvi.6",
+   "layer": "uhvi",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "uhvi must not enclose dnwell",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "uhvi.7",
+   "layer": "uhvi",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "uhvi must not enclose natfet",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "uhvi_OFFGRID",
+   "layer": "uhvi_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on uhvi",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "uhvi_angle",
+   "layer": "uhvi_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle uhvi",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "urpm.1a",
+   "layer": "urpm",
+   "type": "width",
+   "value_um": 1.27,
+   "description": "min. rpm width : 1.27um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "urpm.2",
+   "layer": "urpm",
+   "type": "space",
+   "value_um": 0.84,
+   "description": "min. rpm spacing : 0.84um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "varac.1",
+   "layer": "varac",
+   "type": "other",
+   "value_um": 0.18,
+   "description": "0.18um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "varac.2",
+   "layer": "varac",
+   "type": "other",
+   "value_um": 1.0,
+   "description": "1.0um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "varac.3",
+   "layer": "varac",
+   "type": "other",
+   "value_um": 0.18,
+   "description": "0.18um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "varac.4",
+   "layer": "varac",
+   "type": "other",
+   "value_um": 0.25,
+   "description": "0.25um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "varac.5",
+   "layer": "varac",
+   "type": "other",
+   "value_um": 0.15,
+   "description": "0.15um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "varac.6",
+   "layer": "varac",
+   "type": "other",
+   "value_um": 0.27,
+   "description": "0.27um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "varac.7",
+   "layer": "varac",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "varac.7:  nwell overlapping varac channel must not overlap p+diff",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vhvi.1",
+   "layer": "vhvi",
+   "type": "width",
+   "value_um": 0.02,
+   "description": "min. vhvi width : 0.02um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vhvi.2",
+   "layer": "vhvi",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "vhvi must not overlap areaid.ce",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vhvi.3",
+   "layer": "vhvi",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "vhvi must not overlap hvi",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vhvi.5",
+   "layer": "vhvi",
+   "type": "other",
+   "value_um": null,
+   "description": "vhvi must not straddle tap",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vhvi.7",
+   "layer": "vhvi",
+   "type": "other",
+   "value_um": null,
+   "description": "vhvi must not straddle poly",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vhvi_OFFGRID",
+   "layer": "vhvi_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on vhvi",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "vhvi_angle",
+   "layer": "vhvi_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle vhvi",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via.11",
+   "layer": "via",
+   "type": "width",
+   "value_um": 0.18,
+   "description": "minimum/maximum width of via : 0.18um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via.12",
+   "layer": "via",
+   "type": "space",
+   "value_um": 0.13,
+   "description": "min. via spacing : 0.13um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via.1a",
+   "layer": "via",
+   "type": "width",
+   "value_um": 0.15,
+   "description": "minimum/maximum width of via : 0.15um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via.1a_a",
+   "layer": "via",
+   "type": "width",
+   "value_um": 0.15,
+   "description": "min. width of via outside of moduleCut : 0.15um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via.1a_b",
+   "layer": "via",
+   "type": "width",
+   "value_um": 0.15,
+   "description": "maximum length of via : 0.15um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via.1b",
+   "layer": "via",
+   "type": "area",
+   "value_um": 0.28,
+   "description": "minimum/maximum width of via in areaid.mt: 0.15um or 0.23um or 0.28um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via.2",
+   "layer": "via",
+   "type": "space",
+   "value_um": 0.17,
+   "description": "min. via spacing : 0.17um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via.3",
+   "layer": "via",
+   "type": "width",
+   "value_um": 0.2,
+   "description": "min. width of ring-shaped via : 0.2um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via.3_a",
+   "layer": "via",
+   "type": "width",
+   "value_um": 0.205,
+   "description": "max. width of ring-shaped via : 0.205um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via.3_b",
+   "layer": "via",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "via.3_b: ring-shaped via must be enclosed by areaid_sl",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via.4a",
+   "layer": "via",
+   "type": "enclosure",
+   "value_um": 0.055,
+   "description": "min. m1 enclosure of 0.15um via : 0.055um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via.4a_a",
+   "layer": "via",
+   "type": "enclosure",
+   "value_um": 0.15,
+   "description": "0.15um via must be enclosed by met1",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via.4b",
+   "layer": "via",
+   "type": "enclosure",
+   "value_um": 0.03,
+   "description": "min. m1 enclosure of 0.23um via : 0.03um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via.4c.5c",
+   "layer": "via",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "m1 must enclose all via",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via.5a",
+   "layer": "via",
+   "type": "enclosure",
+   "value_um": 0.085,
+   "description": "min. m1 enclosure of 0.15um via of 2 adjacent edges : 0.085um",
+   "deck": "sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via1.14",
+   "layer": "via1",
+   "type": "enclosure",
+   "value_um": 0.04,
+   "description": "min. m1 enclosure of 0.04um via of 2 opposite edges : 0.04um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via1.5a",
+   "layer": "via1",
+   "type": "enclosure",
+   "value_um": 0.085,
+   "description": "min. m1 enclosure of 0.15um via of 2 opposite edges : 0.085um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via1.5b",
+   "layer": "via1",
+   "type": "enclosure",
+   "value_um": 0.06,
+   "description": "min. m1 enclosure of 0.23um via of 2 opposite edges : 0.06um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via2",
+   "layer": "via2",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "m2 must enclose all via2",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via2.11",
+   "layer": "via2",
+   "type": "width",
+   "value_um": 0.21,
+   "description": "minimum/maximum width of via2 : 0.21um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via2.12",
+   "layer": "via2",
+   "type": "space",
+   "value_um": 0.18,
+   "description": "min. via2 spacing : 0.18um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via2.14",
+   "layer": "via2",
+   "type": "enclosure",
+   "value_um": 0.035,
+   "description": "min. m2 enclosure of via2 : 0.035um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via2.1a",
+   "layer": "via2",
+   "type": "width",
+   "value_um": 0.2,
+   "description": "minimum/maximum width of via2 : 0.2um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via2.1a_a",
+   "layer": "via2",
+   "type": "width",
+   "value_um": 0.2,
+   "description": "min. width of via2 outside of moduleCut : 0.2um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via2.1a_b",
+   "layer": "via2",
+   "type": "width",
+   "value_um": 0.2,
+   "description": "maximum length of via2 : 0.2um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via2.1b",
+   "layer": "via2",
+   "type": "area",
+   "value_um": 1.5,
+   "description": "minimum/maximum width of via2 in areaid.mt: 0.2um or 1.2um or 1.5um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via2.2",
+   "layer": "via2",
+   "type": "space",
+   "value_um": 0.2,
+   "description": "min. via2 spacing : 0.2um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via2.3",
+   "layer": "via2",
+   "type": "width",
+   "value_um": 0.2,
+   "description": "min. width of ring-shaped via2 : 0.2um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via2.3_a",
+   "layer": "via2",
+   "type": "width",
+   "value_um": 0.205,
+   "description": "max. width of ring-shaped via2 : 0.205um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via2.3_b",
+   "layer": "via2",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "via2.3_b: ring-shaped via2 must be enclosed by areaid_sl",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via2.4",
+   "layer": "via2",
+   "type": "enclosure",
+   "value_um": 0.04,
+   "description": "min. m2 enclosure of via2 : 0.04um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via2.4_a",
+   "layer": "via2",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "via must be enclosed by met2",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via2.4a",
+   "layer": "via2",
+   "type": "enclosure",
+   "value_um": 0.14,
+   "description": "min. m2 enclosure of 1.5um via2 : 0.14um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via2.5",
+   "layer": "via2",
+   "type": "enclosure",
+   "value_um": 0.085,
+   "description": "min. m2 enclosure of via2 of 2 opposite edges : 0.085um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via2_OFFGRID",
+   "layer": "via2_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on via2",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via2_angle",
+   "layer": "via2_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 90 degree angle via2",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via3",
+   "layer": "via3",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "m3 must enclose all via3",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via3.1",
+   "layer": "via3",
+   "type": "other",
+   "value_um": null,
+   "description": "via3 outside of moduleCut should be rectangular",
+   "deck": "sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via3.11",
+   "layer": "via3",
+   "type": "width",
+   "value_um": 0.21,
+   "description": "minimum/maximum width of via3 : 0.21um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via3.12",
+   "layer": "via3",
+   "type": "space",
+   "value_um": 0.18,
+   "description": "min. via3 spacing : 0.18um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via3.13",
+   "layer": "via3",
+   "type": "enclosure",
+   "value_um": 0.055,
+   "description": "min. m3 enclosure of via3 : 0.055um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via3.1_a",
+   "layer": "via3",
+   "type": "width",
+   "value_um": 0.2,
+   "description": "min. width of via3 outside of moduleCut : 0.2um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via3.1_b",
+   "layer": "via3",
+   "type": "width",
+   "value_um": 0.2,
+   "description": "maximum length of via3 : 0.2um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via3.1a",
+   "layer": "via3",
+   "type": "area",
+   "value_um": 0.8,
+   "description": "minimum/maximum width of via3 in areaid.mt: 0.2um or 0.8um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via3.2",
+   "layer": "via3",
+   "type": "space",
+   "value_um": 0.2,
+   "description": "min. via3 spacing : 0.2um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via3.4",
+   "layer": "via3",
+   "type": "enclosure",
+   "value_um": 0.06,
+   "description": "min. m3 enclosure of via3 : 0.06um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via3.4_a",
+   "layer": "via3",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "non-ring via3 must be enclosed by met3",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via3.5",
+   "layer": "via3",
+   "type": "enclosure",
+   "value_um": 0.09,
+   "description": "min. m2 enclosure of via3 of 2 opposite edges : 0.09um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via3_OFFGRID",
+   "layer": "via3_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on via3",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via3_angle",
+   "layer": "via3_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 90 degree angle via3",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via4",
+   "layer": "via4",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "m4 must enclose all via4",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via4.1",
+   "layer": "via4",
+   "type": "other",
+   "value_um": null,
+   "description": "via4 outside of moduleCut should be rectangular",
+   "deck": "sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via4.1_a",
+   "layer": "via4",
+   "type": "width",
+   "value_um": 0.8,
+   "description": "min. width of via4 outside of moduleCut : 0.8um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via4.1_b",
+   "layer": "via4",
+   "type": "width",
+   "value_um": 0.8,
+   "description": "maximum length of via4 : 0.8um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via4.1a",
+   "layer": "via4",
+   "type": "width",
+   "value_um": 0.8,
+   "description": "minimum/maximum width of via4 : 0.8um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "via4.2",
+   "layer": "via4",
+   "type": "space",
+   "value_um": 0.8,
+   "description": "min. via4 spacing : 0.8um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via4.3",
+   "layer": "via4",
+   "type": "width",
+   "value_um": 0.8,
+   "description": "min. width of ring-shaped via4 : 0.8um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via4.3_a",
+   "layer": "via4",
+   "type": "width",
+   "value_um": 0.805,
+   "description": "max. width of ring-shaped via4 : 0.805um",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via4.3_b",
+   "layer": "via4",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "via4.3_b: ring-shaped via4 must be enclosed by areaid_sl",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via4.4",
+   "layer": "via4",
+   "type": "enclosure",
+   "value_um": 0.19,
+   "description": "min. m4 enclosure of via4 : 0.19um",
+   "deck": "sky130A.lydrc+sky130A_mr.drc",
+   "key": true
+  },
+  {
+   "rule_id": "via4.4_a",
+   "layer": "via4",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "m4 must enclose all via4",
+   "deck": "sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via4_OFFGRID",
+   "layer": "via4_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on via4",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via4_angle",
+   "layer": "via4_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 90 degree angle via4",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via_OFFGRID",
+   "layer": "via_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on via",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "via_angle",
+   "layer": "via_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 90 degree angle via",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "vpp.1",
+   "layer": "vpp",
+   "type": "width",
+   "value_um": 1.43,
+   "description": "min. vpp width : 1.43um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vpp.13",
+   "layer": "vpp",
+   "type": "space",
+   "value_um": null,
+   "description": "m1 spacing to m1inside vpp : 0.16",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vpp.3",
+   "layer": "vpp",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "vpp must not overlapp poly or diff or tap",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vpp.4",
+   "layer": "vpp",
+   "type": "other",
+   "value_um": null,
+   "description": "vpp must not straddle dnwell",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vpp.5",
+   "layer": "vpp",
+   "type": "space",
+   "value_um": 1.5,
+   "description": "min. vpp spacing to poly or li or m1 or m2 : 1.5um",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vpp.5a",
+   "layer": "vpp",
+   "type": "density",
+   "value_um": null,
+   "description": "max. m3 density in vpp : 0.25",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vpp.5b",
+   "layer": "vpp",
+   "type": "density",
+   "value_um": null,
+   "description": "max. m4 density in vpp : 0.3",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vpp.5c",
+   "layer": "vpp",
+   "type": "density",
+   "value_um": null,
+   "description": "max. m5 density in vpp : 0.4",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vpp.8",
+   "layer": "vpp",
+   "type": "enclosure",
+   "value_um": null,
+   "description": "nwell enclosure of vpp : 1.5",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vpp.9",
+   "layer": "vpp",
+   "type": "space",
+   "value_um": null,
+   "description": "vpp spacing to nwell : 1.5",
+   "deck": "sky130A.lydrc"
+  },
+  {
+   "rule_id": "vpp_OFFGRID",
+   "layer": "vpp_OFFGRID",
+   "type": "grid",
+   "value_um": null,
+   "description": "OFFGRID vertex on vpp",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  },
+  {
+   "rule_id": "vpp_angle",
+   "layer": "vpp_angle",
+   "type": "other",
+   "value_um": null,
+   "description": "non 45 degree angle vpp",
+   "deck": "sky130A.lydrc+sky130A_mr.drc"
+  }
+ ],
+ "curation_check": []
+}

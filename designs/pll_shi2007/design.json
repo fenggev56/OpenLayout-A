@@ -1,0 +1,5578 @@
+{
+ "name": "pll_shi2007",
+ "level": "pll",
+ "category": "shi2007",
+ "title": "PLL shi2007 (base)",
+ "description": "Top level: 350 MHz clock-multiplier CP PLL (fref 50 MHz, N = 7) for an LVDS serializer: dynamic PFD, OPA-matched CP with charge removal, 2nd-order LF, V-to-I + replica-biased 3-stage differential CCO + level shifter, TSPC /7.",
+ "sizing": "",
+ "requirement": {
+  "text": "Sizing variant base of shi2007: same topology, device names and layout rules as the base design (0 leaf devices resized; per-group sizes on each sheet). Base labels: paper_designs/shi2007/layout/. SKY130A, 1.8 V devices only. One gate orientation per cell (poly vertical); matched devices in equal fingers of <= 8 um, one unit W per matched group. Six supply groups (pfd, bias, cp, vco, buf, div; GROUPS in designs/shi2007.py). Own VDD/VSS rail pair each, star-joined at the pads. The paper attributes its measured jitter mainly to supply / substrate noise (thermal noise alone gives far less), so rail separation, guard rings and substrate taps are the main layout lever here. The CCO swing is VDD - VREF (0.45 V): the replica loop references the swing to VDD, so VREF must be decoupled to VDD (not to VSS) and routed next to the vco VDD rail, otherwise VDD noise turns into swing / delay modulation. External pins: REF (50 MHz), NRESET (static), ICP (CP reference current input, diode M9), IB (bias current input), VREF (CCO swing reference), OUT (350 MHz clock), VLF (test). ICP, IB, VREF: ESD + shielded trace + decap at the block; VLF pin: low-leakage ESD, short stub, test only. Substrate / well taps every <= 15 um; dummies gate-tied off (NMOS to VSS, PMOS to VDD). ota_p input pairs have body = tail node NT: own n-well. Sensitive nets (VLF, NZ, VX, VP, NBIAS, PBIAS, G, S, R) on met2/met3 with VSS shields; OP/ON, the dbuf outputs and all clocks never adjacent to them. MIM caps placed last.",
+  "targets": {}
+ },
+ "pins": [
+  "VDD",
+  "VSS",
+  "REF",
+  "NRESET",
+  "ICP",
+  "IB",
+  "VREF",
+  "OUT",
+  "VLF"
+ ],
+ "netlist": ".subckt pll_shi2007 VDD VSS REF NRESET ICP IB VREF OUT VLF\nXIR1_MP REFB REF VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXIR1_MN REFB REF VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXIR2_MP REFI REFB VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXIR2_MN REFI REFB VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXPFD_MP1U PFD_N1U PFD_RSTD VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXPFD_MP2U PFD_XU REFI PFD_N1U VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXPFD_MN1U PFD_XU PFD_RSTD VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXPFD_MP3U PFD_YU PFD_XU VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXPFD_MN2U PFD_YU REFI PFD_N2U VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXPFD_MN3U PFD_N2U PFD_XU VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXPFD_MP4U PFD_YU NRESET VDD VDD sky130_fd_pr__pfet_01v8 W=0.5 L=0.15 m=1\nXPFD_MP5U UP PFD_YU VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXPFD_MN5U UP PFD_YU VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXPFD_MP1D PFD_N1D PFD_RSTD VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXPFD_MP2D PFD_XD DIV PFD_N1D VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXPFD_MN1D PFD_XD PFD_RSTD VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXPFD_MP3D PFD_YD PFD_XD VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXPFD_MN2D PFD_YD DIV PFD_N2D VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXPFD_MN3D PFD_N2D PFD_XD VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXPFD_MP4D PFD_YD NRESET VDD VDD sky130_fd_pr__pfet_01v8 W=0.5 L=0.15 m=1\nXPFD_MP5D DN PFD_YD VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXPFD_MN5D DN PFD_YD VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXPFD_MPRA PFD_NR PFD_YU VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXPFD_MPRB PFD_R1 PFD_YD PFD_NR VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXPFD_MNRA PFD_R1 PFD_YU VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXPFD_MNRB PFD_R1 PFD_YD VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXPFD_MPI1 PFD_R2 PFD_R1 VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXPFD_MNI1 PFD_R2 PFD_R1 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXPFD_MPI2 PFD_RSTD PFD_R2 VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXPFD_MNI2 PFD_RSTD PFD_R2 VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXBI_MB0 IB IB VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=1 m=1\nXBI_MB1 VBP IB VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=1 m=1\nXBI_MB2 VBP VBP VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=1 m=1\nXCP_IU1_MP CP_U1 UP VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXCP_IU1_MN CP_U1 UP VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXCP_IU2_MP CP_U2 CP_U1 VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXCP_IU2_MN CP_U2 CP_U1 VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXCP_IU3_MP CP_UPB CP_U2 VDD VDD sky130_fd_pr__pfet_01v8 W=4 L=0.15 m=1\nXCP_IU3_MN CP_UPB CP_U2 VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXCP_ID1_MP CP_D1 DN VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXCP_ID1_MN CP_D1 DN VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXCP_ID2_MP CP_DNS CP_D1 VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXCP_ID2_MN CP_DNS CP_D1 VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXCP_CORE_M9 ICP ICP CP_CORE_N9 VSS sky130_fd_pr__nfet_01v8 W=3 L=0.5 m=1\nXCP_CORE_M10 CP_CORE_N9 VDD VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXCP_CORE_M3 CP_CORE_N3 VSS VDD VDD sky130_fd_pr__pfet_01v8 W=3 L=0.15 m=1\nXCP_CORE_M1 CP_VX CP_VP CP_CORE_N3 VDD sky130_fd_pr__pfet_01v8 W=6 L=0.5 m=1\nXCP_CORE_M5 CP_VX ICP CP_CORE_N5 VSS sky130_fd_pr__nfet_01v8 W=3 L=0.5 m=1\nXCP_CORE_M7 CP_CORE_N5 VDD VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXCP_CORE_M4 CP_CORE_A CP_UPB VDD VDD sky130_fd_pr__pfet_01v8 W=3 L=0.15 m=1\nXCP_CORE_M2 VLF CP_VP CP_CORE_A VDD sky130_fd_pr__pfet_01v8 W=6 L=0.5 m=1\nXCP_CORE_M6 VLF ICP CP_CORE_B VSS sky130_fd_pr__nfet_01v8 W=3 L=0.5 m=1\nXCP_CORE_M8 CP_CORE_B CP_DNS VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXCP_CORE_CC CP_VP CP_CORE_NCC sky130_fd_pr__cap_mim_m3_1 W=22.2 L=22.2 m=1\nXCP_CORE_RC CP_CORE_NCC CP_VX VSS sky130_fd_pr__res_xhigh_po_0p35 L=5.15 mult=1 m=1\nXCP_CORE_MN CP_CORE_A CP_UPB VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXCP_CORE_MP CP_CORE_B CP_DNS VDD VDD sky130_fd_pr__pfet_01v8 W=0.5 L=0.15 m=1\nXCP_CORE_CA CP_VP VSS sky130_fd_pr__cap_mim_m3_1 W=22.2 L=22.2 m=1\nXCP_CORE_CB ICP VSS sky130_fd_pr__cap_mim_m3_1 W=22.2 L=22.2 m=1\nXCP_OPA_MT CP_OPA_NT VBP VDD VDD sky130_fd_pr__pfet_01v8 W=4 L=1 m=1\nXCP_OPA_M1 CP_OPA_ND CP_VX CP_OPA_NT CP_OPA_NT sky130_fd_pr__pfet_01v8_lvt W=2 L=1 m=1\nXCP_OPA_M2 CP_VP VLF CP_OPA_NT CP_OPA_NT sky130_fd_pr__pfet_01v8_lvt W=2 L=1 m=1\nXCP_OPA_M3 CP_OPA_ND CP_OPA_ND VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=1 m=1\nXCP_OPA_M4 CP_VP CP_OPA_ND VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=1 m=1\nXLF_C1 VLF VSS sky130_fd_pr__cap_mim_m3_1 W=24.67 L=24.67 m=3\nXLF_R2 VLF LF_NZ VSS sky130_fd_pr__res_high_po_0p35 L=15.74 mult=1 m=1\nXLF_C2 LF_NZ VSS sky130_fd_pr__cap_mim_m3_1 W=29.11 L=29.11 m=14\nXVCO_VI_CORE_M0 VCO_VI_S VCO_VI_G VDD VDD sky130_fd_pr__pfet_01v8 W=8 L=0.5 m=1\nXVCO_VI_CORE_R0 VCO_VI_S VSS VSS sky130_fd_pr__res_xhigh_po_0p35 L=4.62 mult=1 m=1\nXVCO_VI_CORE_C0 VCO_VI_G VCO_VI_S sky130_fd_pr__cap_mim_m3_1 W=15.65 L=15.65 m=1\nXVCO_VI_CORE_MB1 VCO_NBIAS VCO_VI_G VDD VDD sky130_fd_pr__pfet_01v8 W=8 L=0.5 m=1\nXVCO_VI_CORE_MB2 VCO_NBIAS VCO_VI_G VDD VDD sky130_fd_pr__pfet_01v8 W=8 L=0.5 m=1\nXVCO_VI_CORE_MB3 VCO_NBIAS VCO_VI_G VDD VDD sky130_fd_pr__pfet_01v8 W=8 L=0.5 m=1\nXVCO_VI_CORE_MB4 VCO_NBIAS VCO_VI_G VDD VDD sky130_fd_pr__pfet_01v8 W=8 L=0.5 m=1\nXVCO_VI_CORE_MB5 VCO_IBLS VCO_VI_G VDD VDD sky130_fd_pr__pfet_01v8 W=8 L=0.5 m=1\nXVCO_VI_OPA_MT VCO_VI_OPA_NT VBP VDD VDD sky130_fd_pr__pfet_01v8 W=4 L=1 m=1\nXVCO_VI_OPA_M1 VCO_VI_OPA_ND VCO_VI_S VCO_VI_OPA_NT VCO_VI_OPA_NT sky130_fd_pr__pfet_01v8_lvt W=2 L=1 m=1\nXVCO_VI_OPA_M2 VCO_VI_G VLF VCO_VI_OPA_NT VCO_VI_OPA_NT sky130_fd_pr__pfet_01v8_lvt W=2 L=1 m=1\nXVCO_VI_OPA_M3 VCO_VI_OPA_ND VCO_VI_OPA_ND VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=1 m=1\nXVCO_VI_OPA_M4 VCO_VI_G VCO_VI_OPA_ND VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=1 m=1\nXVCO_CCO_RB_MR VCO_CCO_R VCO_CCO_PBIAS VDD VDD sky130_fd_pr__pfet_01v8_lvt W=2 L=0.35 m=1\nXVCO_CCO_RB_MRN VCO_CCO_R VDD VCO_CCO_RB_T VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.3 m=1\nXVCO_CCO_RB_MT1 VCO_CCO_RB_T VCO_NBIAS VCO_CCO_RB_T1 VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.5 m=3\nXVCO_CCO_RB_MT2 VCO_CCO_RB_T1 VCO_CCO_RB_NBL VSS VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.5 m=3\nXVCO_CCO_RB_MD1 VCO_NBIAS VCO_NBIAS VCO_CCO_RB_NBL VSS sky130_fd_pr__nfet_01v8_lvt W=6 L=0.5 m=1\nXVCO_CCO_RB_MD2 VCO_CCO_RB_NBL VCO_CCO_RB_NBL VSS VSS sky130_fd_pr__nfet_01v8_lvt W=6 L=0.5 m=1\nXVCO_CCO_OPA_MT VCO_CCO_OPA_NT IB VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=1 m=1\nXVCO_CCO_OPA_M1 VCO_CCO_OPA_NA VREF VCO_CCO_OPA_NT VSS sky130_fd_pr__nfet_01v8_lvt W=2 L=1 m=1\nXVCO_CCO_OPA_M2 VCO_CCO_OPA_NB VCO_CCO_R VCO_CCO_OPA_NT VSS sky130_fd_pr__nfet_01v8_lvt W=2 L=1 m=1\nXVCO_CCO_OPA_M3 VCO_CCO_OPA_NA VCO_CCO_OPA_NA VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=1 m=1\nXVCO_CCO_OPA_M4 VCO_CCO_OPA_NB VCO_CCO_OPA_NB VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=1 m=1\nXVCO_CCO_OPA_M5 VCO_CCO_OPA_NC VCO_CCO_OPA_NA VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=1 m=1\nXVCO_CCO_OPA_M6 VCO_CCO_PBIAS VCO_CCO_OPA_NB VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=1 m=1\nXVCO_CCO_OPA_M7 VCO_CCO_OPA_NC VCO_CCO_OPA_NC VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=1 m=1\nXVCO_CCO_OPA_M8 VCO_CCO_PBIAS VCO_CCO_OPA_NC VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=1 m=1\nXVCO_CCO_D1_ML1 VCO_CCO_O1N VCO_CCO_PBIAS VDD VDD sky130_fd_pr__pfet_01v8_lvt W=2 L=0.35 m=1\nXVCO_CCO_D1_ML2 VCO_CCO_O1P VCO_CCO_PBIAS VDD VDD sky130_fd_pr__pfet_01v8_lvt W=2 L=0.35 m=1\nXVCO_CCO_D1_M1 VCO_CCO_O1N VCO_ON VCO_CCO_D1_T VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.3 m=1\nXVCO_CCO_D1_M2 VCO_CCO_O1P VCO_OP VCO_CCO_D1_T VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.3 m=1\nXVCO_CCO_D1_MT1 VCO_CCO_D1_T VCO_NBIAS VCO_CCO_D1_T1 VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.5 m=3\nXVCO_CCO_D1_MT2 VCO_CCO_D1_T1 VCO_CCO_D1_NBL VSS VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.5 m=3\nXVCO_CCO_D1_MD1 VCO_NBIAS VCO_NBIAS VCO_CCO_D1_NBL VSS sky130_fd_pr__nfet_01v8_lvt W=6 L=0.5 m=1\nXVCO_CCO_D1_MD2 VCO_CCO_D1_NBL VCO_CCO_D1_NBL VSS VSS sky130_fd_pr__nfet_01v8_lvt W=6 L=0.5 m=1\nXVCO_CCO_D1_CL1 VCO_CCO_O1N VSS sky130_fd_pr__cap_mim_m3_1 W=7.58 L=7.58 m=1\nXVCO_CCO_D1_CL2 VCO_CCO_O1P VSS sky130_fd_pr__cap_mim_m3_1 W=7.58 L=7.58 m=1\nXVCO_CCO_D2_ML1 VCO_CCO_O2N VCO_CCO_PBIAS VDD VDD sky130_fd_pr__pfet_01v8_lvt W=2 L=0.35 m=1\nXVCO_CCO_D2_ML2 VCO_CCO_O2P VCO_CCO_PBIAS VDD VDD sky130_fd_pr__pfet_01v8_lvt W=2 L=0.35 m=1\nXVCO_CCO_D2_M1 VCO_CCO_O2N VCO_CCO_O1N VCO_CCO_D2_T VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.3 m=1\nXVCO_CCO_D2_M2 VCO_CCO_O2P VCO_CCO_O1P VCO_CCO_D2_T VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.3 m=1\nXVCO_CCO_D2_MT1 VCO_CCO_D2_T VCO_NBIAS VCO_CCO_D2_T1 VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.5 m=3\nXVCO_CCO_D2_MT2 VCO_CCO_D2_T1 VCO_CCO_D2_NBL VSS VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.5 m=3\nXVCO_CCO_D2_MD1 VCO_NBIAS VCO_NBIAS VCO_CCO_D2_NBL VSS sky130_fd_pr__nfet_01v8_lvt W=6 L=0.5 m=1\nXVCO_CCO_D2_MD2 VCO_CCO_D2_NBL VCO_CCO_D2_NBL VSS VSS sky130_fd_pr__nfet_01v8_lvt W=6 L=0.5 m=1\nXVCO_CCO_D2_CL1 VCO_CCO_O2N VSS sky130_fd_pr__cap_mim_m3_1 W=7.58 L=7.58 m=1\nXVCO_CCO_D2_CL2 VCO_CCO_O2P VSS sky130_fd_pr__cap_mim_m3_1 W=7.58 L=7.58 m=1\nXVCO_CCO_D3_ML1 VCO_ON VCO_CCO_PBIAS VDD VDD sky130_fd_pr__pfet_01v8_lvt W=2 L=0.35 m=1\nXVCO_CCO_D3_ML2 VCO_OP VCO_CCO_PBIAS VDD VDD sky130_fd_pr__pfet_01v8_lvt W=2 L=0.35 m=1\nXVCO_CCO_D3_M1 VCO_ON VCO_CCO_O2N VCO_CCO_D3_T VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.3 m=1\nXVCO_CCO_D3_M2 VCO_OP VCO_CCO_O2P VCO_CCO_D3_T VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.3 m=1\nXVCO_CCO_D3_MT1 VCO_CCO_D3_T VCO_NBIAS VCO_CCO_D3_T1 VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.5 m=3\nXVCO_CCO_D3_MT2 VCO_CCO_D3_T1 VCO_CCO_D3_NBL VSS VSS sky130_fd_pr__nfet_01v8_lvt W=8 L=0.5 m=3\nXVCO_CCO_D3_MD1 VCO_NBIAS VCO_NBIAS VCO_CCO_D3_NBL VSS sky130_fd_pr__nfet_01v8_lvt W=6 L=0.5 m=1\nXVCO_CCO_D3_MD2 VCO_CCO_D3_NBL VCO_CCO_D3_NBL VSS VSS sky130_fd_pr__nfet_01v8_lvt W=6 L=0.5 m=1\nXVCO_CCO_D3_CL1 VCO_ON VSS sky130_fd_pr__cap_mim_m3_1 W=7.58 L=7.58 m=1\nXVCO_CCO_D3_CL2 VCO_OP VSS sky130_fd_pr__cap_mim_m3_1 W=7.58 L=7.58 m=1\nXVCO_LS_MB0 VCO_IBLS VCO_IBLS VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.3 m=1\nXVCO_LS_MB1 VCO_LS_PBL VCO_IBLS VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.3 m=1\nXVCO_LS_MB2 VCO_LS_TL VCO_IBLS VSS VSS sky130_fd_pr__nfet_01v8 W=2 L=0.3 m=1\nXVCO_LS_MP1 VCO_LS_PBL VCO_LS_PBL VDD VDD sky130_fd_pr__pfet_01v8 W=4 L=0.3 m=1\nXVCO_LS_MP2 VCO_LS_A VCO_LS_PBL VDD VDD sky130_fd_pr__pfet_01v8 W=8 L=0.3 m=1\nXVCO_LS_MP3 VCO_LS_B VCO_LS_PBL VDD VDD sky130_fd_pr__pfet_01v8 W=8 L=0.3 m=1\nXVCO_LS_MI1 VCO_LS_A VCO_OP VCO_LS_TL VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXVCO_LS_MI2 VCO_LS_B VCO_ON VCO_LS_TL VSS sky130_fd_pr__nfet_01v8 W=2 L=0.15 m=1\nXVCO_LS_MF1 VCO_LS_C1 VCO_LS_PBL VCO_LS_B VDD sky130_fd_pr__pfet_01v8 W=6 L=0.15 m=1\nXVCO_LS_MF2 VCO_LS_C2 VCO_LS_PBL VCO_LS_A VDD sky130_fd_pr__pfet_01v8 W=6 L=0.15 m=1\nXVCO_LS_MM1 VCO_LS_C1 VCO_LS_C1 VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.3 m=1\nXVCO_LS_MM2 VCO_LS_C2 VCO_LS_C1 VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.3 m=1\nXVCO_LS_MPO CLK VCO_LS_C2 VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXVCO_LS_MNO CLK VCO_LS_C2 VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXOB1_MP CLKB CLK VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXOB1_MN CLKB CLK VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXOB2_MP OUT CLKB VDD VDD sky130_fd_pr__pfet_01v8 W=8 L=0.15 m=1\nXOB2_MN OUT CLKB VSS VSS sky130_fd_pr__nfet_01v8 W=4 L=0.15 m=1\nXDB1_MP CKB CLK VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXDB1_MN CKB CLK VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXDB2_MP CKD CKB VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXDB2_MN CKD CKB VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F1_MP1 DV_F1_NA DV_D1 VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXDV_F1_MP2 DV_F1_NX CKD DV_F1_NA VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXDV_F1_MN1 DV_F1_NX DV_D1 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXDV_F1_MP3 DV_F1_NY CKD VDD VDD sky130_fd_pr__pfet_01v8 W=1.5 L=0.15 m=1\nXDV_F1_MN2 DV_F1_NY DV_F1_NX DV_F1_NB VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F1_MN3 DV_F1_NB CKD VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F1_MP4 DV_X1 DV_F1_NY VDD VDD sky130_fd_pr__pfet_01v8 W=1.5 L=0.15 m=1\nXDV_F1_MN4 DV_X1 CKD DV_F1_NC VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F1_MN5 DV_F1_NC DV_F1_NY VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F2_MP1 DV_F2_NA DV_X1 VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXDV_F2_MP2 DV_F2_NX CKD DV_F2_NA VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXDV_F2_MN1 DV_F2_NX DV_X1 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXDV_F2_MP3 DV_F2_NY CKD VDD VDD sky130_fd_pr__pfet_01v8 W=1.5 L=0.15 m=1\nXDV_F2_MN2 DV_F2_NY DV_F2_NX DV_F2_NB VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F2_MN3 DV_F2_NB CKD VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F2_MP4 DV_X2 DV_F2_NY VDD VDD sky130_fd_pr__pfet_01v8 W=1.5 L=0.15 m=1\nXDV_F2_MN4 DV_X2 CKD DV_F2_NC VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F2_MN5 DV_F2_NC DV_F2_NY VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F3_MP1 DV_F3_NA DV_X2 VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXDV_F3_MP2 DV_F3_NX CKD DV_F3_NA VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXDV_F3_MN1 DV_F3_NX DV_X2 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXDV_F3_MP3 DV_F3_NY CKD VDD VDD sky130_fd_pr__pfet_01v8 W=1.5 L=0.15 m=1\nXDV_F3_MN2 DV_F3_NY DV_F3_NX DV_F3_NB VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F3_MN3 DV_F3_NB CKD VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F3_MP4 DV_X3 DV_F3_NY VDD VDD sky130_fd_pr__pfet_01v8 W=1.5 L=0.15 m=1\nXDV_F3_MN4 DV_X3 CKD DV_F3_NC VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F3_MN5 DV_F3_NC DV_F3_NY VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F4_MP1 DV_F4_NA DV_X3 VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXDV_F4_MP2 DV_F4_NX CKD DV_F4_NA VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXDV_F4_MN1 DV_F4_NX DV_X3 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXDV_F4_MP3 DV_F4_NY CKD VDD VDD sky130_fd_pr__pfet_01v8 W=1.5 L=0.15 m=1\nXDV_F4_MN2 DV_F4_NY DV_F4_NX DV_F4_NB VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F4_MN3 DV_F4_NB CKD VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F4_MP4 DV_X4 DV_F4_NY VDD VDD sky130_fd_pr__pfet_01v8 W=1.5 L=0.15 m=1\nXDV_F4_MN4 DV_X4 CKD DV_F4_NC VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_F4_MN5 DV_F4_NC DV_F4_NY VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_IN3_MP DV_X3B DV_X3 VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXDV_IN3_MN DV_X3B DV_X3 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXDV_ND_MPA DV_D1 DV_X3B VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXDV_ND_MPB DV_D1 DV_X4 VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXDV_ND_MNA DV_D1 DV_X3B DV_ND_NS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_ND_MNB DV_ND_NS DV_X4 VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\nXDV_IO1_MP DV_X1B DV_X1 VDD VDD sky130_fd_pr__pfet_01v8 W=1 L=0.15 m=1\nXDV_IO1_MN DV_X1B DV_X1 VSS VSS sky130_fd_pr__nfet_01v8 W=0.5 L=0.15 m=1\nXDV_IO2_MP DIV DV_X1B VDD VDD sky130_fd_pr__pfet_01v8 W=2 L=0.15 m=1\nXDV_IO2_MN DIV DV_X1B VSS VSS sky130_fd_pr__nfet_01v8 W=1 L=0.15 m=1\n.ends\n",
+ "devices": {
+  "XIR1_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "REFB",
+   "G": "REF",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "IR1",
+    "MP"
+   ],
+   "cell": "inv1"
+  },
+  "XIR1_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "REFB",
+   "G": "REF",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "IR1",
+    "MN"
+   ],
+   "cell": "inv1"
+  },
+  "XIR2_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "REFI",
+   "G": "REFB",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "IR2",
+    "MP"
+   ],
+   "cell": "inv2"
+  },
+  "XIR2_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "REFI",
+   "G": "REFB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "IR2",
+    "MN"
+   ],
+   "cell": "inv2"
+  },
+  "XPFD_MP1U": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "PFD_N1U",
+   "G": "PFD_RSTD",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MP1U"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MP2U": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "PFD_XU",
+   "G": "REFI",
+   "S": "PFD_N1U",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MP2U"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MN1U": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "PFD_XU",
+   "G": "PFD_RSTD",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MN1U"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MP3U": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "PFD_YU",
+   "G": "PFD_XU",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MP3U"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MN2U": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "PFD_YU",
+   "G": "REFI",
+   "S": "PFD_N2U",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MN2U"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MN3U": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "PFD_N2U",
+   "G": "PFD_XU",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MN3U"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MP4U": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "PFD_YU",
+   "G": "NRESET",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MP4U"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MP5U": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "UP",
+   "G": "PFD_YU",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MP5U"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MN5U": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "UP",
+   "G": "PFD_YU",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MN5U"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MP1D": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "PFD_N1D",
+   "G": "PFD_RSTD",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MP1D"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MP2D": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "PFD_XD",
+   "G": "DIV",
+   "S": "PFD_N1D",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MP2D"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MN1D": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "PFD_XD",
+   "G": "PFD_RSTD",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MN1D"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MP3D": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "PFD_YD",
+   "G": "PFD_XD",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MP3D"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MN2D": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "PFD_YD",
+   "G": "DIV",
+   "S": "PFD_N2D",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MN2D"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MN3D": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "PFD_N2D",
+   "G": "PFD_XD",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MN3D"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MP4D": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "PFD_YD",
+   "G": "NRESET",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MP4D"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MP5D": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DN",
+   "G": "PFD_YD",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MP5D"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MN5D": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DN",
+   "G": "PFD_YD",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MN5D"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MPRA": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "PFD_NR",
+   "G": "PFD_YU",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MPRA"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MPRB": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "PFD_R1",
+   "G": "PFD_YD",
+   "S": "PFD_NR",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MPRB"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MNRA": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "PFD_R1",
+   "G": "PFD_YU",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MNRA"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MNRB": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "PFD_R1",
+   "G": "PFD_YD",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MNRB"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MPI1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "PFD_R2",
+   "G": "PFD_R1",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MPI1"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MNI1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "PFD_R2",
+   "G": "PFD_R1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MNI1"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MPI2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "PFD_RSTD",
+   "G": "PFD_R2",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MPI2"
+   ],
+   "cell": "pfd"
+  },
+  "XPFD_MNI2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "PFD_RSTD",
+   "G": "PFD_R2",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "PFD",
+    "MNI2"
+   ],
+   "cell": "pfd"
+  },
+  "XBI_MB0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "IB",
+   "G": "IB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "BI",
+    "MB0"
+   ],
+   "cell": "obias"
+  },
+  "XBI_MB1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VBP",
+   "G": "IB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "BI",
+    "MB1"
+   ],
+   "cell": "obias"
+  },
+  "XBI_MB2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VBP",
+   "G": "VBP",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "BI",
+    "MB2"
+   ],
+   "cell": "obias"
+  },
+  "XCP_IU1_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CP_U1",
+   "G": "UP",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "IU1",
+    "MP"
+   ],
+   "cell": "inv1"
+  },
+  "XCP_IU1_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CP_U1",
+   "G": "UP",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "IU1",
+    "MN"
+   ],
+   "cell": "inv1"
+  },
+  "XCP_IU2_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CP_U2",
+   "G": "CP_U1",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "IU2",
+    "MP"
+   ],
+   "cell": "inv2"
+  },
+  "XCP_IU2_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CP_U2",
+   "G": "CP_U1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "IU2",
+    "MN"
+   ],
+   "cell": "inv2"
+  },
+  "XCP_IU3_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CP_UPB",
+   "G": "CP_U2",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "IU3",
+    "MP"
+   ],
+   "cell": "inv4"
+  },
+  "XCP_IU3_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CP_UPB",
+   "G": "CP_U2",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "IU3",
+    "MN"
+   ],
+   "cell": "inv4"
+  },
+  "XCP_ID1_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CP_D1",
+   "G": "DN",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "ID1",
+    "MP"
+   ],
+   "cell": "inv1"
+  },
+  "XCP_ID1_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CP_D1",
+   "G": "DN",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "ID1",
+    "MN"
+   ],
+   "cell": "inv1"
+  },
+  "XCP_ID2_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CP_DNS",
+   "G": "CP_D1",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "ID2",
+    "MP"
+   ],
+   "cell": "inv2"
+  },
+  "XCP_ID2_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CP_DNS",
+   "G": "CP_D1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "ID2",
+    "MN"
+   ],
+   "cell": "inv2"
+  },
+  "XCP_CORE_M9": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "ICP",
+   "G": "ICP",
+   "S": "CP_CORE_N9",
+   "B": "VSS",
+   "w": 3.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "M9"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_M10": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CP_CORE_N9",
+   "G": "VDD",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "M10"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_M3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CP_CORE_N3",
+   "G": "VSS",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 3.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "M3"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_M1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CP_VX",
+   "G": "CP_VP",
+   "S": "CP_CORE_N3",
+   "B": "VDD",
+   "w": 6.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "M1"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_M5": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CP_VX",
+   "G": "ICP",
+   "S": "CP_CORE_N5",
+   "B": "VSS",
+   "w": 3.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "M5"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_M7": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CP_CORE_N5",
+   "G": "VDD",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "M7"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_M4": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CP_CORE_A",
+   "G": "CP_UPB",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 3.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "M4"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_M2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VLF",
+   "G": "CP_VP",
+   "S": "CP_CORE_A",
+   "B": "VDD",
+   "w": 6.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "M2"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_M6": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VLF",
+   "G": "ICP",
+   "S": "CP_CORE_B",
+   "B": "VSS",
+   "w": 3.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "M6"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_M8": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CP_CORE_B",
+   "G": "CP_DNS",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "M8"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_CC": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "CP_VP",
+   "BOT": "CP_CORE_NCC",
+   "w": 22.2,
+   "l": 22.2,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "CC"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_RC": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_xhigh_po_0p35",
+   "A": "CP_CORE_NCC",
+   "B_": "CP_VX",
+   "SUB": "VSS",
+   "l": 5.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "RC"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CP_CORE_A",
+   "G": "CP_UPB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "MN"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CP_CORE_B",
+   "G": "CP_DNS",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "MP"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_CA": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "CP_VP",
+   "BOT": "VSS",
+   "w": 22.2,
+   "l": 22.2,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "CA"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_CORE_CB": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "ICP",
+   "BOT": "VSS",
+   "w": 22.2,
+   "l": 22.2,
+   "m": 1,
+   "path": [
+    "CP",
+    "CORE",
+    "CB"
+   ],
+   "cell": "cpcore"
+  },
+  "XCP_OPA_MT": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CP_OPA_NT",
+   "G": "VBP",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 4.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "CP",
+    "OPA",
+    "MT"
+   ],
+   "cell": "ota_p"
+  },
+  "XCP_OPA_M1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "CP_OPA_ND",
+   "G": "CP_VX",
+   "S": "CP_OPA_NT",
+   "B": "CP_OPA_NT",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "CP",
+    "OPA",
+    "M1"
+   ],
+   "cell": "ota_p"
+  },
+  "XCP_OPA_M2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "CP_VP",
+   "G": "VLF",
+   "S": "CP_OPA_NT",
+   "B": "CP_OPA_NT",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "CP",
+    "OPA",
+    "M2"
+   ],
+   "cell": "ota_p"
+  },
+  "XCP_OPA_M3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CP_OPA_ND",
+   "G": "CP_OPA_ND",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "CP",
+    "OPA",
+    "M3"
+   ],
+   "cell": "ota_p"
+  },
+  "XCP_OPA_M4": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CP_VP",
+   "G": "CP_OPA_ND",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "CP",
+    "OPA",
+    "M4"
+   ],
+   "cell": "ota_p"
+  },
+  "XLF_C1": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "VLF",
+   "BOT": "VSS",
+   "w": 24.67,
+   "l": 24.67,
+   "m": 3,
+   "path": [
+    "LF",
+    "C1"
+   ],
+   "cell": "lf"
+  },
+  "XLF_R2": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_high_po_0p35",
+   "A": "VLF",
+   "B_": "LF_NZ",
+   "SUB": "VSS",
+   "l": 15.74,
+   "m": 1,
+   "path": [
+    "LF",
+    "R2"
+   ],
+   "cell": "lf"
+  },
+  "XLF_C2": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "LF_NZ",
+   "BOT": "VSS",
+   "w": 29.11,
+   "l": 29.11,
+   "m": 14,
+   "path": [
+    "LF",
+    "C2"
+   ],
+   "cell": "lf"
+  },
+  "XVCO_VI_CORE_M0": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_VI_S",
+   "G": "VCO_VI_G",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "VI",
+    "CORE",
+    "M0"
+   ],
+   "cell": "v2icore"
+  },
+  "XVCO_VI_CORE_R0": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_xhigh_po_0p35",
+   "A": "VCO_VI_S",
+   "B_": "VSS",
+   "SUB": "VSS",
+   "l": 4.62,
+   "m": 1,
+   "path": [
+    "VCO",
+    "VI",
+    "CORE",
+    "R0"
+   ],
+   "cell": "v2icore"
+  },
+  "XVCO_VI_CORE_C0": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "VCO_VI_G",
+   "BOT": "VCO_VI_S",
+   "w": 15.65,
+   "l": 15.65,
+   "m": 1,
+   "path": [
+    "VCO",
+    "VI",
+    "CORE",
+    "C0"
+   ],
+   "cell": "v2icore"
+  },
+  "XVCO_VI_CORE_MB1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_NBIAS",
+   "G": "VCO_VI_G",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "VI",
+    "CORE",
+    "MB1"
+   ],
+   "cell": "v2icore"
+  },
+  "XVCO_VI_CORE_MB2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_NBIAS",
+   "G": "VCO_VI_G",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "VI",
+    "CORE",
+    "MB2"
+   ],
+   "cell": "v2icore"
+  },
+  "XVCO_VI_CORE_MB3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_NBIAS",
+   "G": "VCO_VI_G",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "VI",
+    "CORE",
+    "MB3"
+   ],
+   "cell": "v2icore"
+  },
+  "XVCO_VI_CORE_MB4": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_NBIAS",
+   "G": "VCO_VI_G",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "VI",
+    "CORE",
+    "MB4"
+   ],
+   "cell": "v2icore"
+  },
+  "XVCO_VI_CORE_MB5": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_IBLS",
+   "G": "VCO_VI_G",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "VI",
+    "CORE",
+    "MB5"
+   ],
+   "cell": "v2icore"
+  },
+  "XVCO_VI_OPA_MT": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_VI_OPA_NT",
+   "G": "VBP",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 4.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "VI",
+    "OPA",
+    "MT"
+   ],
+   "cell": "ota_p"
+  },
+  "XVCO_VI_OPA_M1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "VCO_VI_OPA_ND",
+   "G": "VCO_VI_S",
+   "S": "VCO_VI_OPA_NT",
+   "B": "VCO_VI_OPA_NT",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "VI",
+    "OPA",
+    "M1"
+   ],
+   "cell": "ota_p"
+  },
+  "XVCO_VI_OPA_M2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "VCO_VI_G",
+   "G": "VLF",
+   "S": "VCO_VI_OPA_NT",
+   "B": "VCO_VI_OPA_NT",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "VI",
+    "OPA",
+    "M2"
+   ],
+   "cell": "ota_p"
+  },
+  "XVCO_VI_OPA_M3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VCO_VI_OPA_ND",
+   "G": "VCO_VI_OPA_ND",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "VI",
+    "OPA",
+    "M3"
+   ],
+   "cell": "ota_p"
+  },
+  "XVCO_VI_OPA_M4": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VCO_VI_G",
+   "G": "VCO_VI_OPA_ND",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "VI",
+    "OPA",
+    "M4"
+   ],
+   "cell": "ota_p"
+  },
+  "XVCO_CCO_RB_MR": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "VCO_CCO_R",
+   "G": "VCO_CCO_PBIAS",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.35,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "RB",
+    "MR"
+   ],
+   "cell": "replica"
+  },
+  "XVCO_CCO_RB_MRN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_CCO_R",
+   "G": "VDD",
+   "S": "VCO_CCO_RB_T",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "RB",
+    "MRN"
+   ],
+   "cell": "replica"
+  },
+  "XVCO_CCO_RB_MT1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "split_from": {
+    "w": 24.0,
+    "m": 1
+   },
+   "D": "VCO_CCO_RB_T",
+   "G": "VCO_NBIAS",
+   "S": "VCO_CCO_RB_T1",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 3,
+   "path": [
+    "VCO",
+    "CCO",
+    "RB",
+    "MT1"
+   ],
+   "cell": "replica"
+  },
+  "XVCO_CCO_RB_MT2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "split_from": {
+    "w": 24.0,
+    "m": 1
+   },
+   "D": "VCO_CCO_RB_T1",
+   "G": "VCO_CCO_RB_NBL",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 3,
+   "path": [
+    "VCO",
+    "CCO",
+    "RB",
+    "MT2"
+   ],
+   "cell": "replica"
+  },
+  "XVCO_CCO_RB_MD1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_NBIAS",
+   "G": "VCO_NBIAS",
+   "S": "VCO_CCO_RB_NBL",
+   "B": "VSS",
+   "w": 6.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "RB",
+    "MD1"
+   ],
+   "cell": "replica"
+  },
+  "XVCO_CCO_RB_MD2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_CCO_RB_NBL",
+   "G": "VCO_CCO_RB_NBL",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 6.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "RB",
+    "MD2"
+   ],
+   "cell": "replica"
+  },
+  "XVCO_CCO_OPA_MT": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VCO_CCO_OPA_NT",
+   "G": "IB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "OPA",
+    "MT"
+   ],
+   "cell": "ota_s"
+  },
+  "XVCO_CCO_OPA_M1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_CCO_OPA_NA",
+   "G": "VREF",
+   "S": "VCO_CCO_OPA_NT",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "OPA",
+    "M1"
+   ],
+   "cell": "ota_s"
+  },
+  "XVCO_CCO_OPA_M2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_CCO_OPA_NB",
+   "G": "VCO_CCO_R",
+   "S": "VCO_CCO_OPA_NT",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "OPA",
+    "M2"
+   ],
+   "cell": "ota_s"
+  },
+  "XVCO_CCO_OPA_M3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_CCO_OPA_NA",
+   "G": "VCO_CCO_OPA_NA",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "OPA",
+    "M3"
+   ],
+   "cell": "ota_s"
+  },
+  "XVCO_CCO_OPA_M4": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_CCO_OPA_NB",
+   "G": "VCO_CCO_OPA_NB",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "OPA",
+    "M4"
+   ],
+   "cell": "ota_s"
+  },
+  "XVCO_CCO_OPA_M5": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_CCO_OPA_NC",
+   "G": "VCO_CCO_OPA_NA",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "OPA",
+    "M5"
+   ],
+   "cell": "ota_s"
+  },
+  "XVCO_CCO_OPA_M6": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_CCO_PBIAS",
+   "G": "VCO_CCO_OPA_NB",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "OPA",
+    "M6"
+   ],
+   "cell": "ota_s"
+  },
+  "XVCO_CCO_OPA_M7": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VCO_CCO_OPA_NC",
+   "G": "VCO_CCO_OPA_NC",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "OPA",
+    "M7"
+   ],
+   "cell": "ota_s"
+  },
+  "XVCO_CCO_OPA_M8": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VCO_CCO_PBIAS",
+   "G": "VCO_CCO_OPA_NC",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 1.0,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "OPA",
+    "M8"
+   ],
+   "cell": "ota_s"
+  },
+  "XVCO_CCO_D1_ML1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "VCO_CCO_O1N",
+   "G": "VCO_CCO_PBIAS",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.35,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D1",
+    "ML1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D1_ML2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "VCO_CCO_O1P",
+   "G": "VCO_CCO_PBIAS",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.35,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D1",
+    "ML2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D1_M1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_CCO_O1N",
+   "G": "VCO_ON",
+   "S": "VCO_CCO_D1_T",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D1",
+    "M1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D1_M2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_CCO_O1P",
+   "G": "VCO_OP",
+   "S": "VCO_CCO_D1_T",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D1",
+    "M2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D1_MT1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "split_from": {
+    "w": 24.0,
+    "m": 1
+   },
+   "D": "VCO_CCO_D1_T",
+   "G": "VCO_NBIAS",
+   "S": "VCO_CCO_D1_T1",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 3,
+   "path": [
+    "VCO",
+    "CCO",
+    "D1",
+    "MT1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D1_MT2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "split_from": {
+    "w": 24.0,
+    "m": 1
+   },
+   "D": "VCO_CCO_D1_T1",
+   "G": "VCO_CCO_D1_NBL",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 3,
+   "path": [
+    "VCO",
+    "CCO",
+    "D1",
+    "MT2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D1_MD1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_NBIAS",
+   "G": "VCO_NBIAS",
+   "S": "VCO_CCO_D1_NBL",
+   "B": "VSS",
+   "w": 6.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D1",
+    "MD1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D1_MD2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_CCO_D1_NBL",
+   "G": "VCO_CCO_D1_NBL",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 6.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D1",
+    "MD2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D1_CL1": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "VCO_CCO_O1N",
+   "BOT": "VSS",
+   "w": 7.58,
+   "l": 7.58,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D1",
+    "CL1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D1_CL2": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "VCO_CCO_O1P",
+   "BOT": "VSS",
+   "w": 7.58,
+   "l": 7.58,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D1",
+    "CL2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D2_ML1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "VCO_CCO_O2N",
+   "G": "VCO_CCO_PBIAS",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.35,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D2",
+    "ML1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D2_ML2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "VCO_CCO_O2P",
+   "G": "VCO_CCO_PBIAS",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.35,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D2",
+    "ML2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D2_M1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_CCO_O2N",
+   "G": "VCO_CCO_O1N",
+   "S": "VCO_CCO_D2_T",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D2",
+    "M1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D2_M2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_CCO_O2P",
+   "G": "VCO_CCO_O1P",
+   "S": "VCO_CCO_D2_T",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D2",
+    "M2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D2_MT1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "split_from": {
+    "w": 24.0,
+    "m": 1
+   },
+   "D": "VCO_CCO_D2_T",
+   "G": "VCO_NBIAS",
+   "S": "VCO_CCO_D2_T1",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 3,
+   "path": [
+    "VCO",
+    "CCO",
+    "D2",
+    "MT1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D2_MT2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "split_from": {
+    "w": 24.0,
+    "m": 1
+   },
+   "D": "VCO_CCO_D2_T1",
+   "G": "VCO_CCO_D2_NBL",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 3,
+   "path": [
+    "VCO",
+    "CCO",
+    "D2",
+    "MT2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D2_MD1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_NBIAS",
+   "G": "VCO_NBIAS",
+   "S": "VCO_CCO_D2_NBL",
+   "B": "VSS",
+   "w": 6.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D2",
+    "MD1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D2_MD2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_CCO_D2_NBL",
+   "G": "VCO_CCO_D2_NBL",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 6.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D2",
+    "MD2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D2_CL1": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "VCO_CCO_O2N",
+   "BOT": "VSS",
+   "w": 7.58,
+   "l": 7.58,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D2",
+    "CL1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D2_CL2": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "VCO_CCO_O2P",
+   "BOT": "VSS",
+   "w": 7.58,
+   "l": 7.58,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D2",
+    "CL2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D3_ML1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "VCO_ON",
+   "G": "VCO_CCO_PBIAS",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.35,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D3",
+    "ML1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D3_ML2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8_lvt",
+   "D": "VCO_OP",
+   "G": "VCO_CCO_PBIAS",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.35,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D3",
+    "ML2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D3_M1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_ON",
+   "G": "VCO_CCO_O2N",
+   "S": "VCO_CCO_D3_T",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D3",
+    "M1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D3_M2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_OP",
+   "G": "VCO_CCO_O2P",
+   "S": "VCO_CCO_D3_T",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D3",
+    "M2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D3_MT1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "split_from": {
+    "w": 24.0,
+    "m": 1
+   },
+   "D": "VCO_CCO_D3_T",
+   "G": "VCO_NBIAS",
+   "S": "VCO_CCO_D3_T1",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 3,
+   "path": [
+    "VCO",
+    "CCO",
+    "D3",
+    "MT1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D3_MT2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "split_from": {
+    "w": 24.0,
+    "m": 1
+   },
+   "D": "VCO_CCO_D3_T1",
+   "G": "VCO_CCO_D3_NBL",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 8.0,
+   "l": 0.5,
+   "m": 3,
+   "path": [
+    "VCO",
+    "CCO",
+    "D3",
+    "MT2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D3_MD1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_NBIAS",
+   "G": "VCO_NBIAS",
+   "S": "VCO_CCO_D3_NBL",
+   "B": "VSS",
+   "w": 6.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D3",
+    "MD1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D3_MD2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8_lvt",
+   "D": "VCO_CCO_D3_NBL",
+   "G": "VCO_CCO_D3_NBL",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 6.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D3",
+    "MD2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D3_CL1": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "VCO_ON",
+   "BOT": "VSS",
+   "w": 7.58,
+   "l": 7.58,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D3",
+    "CL1"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_CCO_D3_CL2": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "VCO_OP",
+   "BOT": "VSS",
+   "w": 7.58,
+   "l": 7.58,
+   "m": 1,
+   "path": [
+    "VCO",
+    "CCO",
+    "D3",
+    "CL2"
+   ],
+   "cell": "dbuf"
+  },
+  "XVCO_LS_MB0": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VCO_IBLS",
+   "G": "VCO_IBLS",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MB0"
+   ],
+   "cell": "ls"
+  },
+  "XVCO_LS_MB1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VCO_LS_PBL",
+   "G": "VCO_IBLS",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MB1"
+   ],
+   "cell": "ls"
+  },
+  "XVCO_LS_MB2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VCO_LS_TL",
+   "G": "VCO_IBLS",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MB2"
+   ],
+   "cell": "ls"
+  },
+  "XVCO_LS_MP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_LS_PBL",
+   "G": "VCO_LS_PBL",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 4.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MP1"
+   ],
+   "cell": "ls"
+  },
+  "XVCO_LS_MP2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_LS_A",
+   "G": "VCO_LS_PBL",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MP2"
+   ],
+   "cell": "ls"
+  },
+  "XVCO_LS_MP3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_LS_B",
+   "G": "VCO_LS_PBL",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MP3"
+   ],
+   "cell": "ls"
+  },
+  "XVCO_LS_MI1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VCO_LS_A",
+   "G": "VCO_OP",
+   "S": "VCO_LS_TL",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MI1"
+   ],
+   "cell": "ls"
+  },
+  "XVCO_LS_MI2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VCO_LS_B",
+   "G": "VCO_ON",
+   "S": "VCO_LS_TL",
+   "B": "VSS",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MI2"
+   ],
+   "cell": "ls"
+  },
+  "XVCO_LS_MF1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_LS_C1",
+   "G": "VCO_LS_PBL",
+   "S": "VCO_LS_B",
+   "B": "VDD",
+   "w": 6.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MF1"
+   ],
+   "cell": "ls"
+  },
+  "XVCO_LS_MF2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "VCO_LS_C2",
+   "G": "VCO_LS_PBL",
+   "S": "VCO_LS_A",
+   "B": "VDD",
+   "w": 6.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MF2"
+   ],
+   "cell": "ls"
+  },
+  "XVCO_LS_MM1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VCO_LS_C1",
+   "G": "VCO_LS_C1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MM1"
+   ],
+   "cell": "ls"
+  },
+  "XVCO_LS_MM2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "VCO_LS_C2",
+   "G": "VCO_LS_C1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.3,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MM2"
+   ],
+   "cell": "ls"
+  },
+  "XVCO_LS_MPO": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CLK",
+   "G": "VCO_LS_C2",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MPO"
+   ],
+   "cell": "ls"
+  },
+  "XVCO_LS_MNO": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CLK",
+   "G": "VCO_LS_C2",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "VCO",
+    "LS",
+    "MNO"
+   ],
+   "cell": "ls"
+  },
+  "XOB1_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CLKB",
+   "G": "CLK",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "OB1",
+    "MP"
+   ],
+   "cell": "inv2"
+  },
+  "XOB1_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CLKB",
+   "G": "CLK",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "OB1",
+    "MN"
+   ],
+   "cell": "inv2"
+  },
+  "XOB2_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "OUT",
+   "G": "CLKB",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 8.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "OB2",
+    "MP"
+   ],
+   "cell": "inv8"
+  },
+  "XOB2_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUT",
+   "G": "CLKB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "OB2",
+    "MN"
+   ],
+   "cell": "inv8"
+  },
+  "XDB1_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CKB",
+   "G": "CLK",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DB1",
+    "MP"
+   ],
+   "cell": "inv1"
+  },
+  "XDB1_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CKB",
+   "G": "CLK",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DB1",
+    "MN"
+   ],
+   "cell": "inv1"
+  },
+  "XDB2_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "CKD",
+   "G": "CKB",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DB2",
+    "MP"
+   ],
+   "cell": "inv2"
+  },
+  "XDB2_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "CKD",
+   "G": "CKB",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DB2",
+    "MN"
+   ],
+   "cell": "inv2"
+  },
+  "XDV_F1_MP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_F1_NA",
+   "G": "DV_D1",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F1",
+    "MP1"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F1_MP2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_F1_NX",
+   "G": "CKD",
+   "S": "DV_F1_NA",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F1",
+    "MP2"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F1_MN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F1_NX",
+   "G": "DV_D1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F1",
+    "MN1"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F1_MP3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_F1_NY",
+   "G": "CKD",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F1",
+    "MP3"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F1_MN2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F1_NY",
+   "G": "DV_F1_NX",
+   "S": "DV_F1_NB",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F1",
+    "MN2"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F1_MN3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F1_NB",
+   "G": "CKD",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F1",
+    "MN3"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F1_MP4": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_X1",
+   "G": "DV_F1_NY",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F1",
+    "MP4"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F1_MN4": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_X1",
+   "G": "CKD",
+   "S": "DV_F1_NC",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F1",
+    "MN4"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F1_MN5": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F1_NC",
+   "G": "DV_F1_NY",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F1",
+    "MN5"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F2_MP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_F2_NA",
+   "G": "DV_X1",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F2",
+    "MP1"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F2_MP2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_F2_NX",
+   "G": "CKD",
+   "S": "DV_F2_NA",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F2",
+    "MP2"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F2_MN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F2_NX",
+   "G": "DV_X1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F2",
+    "MN1"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F2_MP3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_F2_NY",
+   "G": "CKD",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F2",
+    "MP3"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F2_MN2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F2_NY",
+   "G": "DV_F2_NX",
+   "S": "DV_F2_NB",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F2",
+    "MN2"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F2_MN3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F2_NB",
+   "G": "CKD",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F2",
+    "MN3"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F2_MP4": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_X2",
+   "G": "DV_F2_NY",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F2",
+    "MP4"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F2_MN4": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_X2",
+   "G": "CKD",
+   "S": "DV_F2_NC",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F2",
+    "MN4"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F2_MN5": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F2_NC",
+   "G": "DV_F2_NY",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F2",
+    "MN5"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F3_MP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_F3_NA",
+   "G": "DV_X2",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F3",
+    "MP1"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F3_MP2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_F3_NX",
+   "G": "CKD",
+   "S": "DV_F3_NA",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F3",
+    "MP2"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F3_MN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F3_NX",
+   "G": "DV_X2",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F3",
+    "MN1"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F3_MP3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_F3_NY",
+   "G": "CKD",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F3",
+    "MP3"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F3_MN2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F3_NY",
+   "G": "DV_F3_NX",
+   "S": "DV_F3_NB",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F3",
+    "MN2"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F3_MN3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F3_NB",
+   "G": "CKD",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F3",
+    "MN3"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F3_MP4": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_X3",
+   "G": "DV_F3_NY",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F3",
+    "MP4"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F3_MN4": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_X3",
+   "G": "CKD",
+   "S": "DV_F3_NC",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F3",
+    "MN4"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F3_MN5": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F3_NC",
+   "G": "DV_F3_NY",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F3",
+    "MN5"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F4_MP1": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_F4_NA",
+   "G": "DV_X3",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F4",
+    "MP1"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F4_MP2": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_F4_NX",
+   "G": "CKD",
+   "S": "DV_F4_NA",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F4",
+    "MP2"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F4_MN1": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F4_NX",
+   "G": "DV_X3",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F4",
+    "MN1"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F4_MP3": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_F4_NY",
+   "G": "CKD",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F4",
+    "MP3"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F4_MN2": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F4_NY",
+   "G": "DV_F4_NX",
+   "S": "DV_F4_NB",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F4",
+    "MN2"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F4_MN3": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F4_NB",
+   "G": "CKD",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F4",
+    "MN3"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F4_MP4": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_X4",
+   "G": "DV_F4_NY",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F4",
+    "MP4"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F4_MN4": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_X4",
+   "G": "CKD",
+   "S": "DV_F4_NC",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F4",
+    "MN4"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_F4_MN5": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_F4_NC",
+   "G": "DV_F4_NY",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "F4",
+    "MN5"
+   ],
+   "cell": "tspc_dff"
+  },
+  "XDV_IN3_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_X3B",
+   "G": "DV_X3",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "IN3",
+    "MP"
+   ],
+   "cell": "inv1"
+  },
+  "XDV_IN3_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_X3B",
+   "G": "DV_X3",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "IN3",
+    "MN"
+   ],
+   "cell": "inv1"
+  },
+  "XDV_ND_MPA": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_D1",
+   "G": "DV_X3B",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "ND",
+    "MPA"
+   ],
+   "cell": "nand2"
+  },
+  "XDV_ND_MPB": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_D1",
+   "G": "DV_X4",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "ND",
+    "MPB"
+   ],
+   "cell": "nand2"
+  },
+  "XDV_ND_MNA": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_D1",
+   "G": "DV_X3B",
+   "S": "DV_ND_NS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "ND",
+    "MNA"
+   ],
+   "cell": "nand2"
+  },
+  "XDV_ND_MNB": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_ND_NS",
+   "G": "DV_X4",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "ND",
+    "MNB"
+   ],
+   "cell": "nand2"
+  },
+  "XDV_IO1_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DV_X1B",
+   "G": "DV_X1",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "IO1",
+    "MP"
+   ],
+   "cell": "inv1"
+  },
+  "XDV_IO1_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DV_X1B",
+   "G": "DV_X1",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 0.5,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "IO1",
+    "MN"
+   ],
+   "cell": "inv1"
+  },
+  "XDV_IO2_MP": {
+   "type": "pfet",
+   "model": "sky130_fd_pr__pfet_01v8",
+   "D": "DIV",
+   "G": "DV_X1B",
+   "S": "VDD",
+   "B": "VDD",
+   "w": 2.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "IO2",
+    "MP"
+   ],
+   "cell": "inv2"
+  },
+  "XDV_IO2_MN": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "DIV",
+   "G": "DV_X1B",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.15,
+   "m": 1,
+   "path": [
+    "DV",
+    "IO2",
+    "MN"
+   ],
+   "cell": "inv2"
+  }
+ },
+ "notes": {
+  "matching": [
+   {
+    "devices": [
+     "XPFD_MP1U",
+     "XPFD_MP2U"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XPFD_MN2U",
+     "XPFD_MN3U"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XPFD_MP1D",
+     "XPFD_MP2D"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XPFD_MN2D",
+     "XPFD_MN3D"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XBI_MB0",
+     "XBI_MB1"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCP_CORE_M9",
+     "XCP_CORE_M5"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCP_CORE_M5",
+     "XCP_CORE_M6"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCP_CORE_M1",
+     "XCP_CORE_M2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCP_CORE_M3",
+     "XCP_CORE_M4"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCP_CORE_M10",
+     "XCP_CORE_M7"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCP_CORE_M7",
+     "XCP_CORE_M8"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCP_OPA_M1",
+     "XCP_OPA_M2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCP_OPA_M3",
+     "XCP_OPA_M4"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_VI_CORE_M0",
+     "XVCO_VI_CORE_MB1"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_VI_CORE_MB1",
+     "XVCO_VI_CORE_MB2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_VI_CORE_MB2",
+     "XVCO_VI_CORE_MB3"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_VI_CORE_MB3",
+     "XVCO_VI_CORE_MB4"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_VI_CORE_MB4",
+     "XVCO_VI_CORE_MB5"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_VI_OPA_M1",
+     "XVCO_VI_OPA_M2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_VI_OPA_M3",
+     "XVCO_VI_OPA_M4"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_RB_MT1",
+     "XVCO_CCO_RB_MT2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_OPA_M1",
+     "XVCO_CCO_OPA_M2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_OPA_M3",
+     "XVCO_CCO_OPA_M5"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_OPA_M4",
+     "XVCO_CCO_OPA_M6"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_OPA_M7",
+     "XVCO_CCO_OPA_M8"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_D1_M1",
+     "XVCO_CCO_D1_M2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_D1_ML1",
+     "XVCO_CCO_D1_ML2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_D1_MT1",
+     "XVCO_CCO_D1_MT2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_D1_MD1",
+     "XVCO_CCO_D1_MD2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_D2_M1",
+     "XVCO_CCO_D2_M2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_D2_ML1",
+     "XVCO_CCO_D2_ML2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_D2_MT1",
+     "XVCO_CCO_D2_MT2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_D2_MD1",
+     "XVCO_CCO_D2_MD2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_D3_M1",
+     "XVCO_CCO_D3_M2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_D3_ML1",
+     "XVCO_CCO_D3_ML2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_D3_MT1",
+     "XVCO_CCO_D3_MT2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_CCO_D3_MD1",
+     "XVCO_CCO_D3_MD2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_LS_MI1",
+     "XVCO_LS_MI2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_LS_MP2",
+     "XVCO_LS_MP3"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_LS_MM1",
+     "XVCO_LS_MM2"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XVCO_LS_MB0",
+     "XVCO_LS_MB1"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   }
+  ],
+  "matched_net_pairs": [
+   [
+    "REFI",
+    "PFD_XU"
+   ],
+   [
+    "DIV",
+    "PFD_XD"
+   ],
+   [
+    "VCO_CCO_RB_T",
+    "VCO_CCO_RB_T1"
+   ],
+   [
+    "VCO_CCO_OPA_NA",
+    "VCO_CCO_OPA_NB"
+   ],
+   [
+    "VCO_ON",
+    "VCO_OP"
+   ],
+   [
+    "VCO_CCO_O1N",
+    "VCO_CCO_O1P"
+   ],
+   [
+    "VCO_CCO_O2N",
+    "VCO_CCO_O2P"
+   ],
+   [
+    "VCO_LS_A",
+    "VCO_LS_B"
+   ],
+   [
+    "REFI",
+    "DIV"
+   ],
+   [
+    "UP",
+    "DN"
+   ],
+   [
+    "CP_UPB",
+    "CP_DNS"
+   ]
+  ],
+  "sensitive_nets": [
+   "CP_VP",
+   "CP_VX",
+   "LF_NZ",
+   "PFD_XD",
+   "PFD_XU",
+   "VBP",
+   "VCO_CCO_OPA_NA",
+   "VCO_CCO_OPA_NB",
+   "VCO_CCO_PBIAS",
+   "VCO_CCO_R",
+   "VCO_CCO_RB_T",
+   "VCO_CCO_RB_T1",
+   "VCO_IBLS",
+   "VCO_LS_A",
+   "VCO_LS_B",
+   "VCO_NBIAS",
+   "VCO_VI_G",
+   "VCO_VI_S",
+   "VLF"
+  ],
+  "supply_nets": [
+   "VDD",
+   "VSS"
+  ],
+  "bias_nets": [
+   "CP_VP",
+   "IB",
+   "ICP",
+   "VBP",
+   "VCO_CCO_D1_NBL",
+   "VCO_CCO_D2_NBL",
+   "VCO_CCO_D3_NBL",
+   "VCO_CCO_PBIAS",
+   "VCO_CCO_RB_NBL",
+   "VCO_IBLS",
+   "VCO_NBIAS",
+   "VREF"
+  ],
+  "noisy_nets": [
+   "CKB",
+   "CKD",
+   "CLK",
+   "CLKB",
+   "DIV",
+   "OUT",
+   "REF",
+   "REFI",
+   "VCO_CCO_O1N",
+   "VCO_CCO_O1P",
+   "VCO_CCO_O2N",
+   "VCO_CCO_O2P",
+   "VCO_ON",
+   "VCO_OP"
+  ],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically."
+ },
+ "nets": {
+  "REFB": {
+   "connections": [
+    "XIR1_MP.D",
+    "XIR1_MN.D",
+    "XIR2_MP.G",
+    "XIR2_MN.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "REF": {
+   "connections": [
+    "XIR1_MP.G",
+    "XIR1_MN.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "clock",
+   "designer_rule": "Pin to IR1."
+  },
+  "VDD": {
+   "connections": [
+    "XIR1_MP.S",
+    "XIR1_MP.B",
+    "XIR2_MP.S",
+    "XIR2_MP.B",
+    "XPFD_MP1U.S",
+    "XPFD_MP1U.B",
+    "XPFD_MP2U.B",
+    "XPFD_MP3U.S",
+    "XPFD_MP3U.B",
+    "XPFD_MP4U.S",
+    "XPFD_MP4U.B",
+    "XPFD_MP5U.S",
+    "XPFD_MP5U.B",
+    "XPFD_MP1D.S",
+    "XPFD_MP1D.B",
+    "XPFD_MP2D.B",
+    "XPFD_MP3D.S",
+    "XPFD_MP3D.B",
+    "XPFD_MP4D.S",
+    "XPFD_MP4D.B",
+    "XPFD_MP5D.S",
+    "XPFD_MP5D.B",
+    "XPFD_MPRA.S",
+    "XPFD_MPRA.B",
+    "XPFD_MPRB.B",
+    "XPFD_MPI1.S",
+    "XPFD_MPI1.B",
+    "XPFD_MPI2.S",
+    "XPFD_MPI2.B",
+    "XBI_MB2.S",
+    "XBI_MB2.B",
+    "XCP_IU1_MP.S",
+    "XCP_IU1_MP.B",
+    "XCP_IU2_MP.S",
+    "XCP_IU2_MP.B",
+    "XCP_IU3_MP.S",
+    "XCP_IU3_MP.B",
+    "XCP_ID1_MP.S",
+    "XCP_ID1_MP.B",
+    "XCP_ID2_MP.S",
+    "XCP_ID2_MP.B",
+    "XCP_CORE_M10.G",
+    "XCP_CORE_M3.S",
+    "XCP_CORE_M3.B",
+    "XCP_CORE_M1.B",
+    "XCP_CORE_M7.G",
+    "XCP_CORE_M4.S",
+    "XCP_CORE_M4.B",
+    "XCP_CORE_M2.B",
+    "XCP_CORE_MP.S",
+    "XCP_CORE_MP.B",
+    "XCP_OPA_MT.S",
+    "XCP_OPA_MT.B",
+    "XVCO_VI_CORE_M0.S",
+    "XVCO_VI_CORE_M0.B",
+    "XVCO_VI_CORE_MB1.S",
+    "XVCO_VI_CORE_MB1.B",
+    "XVCO_VI_CORE_MB2.S",
+    "XVCO_VI_CORE_MB2.B",
+    "XVCO_VI_CORE_MB3.S",
+    "XVCO_VI_CORE_MB3.B",
+    "XVCO_VI_CORE_MB4.S",
+    "XVCO_VI_CORE_MB4.B",
+    "XVCO_VI_CORE_MB5.S",
+    "XVCO_VI_CORE_MB5.B",
+    "XVCO_VI_OPA_MT.S",
+    "XVCO_VI_OPA_MT.B",
+    "XVCO_CCO_RB_MR.S",
+    "XVCO_CCO_RB_MR.B",
+    "XVCO_CCO_RB_MRN.G",
+    "XVCO_CCO_OPA_M3.S",
+    "XVCO_CCO_OPA_M3.B",
+    "XVCO_CCO_OPA_M4.S",
+    "XVCO_CCO_OPA_M4.B",
+    "XVCO_CCO_OPA_M5.S",
+    "XVCO_CCO_OPA_M5.B",
+    "XVCO_CCO_OPA_M6.S",
+    "XVCO_CCO_OPA_M6.B",
+    "XVCO_CCO_D1_ML1.S",
+    "XVCO_CCO_D1_ML1.B",
+    "XVCO_CCO_D1_ML2.S",
+    "XVCO_CCO_D1_ML2.B",
+    "XVCO_CCO_D2_ML1.S",
+    "XVCO_CCO_D2_ML1.B",
+    "XVCO_CCO_D2_ML2.S",
+    "XVCO_CCO_D2_ML2.B",
+    "XVCO_CCO_D3_ML1.S",
+    "XVCO_CCO_D3_ML1.B",
+    "XVCO_CCO_D3_ML2.S",
+    "XVCO_CCO_D3_ML2.B",
+    "XVCO_LS_MP1.S",
+    "XVCO_LS_MP1.B",
+    "XVCO_LS_MP2.S",
+    "XVCO_LS_MP2.B",
+    "XVCO_LS_MP3.S",
+    "XVCO_LS_MP3.B",
+    "XVCO_LS_MF1.B",
+    "XVCO_LS_MF2.B",
+    "XVCO_LS_MPO.S",
+    "XVCO_LS_MPO.B",
+    "XOB1_MP.S",
+    "XOB1_MP.B",
+    "XOB2_MP.S",
+    "XOB2_MP.B",
+    "XDB1_MP.S",
+    "XDB1_MP.B",
+    "XDB2_MP.S",
+    "XDB2_MP.B",
+    "XDV_F1_MP1.S",
+    "XDV_F1_MP1.B",
+    "XDV_F1_MP2.B",
+    "XDV_F1_MP3.S",
+    "XDV_F1_MP3.B",
+    "XDV_F1_MP4.S",
+    "XDV_F1_MP4.B",
+    "XDV_F2_MP1.S",
+    "XDV_F2_MP1.B",
+    "XDV_F2_MP2.B",
+    "XDV_F2_MP3.S",
+    "XDV_F2_MP3.B",
+    "XDV_F2_MP4.S",
+    "XDV_F2_MP4.B",
+    "XDV_F3_MP1.S",
+    "XDV_F3_MP1.B",
+    "XDV_F3_MP2.B",
+    "XDV_F3_MP3.S",
+    "XDV_F3_MP3.B",
+    "XDV_F3_MP4.S",
+    "XDV_F3_MP4.B",
+    "XDV_F4_MP1.S",
+    "XDV_F4_MP1.B",
+    "XDV_F4_MP2.B",
+    "XDV_F4_MP3.S",
+    "XDV_F4_MP3.B",
+    "XDV_F4_MP4.S",
+    "XDV_F4_MP4.B",
+    "XDV_IN3_MP.S",
+    "XDV_IN3_MP.B",
+    "XDV_ND_MPA.S",
+    "XDV_ND_MPA.B",
+    "XDV_ND_MPB.S",
+    "XDV_ND_MPB.B",
+    "XDV_IO1_MP.S",
+    "XDV_IO1_MP.B",
+    "XDV_IO2_MP.S",
+    "XDV_IO2_MP.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VSS": {
+   "connections": [
+    "XIR1_MN.S",
+    "XIR1_MN.B",
+    "XIR2_MN.S",
+    "XIR2_MN.B",
+    "XPFD_MN1U.S",
+    "XPFD_MN1U.B",
+    "XPFD_MN2U.B",
+    "XPFD_MN3U.S",
+    "XPFD_MN3U.B",
+    "XPFD_MN5U.S",
+    "XPFD_MN5U.B",
+    "XPFD_MN1D.S",
+    "XPFD_MN1D.B",
+    "XPFD_MN2D.B",
+    "XPFD_MN3D.S",
+    "XPFD_MN3D.B",
+    "XPFD_MN5D.S",
+    "XPFD_MN5D.B",
+    "XPFD_MNRA.S",
+    "XPFD_MNRA.B",
+    "XPFD_MNRB.S",
+    "XPFD_MNRB.B",
+    "XPFD_MNI1.S",
+    "XPFD_MNI1.B",
+    "XPFD_MNI2.S",
+    "XPFD_MNI2.B",
+    "XBI_MB0.S",
+    "XBI_MB0.B",
+    "XBI_MB1.S",
+    "XBI_MB1.B",
+    "XCP_IU1_MN.S",
+    "XCP_IU1_MN.B",
+    "XCP_IU2_MN.S",
+    "XCP_IU2_MN.B",
+    "XCP_IU3_MN.S",
+    "XCP_IU3_MN.B",
+    "XCP_ID1_MN.S",
+    "XCP_ID1_MN.B",
+    "XCP_ID2_MN.S",
+    "XCP_ID2_MN.B",
+    "XCP_CORE_M9.B",
+    "XCP_CORE_M10.S",
+    "XCP_CORE_M10.B",
+    "XCP_CORE_M3.G",
+    "XCP_CORE_M5.B",
+    "XCP_CORE_M7.S",
+    "XCP_CORE_M7.B",
+    "XCP_CORE_M6.B",
+    "XCP_CORE_M8.S",
+    "XCP_CORE_M8.B",
+    "XCP_CORE_RC.SUB",
+    "XCP_CORE_MN.S",
+    "XCP_CORE_MN.B",
+    "XCP_CORE_CA.BOT",
+    "XCP_CORE_CB.BOT",
+    "XCP_OPA_M3.S",
+    "XCP_OPA_M3.B",
+    "XCP_OPA_M4.S",
+    "XCP_OPA_M4.B",
+    "XLF_C1.BOT",
+    "XLF_R2.SUB",
+    "XLF_C2.BOT",
+    "XVCO_VI_CORE_R0.B",
+    "XVCO_VI_CORE_R0.SUB",
+    "XVCO_VI_OPA_M3.S",
+    "XVCO_VI_OPA_M3.B",
+    "XVCO_VI_OPA_M4.S",
+    "XVCO_VI_OPA_M4.B",
+    "XVCO_CCO_RB_MRN.B",
+    "XVCO_CCO_RB_MT1.B",
+    "XVCO_CCO_RB_MT2.S",
+    "XVCO_CCO_RB_MT2.B",
+    "XVCO_CCO_RB_MD1.B",
+    "XVCO_CCO_RB_MD2.S",
+    "XVCO_CCO_RB_MD2.B",
+    "XVCO_CCO_OPA_MT.S",
+    "XVCO_CCO_OPA_MT.B",
+    "XVCO_CCO_OPA_M1.B",
+    "XVCO_CCO_OPA_M2.B",
+    "XVCO_CCO_OPA_M7.S",
+    "XVCO_CCO_OPA_M7.B",
+    "XVCO_CCO_OPA_M8.S",
+    "XVCO_CCO_OPA_M8.B",
+    "XVCO_CCO_D1_M1.B",
+    "XVCO_CCO_D1_M2.B",
+    "XVCO_CCO_D1_MT1.B",
+    "XVCO_CCO_D1_MT2.S",
+    "XVCO_CCO_D1_MT2.B",
+    "XVCO_CCO_D1_MD1.B",
+    "XVCO_CCO_D1_MD2.S",
+    "XVCO_CCO_D1_MD2.B",
+    "XVCO_CCO_D1_CL1.BOT",
+    "XVCO_CCO_D1_CL2.BOT",
+    "XVCO_CCO_D2_M1.B",
+    "XVCO_CCO_D2_M2.B",
+    "XVCO_CCO_D2_MT1.B",
+    "XVCO_CCO_D2_MT2.S",
+    "XVCO_CCO_D2_MT2.B",
+    "XVCO_CCO_D2_MD1.B",
+    "XVCO_CCO_D2_MD2.S",
+    "XVCO_CCO_D2_MD2.B",
+    "XVCO_CCO_D2_CL1.BOT",
+    "XVCO_CCO_D2_CL2.BOT",
+    "XVCO_CCO_D3_M1.B",
+    "XVCO_CCO_D3_M2.B",
+    "XVCO_CCO_D3_MT1.B",
+    "XVCO_CCO_D3_MT2.S",
+    "XVCO_CCO_D3_MT2.B",
+    "XVCO_CCO_D3_MD1.B",
+    "XVCO_CCO_D3_MD2.S",
+    "XVCO_CCO_D3_MD2.B",
+    "XVCO_CCO_D3_CL1.BOT",
+    "XVCO_CCO_D3_CL2.BOT",
+    "XVCO_LS_MB0.S",
+    "XVCO_LS_MB0.B",
+    "XVCO_LS_MB1.S",
+    "XVCO_LS_MB1.B",
+    "XVCO_LS_MB2.S",
+    "XVCO_LS_MB2.B",
+    "XVCO_LS_MI1.B",
+    "XVCO_LS_MI2.B",
+    "XVCO_LS_MM1.S",
+    "XVCO_LS_MM1.B",
+    "XVCO_LS_MM2.S",
+    "XVCO_LS_MM2.B",
+    "XVCO_LS_MNO.S",
+    "XVCO_LS_MNO.B",
+    "XOB1_MN.S",
+    "XOB1_MN.B",
+    "XOB2_MN.S",
+    "XOB2_MN.B",
+    "XDB1_MN.S",
+    "XDB1_MN.B",
+    "XDB2_MN.S",
+    "XDB2_MN.B",
+    "XDV_F1_MN1.S",
+    "XDV_F1_MN1.B",
+    "XDV_F1_MN2.B",
+    "XDV_F1_MN3.S",
+    "XDV_F1_MN3.B",
+    "XDV_F1_MN4.B",
+    "XDV_F1_MN5.S",
+    "XDV_F1_MN5.B",
+    "XDV_F2_MN1.S",
+    "XDV_F2_MN1.B",
+    "XDV_F2_MN2.B",
+    "XDV_F2_MN3.S",
+    "XDV_F2_MN3.B",
+    "XDV_F2_MN4.B",
+    "XDV_F2_MN5.S",
+    "XDV_F2_MN5.B",
+    "XDV_F3_MN1.S",
+    "XDV_F3_MN1.B",
+    "XDV_F3_MN2.B",
+    "XDV_F3_MN3.S",
+    "XDV_F3_MN3.B",
+    "XDV_F3_MN4.B",
+    "XDV_F3_MN5.S",
+    "XDV_F3_MN5.B",
+    "XDV_F4_MN1.S",
+    "XDV_F4_MN1.B",
+    "XDV_F4_MN2.B",
+    "XDV_F4_MN3.S",
+    "XDV_F4_MN3.B",
+    "XDV_F4_MN4.B",
+    "XDV_F4_MN5.S",
+    "XDV_F4_MN5.B",
+    "XDV_IN3_MN.S",
+    "XDV_IN3_MN.B",
+    "XDV_ND_MNA.B",
+    "XDV_ND_MNB.S",
+    "XDV_ND_MNB.B",
+    "XDV_IO1_MN.S",
+    "XDV_IO1_MN.B",
+    "XDV_IO2_MN.S",
+    "XDV_IO2_MN.B"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "REFI": {
+   "connections": [
+    "XIR2_MP.D",
+    "XIR2_MN.D",
+    "XPFD_MP2U.G",
+    "XPFD_MN2U.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "PFD_XU",
+   "designer_class": "clock",
+   "designer_rule": "Equal length with DIV."
+  },
+  "PFD_N1U": {
+   "connections": [
+    "XPFD_MP1U.D",
+    "XPFD_MP2U.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "PFD_RSTD": {
+   "connections": [
+    "XPFD_MP1U.G",
+    "XPFD_MN1U.G",
+    "XPFD_MP1D.G",
+    "XPFD_MN1D.G",
+    "XPFD_MPI2.D",
+    "XPFD_MNI2.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "PFD_XU": {
+   "connections": [
+    "XPFD_MP2U.D",
+    "XPFD_MN1U.D",
+    "XPFD_MP3U.G",
+    "XPFD_MN3U.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "REFI"
+  },
+  "PFD_YU": {
+   "connections": [
+    "XPFD_MP3U.D",
+    "XPFD_MN2U.D",
+    "XPFD_MP4U.D",
+    "XPFD_MP5U.G",
+    "XPFD_MN5U.G",
+    "XPFD_MPRA.G",
+    "XPFD_MNRA.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "PFD_N2U": {
+   "connections": [
+    "XPFD_MN2U.S",
+    "XPFD_MN3U.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "NRESET": {
+   "connections": [
+    "XPFD_MP4U.G",
+    "XPFD_MP4D.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "digital",
+   "designer_rule": "Static: minimum width."
+  },
+  "UP": {
+   "connections": [
+    "XPFD_MP5U.D",
+    "XPFD_MN5U.D",
+    "XCP_IU1_MP.G",
+    "XCP_IU1_MN.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "DN",
+   "designer_class": "cp_ctrl",
+   "designer_rule": "Equal length with DN."
+  },
+  "PFD_N1D": {
+   "connections": [
+    "XPFD_MP1D.D",
+    "XPFD_MP2D.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "PFD_XD": {
+   "connections": [
+    "XPFD_MP2D.D",
+    "XPFD_MN1D.D",
+    "XPFD_MP3D.G",
+    "XPFD_MN3D.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "DIV"
+  },
+  "DIV": {
+   "connections": [
+    "XPFD_MP2D.G",
+    "XPFD_MN2D.G",
+    "XDV_IO2_MP.D",
+    "XDV_IO2_MN.D"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "PFD_XD",
+   "designer_class": "clock",
+   "designer_rule": "Equal length with REFI."
+  },
+  "PFD_YD": {
+   "connections": [
+    "XPFD_MP3D.D",
+    "XPFD_MN2D.D",
+    "XPFD_MP4D.D",
+    "XPFD_MP5D.G",
+    "XPFD_MN5D.G",
+    "XPFD_MPRB.G",
+    "XPFD_MNRB.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "PFD_N2D": {
+   "connections": [
+    "XPFD_MN2D.S",
+    "XPFD_MN3D.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DN": {
+   "connections": [
+    "XPFD_MP5D.D",
+    "XPFD_MN5D.D",
+    "XCP_ID1_MP.G",
+    "XCP_ID1_MN.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "UP",
+   "designer_class": "cp_ctrl",
+   "designer_rule": "Equal length with UP."
+  },
+  "PFD_NR": {
+   "connections": [
+    "XPFD_MPRA.D",
+    "XPFD_MPRB.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "PFD_R1": {
+   "connections": [
+    "XPFD_MPRB.D",
+    "XPFD_MNRA.D",
+    "XPFD_MNRB.D",
+    "XPFD_MPI1.G",
+    "XPFD_MNI1.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "PFD_R2": {
+   "connections": [
+    "XPFD_MPI1.D",
+    "XPFD_MNI1.D",
+    "XPFD_MPI2.G",
+    "XPFD_MNI2.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "IB": {
+   "connections": [
+    "XBI_MB0.D",
+    "XBI_MB0.G",
+    "XBI_MB1.G",
+    "XVCO_CCO_OPA_MT.G"
+   ],
+   "type": "bias",
+   "is_pin": true,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "Bias current input: to BI and the CCO OTA tail, shielded."
+  },
+  "VBP": {
+   "connections": [
+    "XBI_MB1.D",
+    "XBI_MB2.D",
+    "XBI_MB2.G",
+    "XCP_OPA_MT.G",
+    "XVCO_VI_OPA_MT.G"
+   ],
+   "type": "bias",
+   "is_pin": false,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "OTA tail bias (CP OPA, V-to-I OPA): shielded."
+  },
+  "CP_U1": {
+   "connections": [
+    "XCP_IU1_MP.D",
+    "XCP_IU1_MN.D",
+    "XCP_IU2_MP.G",
+    "XCP_IU2_MN.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CP_U2": {
+   "connections": [
+    "XCP_IU2_MP.D",
+    "XCP_IU2_MN.D",
+    "XCP_IU3_MP.G",
+    "XCP_IU3_MN.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CP_UPB": {
+   "connections": [
+    "XCP_IU3_MP.D",
+    "XCP_IU3_MN.D",
+    "XCP_CORE_M4.G",
+    "XCP_CORE_MN.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "CP_DNS",
+   "designer_class": "cp_ctrl",
+   "designer_rule": "Equal length with DNS."
+  },
+  "CP_D1": {
+   "connections": [
+    "XCP_ID1_MP.D",
+    "XCP_ID1_MN.D",
+    "XCP_ID2_MP.G",
+    "XCP_ID2_MN.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CP_DNS": {
+   "connections": [
+    "XCP_ID2_MP.D",
+    "XCP_ID2_MN.D",
+    "XCP_CORE_M8.G",
+    "XCP_CORE_MP.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": "CP_UPB",
+   "designer_class": "cp_ctrl",
+   "designer_rule": "Equal length with UPB."
+  },
+  "ICP": {
+   "connections": [
+    "XCP_CORE_M9.D",
+    "XCP_CORE_M9.G",
+    "XCP_CORE_M5.G",
+    "XCP_CORE_M6.G",
+    "XCP_CORE_CB.TOP"
+   ],
+   "type": "bias",
+   "is_pin": true,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "CP reference current (VBN of the CP): shielded, ESD at the pad."
+  },
+  "CP_CORE_N9": {
+   "connections": [
+    "XCP_CORE_M9.S",
+    "XCP_CORE_M10.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CP_CORE_N3": {
+   "connections": [
+    "XCP_CORE_M3.D",
+    "XCP_CORE_M1.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CP_VX": {
+   "connections": [
+    "XCP_CORE_M1.D",
+    "XCP_CORE_M5.D",
+    "XCP_CORE_RC.B",
+    "XCP_OPA_M1.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "sensitive",
+   "designer_rule": "Core replica node to OPA INP."
+  },
+  "CP_VP": {
+   "connections": [
+    "XCP_CORE_M1.G",
+    "XCP_CORE_M2.G",
+    "XCP_CORE_CC.TOP",
+    "XCP_CORE_CA.TOP",
+    "XCP_OPA_M2.D",
+    "XCP_OPA_M4.D"
+   ],
+   "type": "bias",
+   "is_pin": false,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "OPA output to the core."
+  },
+  "CP_CORE_N5": {
+   "connections": [
+    "XCP_CORE_M5.S",
+    "XCP_CORE_M7.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CP_CORE_A": {
+   "connections": [
+    "XCP_CORE_M4.D",
+    "XCP_CORE_M2.S",
+    "XCP_CORE_MN.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VLF": {
+   "connections": [
+    "XCP_CORE_M2.D",
+    "XCP_CORE_M6.D",
+    "XCP_OPA_M2.G",
+    "XLF_C1.TOP",
+    "XLF_R2.A",
+    "XVCO_VI_OPA_M2.G"
+   ],
+   "type": "signal",
+   "is_pin": true,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "sensitive",
+   "designer_rule": "Shortest CP -> LF -> VCO V-to-I input, VSS shields both sides, no clock crossing; test pin through a short stub."
+  },
+  "CP_CORE_B": {
+   "connections": [
+    "XCP_CORE_M6.S",
+    "XCP_CORE_M8.D",
+    "XCP_CORE_MP.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CP_CORE_NCC": {
+   "connections": [
+    "XCP_CORE_CC.BOT",
+    "XCP_CORE_RC.A"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CP_OPA_NT": {
+   "connections": [
+    "XCP_OPA_MT.D",
+    "XCP_OPA_M1.S",
+    "XCP_OPA_M1.B",
+    "XCP_OPA_M2.S",
+    "XCP_OPA_M2.B"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CP_OPA_ND": {
+   "connections": [
+    "XCP_OPA_M1.D",
+    "XCP_OPA_M3.D",
+    "XCP_OPA_M3.G",
+    "XCP_OPA_M4.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "LF_NZ": {
+   "connections": [
+    "XLF_R2.B",
+    "XLF_C2.TOP"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "sensitive",
+   "designer_rule": "R2-C2 node, inside the filter."
+  },
+  "VCO_VI_S": {
+   "connections": [
+    "XVCO_VI_CORE_M0.D",
+    "XVCO_VI_CORE_R0.A",
+    "XVCO_VI_CORE_C0.BOT",
+    "XVCO_VI_OPA_M1.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "sensitive",
+   "designer_rule": "R0 top / OPA feedback: Kelvin at R0."
+  },
+  "VCO_VI_G": {
+   "connections": [
+    "XVCO_VI_CORE_M0.G",
+    "XVCO_VI_CORE_C0.TOP",
+    "XVCO_VI_CORE_MB1.G",
+    "XVCO_VI_CORE_MB2.G",
+    "XVCO_VI_CORE_MB3.G",
+    "XVCO_VI_CORE_MB4.G",
+    "XVCO_VI_CORE_MB5.G",
+    "XVCO_VI_OPA_M2.D",
+    "XVCO_VI_OPA_M4.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "sensitive",
+   "designer_rule": "Mirror gate: symmetric taps, short."
+  },
+  "VCO_NBIAS": {
+   "connections": [
+    "XVCO_VI_CORE_MB1.D",
+    "XVCO_VI_CORE_MB2.D",
+    "XVCO_VI_CORE_MB3.D",
+    "XVCO_VI_CORE_MB4.D",
+    "XVCO_CCO_RB_MT1.G",
+    "XVCO_CCO_RB_MD1.D",
+    "XVCO_CCO_RB_MD1.G",
+    "XVCO_CCO_D1_MT1.G",
+    "XVCO_CCO_D1_MD1.D",
+    "XVCO_CCO_D1_MD1.G",
+    "XVCO_CCO_D2_MT1.G",
+    "XVCO_CCO_D2_MD1.D",
+    "XVCO_CCO_D2_MD1.G",
+    "XVCO_CCO_D3_MT1.G",
+    "XVCO_CCO_D3_MD1.D",
+    "XVCO_CCO_D3_MD1.G"
+   ],
+   "type": "bias",
+   "is_pin": false,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "VI -> CCO, shielded."
+  },
+  "VCO_IBLS": {
+   "connections": [
+    "XVCO_VI_CORE_MB5.D",
+    "XVCO_LS_MB0.D",
+    "XVCO_LS_MB0.G",
+    "XVCO_LS_MB1.G",
+    "XVCO_LS_MB2.G"
+   ],
+   "type": "bias",
+   "is_pin": false,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "VI -> LS bias."
+  },
+  "VCO_VI_OPA_NT": {
+   "connections": [
+    "XVCO_VI_OPA_MT.D",
+    "XVCO_VI_OPA_M1.S",
+    "XVCO_VI_OPA_M1.B",
+    "XVCO_VI_OPA_M2.S",
+    "XVCO_VI_OPA_M2.B"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_VI_OPA_ND": {
+   "connections": [
+    "XVCO_VI_OPA_M1.D",
+    "XVCO_VI_OPA_M3.D",
+    "XVCO_VI_OPA_M3.G",
+    "XVCO_VI_OPA_M4.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_CCO_R": {
+   "connections": [
+    "XVCO_CCO_RB_MR.D",
+    "XVCO_CCO_RB_MRN.D",
+    "XVCO_CCO_OPA_M2.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "sensitive",
+   "designer_rule": "Replica output to OTA INP: short."
+  },
+  "VCO_CCO_PBIAS": {
+   "connections": [
+    "XVCO_CCO_RB_MR.G",
+    "XVCO_CCO_OPA_M6.D",
+    "XVCO_CCO_OPA_M8.D",
+    "XVCO_CCO_D1_ML1.G",
+    "XVCO_CCO_D1_ML2.G",
+    "XVCO_CCO_D2_ML1.G",
+    "XVCO_CCO_D2_ML2.G",
+    "XVCO_CCO_D3_ML1.G",
+    "XVCO_CCO_D3_ML2.G"
+   ],
+   "type": "bias",
+   "is_pin": false,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": true,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "Star from the OTA, shielded."
+  },
+  "VCO_CCO_RB_T": {
+   "connections": [
+    "XVCO_CCO_RB_MRN.S",
+    "XVCO_CCO_RB_MT1.D"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": true,
+   "matched_with": "VCO_CCO_RB_T1"
+  },
+  "VCO_CCO_RB_T1": {
+   "connections": [
+    "XVCO_CCO_RB_MT1.S",
+    "XVCO_CCO_RB_MT2.D"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": true,
+   "matched_with": "VCO_CCO_RB_T"
+  },
+  "VCO_CCO_RB_NBL": {
+   "connections": [
+    "XVCO_CCO_RB_MT2.G",
+    "XVCO_CCO_RB_MD1.S",
+    "XVCO_CCO_RB_MD2.D",
+    "XVCO_CCO_RB_MD2.G"
+   ],
+   "type": "bias",
+   "is_pin": false,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_CCO_OPA_NT": {
+   "connections": [
+    "XVCO_CCO_OPA_MT.D",
+    "XVCO_CCO_OPA_M1.S",
+    "XVCO_CCO_OPA_M2.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_CCO_OPA_NA": {
+   "connections": [
+    "XVCO_CCO_OPA_M1.D",
+    "XVCO_CCO_OPA_M3.D",
+    "XVCO_CCO_OPA_M3.G",
+    "XVCO_CCO_OPA_M5.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "VCO_CCO_OPA_NB"
+  },
+  "VREF": {
+   "connections": [
+    "XVCO_CCO_OPA_M1.G"
+   ],
+   "type": "bias",
+   "is_pin": true,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "CCO swing reference: shielded, decoupled to VDD at the CCO OTA."
+  },
+  "VCO_CCO_OPA_NB": {
+   "connections": [
+    "XVCO_CCO_OPA_M2.D",
+    "XVCO_CCO_OPA_M4.D",
+    "XVCO_CCO_OPA_M4.G",
+    "XVCO_CCO_OPA_M6.G"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": true,
+   "matched_with": "VCO_CCO_OPA_NA"
+  },
+  "VCO_CCO_OPA_NC": {
+   "connections": [
+    "XVCO_CCO_OPA_M5.D",
+    "XVCO_CCO_OPA_M7.D",
+    "XVCO_CCO_OPA_M7.G",
+    "XVCO_CCO_OPA_M8.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_CCO_O1N": {
+   "connections": [
+    "XVCO_CCO_D1_ML1.D",
+    "XVCO_CCO_D1_M1.D",
+    "XVCO_CCO_D1_CL1.TOP",
+    "XVCO_CCO_D2_M1.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "VCO_CCO_O1P",
+   "designer_class": "clock",
+   "designer_rule": "Equal with O1P."
+  },
+  "VCO_CCO_O1P": {
+   "connections": [
+    "XVCO_CCO_D1_ML2.D",
+    "XVCO_CCO_D1_M2.D",
+    "XVCO_CCO_D1_CL2.TOP",
+    "XVCO_CCO_D2_M2.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "VCO_CCO_O1N",
+   "designer_class": "clock",
+   "designer_rule": "Equal with O1N."
+  },
+  "VCO_ON": {
+   "connections": [
+    "XVCO_CCO_D1_M1.G",
+    "XVCO_CCO_D3_ML1.D",
+    "XVCO_CCO_D3_M1.D",
+    "XVCO_CCO_D3_CL1.TOP",
+    "XVCO_LS_MI2.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "VCO_OP",
+   "designer_class": "clock",
+   "designer_rule": "Equal length with OP."
+  },
+  "VCO_CCO_D1_T": {
+   "connections": [
+    "XVCO_CCO_D1_M1.S",
+    "XVCO_CCO_D1_M2.S",
+    "XVCO_CCO_D1_MT1.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_OP": {
+   "connections": [
+    "XVCO_CCO_D1_M2.G",
+    "XVCO_CCO_D3_ML2.D",
+    "XVCO_CCO_D3_M2.D",
+    "XVCO_CCO_D3_CL2.TOP",
+    "XVCO_LS_MI1.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "VCO_ON",
+   "designer_class": "clock",
+   "designer_rule": "Equal length with ON to LS."
+  },
+  "VCO_CCO_D1_T1": {
+   "connections": [
+    "XVCO_CCO_D1_MT1.S",
+    "XVCO_CCO_D1_MT2.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_CCO_D1_NBL": {
+   "connections": [
+    "XVCO_CCO_D1_MT2.G",
+    "XVCO_CCO_D1_MD1.S",
+    "XVCO_CCO_D1_MD2.D",
+    "XVCO_CCO_D1_MD2.G"
+   ],
+   "type": "bias",
+   "is_pin": false,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_CCO_O2N": {
+   "connections": [
+    "XVCO_CCO_D2_ML1.D",
+    "XVCO_CCO_D2_M1.D",
+    "XVCO_CCO_D2_CL1.TOP",
+    "XVCO_CCO_D3_M1.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "VCO_CCO_O2P",
+   "designer_class": "clock",
+   "designer_rule": "Equal with O2P."
+  },
+  "VCO_CCO_O2P": {
+   "connections": [
+    "XVCO_CCO_D2_ML2.D",
+    "XVCO_CCO_D2_M2.D",
+    "XVCO_CCO_D2_CL2.TOP",
+    "XVCO_CCO_D3_M2.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "VCO_CCO_O2N",
+   "designer_class": "clock",
+   "designer_rule": "Equal with O2N."
+  },
+  "VCO_CCO_D2_T": {
+   "connections": [
+    "XVCO_CCO_D2_M1.S",
+    "XVCO_CCO_D2_M2.S",
+    "XVCO_CCO_D2_MT1.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_CCO_D2_T1": {
+   "connections": [
+    "XVCO_CCO_D2_MT1.S",
+    "XVCO_CCO_D2_MT2.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_CCO_D2_NBL": {
+   "connections": [
+    "XVCO_CCO_D2_MT2.G",
+    "XVCO_CCO_D2_MD1.S",
+    "XVCO_CCO_D2_MD2.D",
+    "XVCO_CCO_D2_MD2.G"
+   ],
+   "type": "bias",
+   "is_pin": false,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_CCO_D3_T": {
+   "connections": [
+    "XVCO_CCO_D3_M1.S",
+    "XVCO_CCO_D3_M2.S",
+    "XVCO_CCO_D3_MT1.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_CCO_D3_T1": {
+   "connections": [
+    "XVCO_CCO_D3_MT1.S",
+    "XVCO_CCO_D3_MT2.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_CCO_D3_NBL": {
+   "connections": [
+    "XVCO_CCO_D3_MT2.G",
+    "XVCO_CCO_D3_MD1.S",
+    "XVCO_CCO_D3_MD2.D",
+    "XVCO_CCO_D3_MD2.G"
+   ],
+   "type": "bias",
+   "is_pin": false,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_LS_PBL": {
+   "connections": [
+    "XVCO_LS_MB1.D",
+    "XVCO_LS_MP1.D",
+    "XVCO_LS_MP1.G",
+    "XVCO_LS_MP2.G",
+    "XVCO_LS_MP3.G",
+    "XVCO_LS_MF1.G",
+    "XVCO_LS_MF2.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_LS_TL": {
+   "connections": [
+    "XVCO_LS_MB2.D",
+    "XVCO_LS_MI1.S",
+    "XVCO_LS_MI2.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_LS_A": {
+   "connections": [
+    "XVCO_LS_MP2.D",
+    "XVCO_LS_MI1.D",
+    "XVCO_LS_MF2.S"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": true,
+   "matched_with": "VCO_LS_B"
+  },
+  "VCO_LS_B": {
+   "connections": [
+    "XVCO_LS_MP3.D",
+    "XVCO_LS_MI2.D",
+    "XVCO_LS_MF1.S"
+   ],
+   "type": "differential_pair",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": true,
+   "matched_with": "VCO_LS_A"
+  },
+  "VCO_LS_C1": {
+   "connections": [
+    "XVCO_LS_MF1.D",
+    "XVCO_LS_MM1.D",
+    "XVCO_LS_MM1.G",
+    "XVCO_LS_MM2.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VCO_LS_C2": {
+   "connections": [
+    "XVCO_LS_MF2.D",
+    "XVCO_LS_MM2.D",
+    "XVCO_LS_MPO.G",
+    "XVCO_LS_MNO.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CLK": {
+   "connections": [
+    "XVCO_LS_MPO.D",
+    "XVCO_LS_MNO.D",
+    "XOB1_MP.G",
+    "XOB1_MN.G",
+    "XDB1_MP.G",
+    "XDB1_MN.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "clock",
+   "designer_rule": "350 MHz LS output: short to OB1 and DB1."
+  },
+  "CLKB": {
+   "connections": [
+    "XOB1_MP.D",
+    "XOB1_MN.D",
+    "XOB2_MP.G",
+    "XOB2_MN.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "OUT": {
+   "connections": [
+    "XOB2_MP.D",
+    "XOB2_MN.D"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "clock",
+   "designer_rule": "Pad driver output: wide, short."
+  },
+  "CKB": {
+   "connections": [
+    "XDB1_MP.D",
+    "XDB1_MN.D",
+    "XDB2_MP.G",
+    "XDB2_MN.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "CKD": {
+   "connections": [
+    "XDB2_MP.D",
+    "XDB2_MN.D",
+    "XDV_F1_MP2.G",
+    "XDV_F1_MP3.G",
+    "XDV_F1_MN3.G",
+    "XDV_F1_MN4.G",
+    "XDV_F2_MP2.G",
+    "XDV_F2_MP3.G",
+    "XDV_F2_MN3.G",
+    "XDV_F2_MN4.G",
+    "XDV_F3_MP2.G",
+    "XDV_F3_MP3.G",
+    "XDV_F3_MN3.G",
+    "XDV_F3_MN4.G",
+    "XDV_F4_MP2.G",
+    "XDV_F4_MP3.G",
+    "XDV_F4_MN3.G",
+    "XDV_F4_MN4.G"
+   ],
+   "type": "clock",
+   "is_pin": false,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "clock",
+   "designer_rule": "Divider clock: short."
+  },
+  "DV_F1_NA": {
+   "connections": [
+    "XDV_F1_MP1.D",
+    "XDV_F1_MP2.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_D1": {
+   "connections": [
+    "XDV_F1_MP1.G",
+    "XDV_F1_MN1.G",
+    "XDV_ND_MPA.D",
+    "XDV_ND_MPB.D",
+    "XDV_ND_MNA.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F1_NX": {
+   "connections": [
+    "XDV_F1_MP2.D",
+    "XDV_F1_MN1.D",
+    "XDV_F1_MN2.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F1_NY": {
+   "connections": [
+    "XDV_F1_MP3.D",
+    "XDV_F1_MN2.D",
+    "XDV_F1_MP4.G",
+    "XDV_F1_MN5.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F1_NB": {
+   "connections": [
+    "XDV_F1_MN2.S",
+    "XDV_F1_MN3.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_X1": {
+   "connections": [
+    "XDV_F1_MP4.D",
+    "XDV_F1_MN4.D",
+    "XDV_F2_MP1.G",
+    "XDV_F2_MN1.G",
+    "XDV_IO1_MP.G",
+    "XDV_IO1_MN.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F1_NC": {
+   "connections": [
+    "XDV_F1_MN4.S",
+    "XDV_F1_MN5.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F2_NA": {
+   "connections": [
+    "XDV_F2_MP1.D",
+    "XDV_F2_MP2.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F2_NX": {
+   "connections": [
+    "XDV_F2_MP2.D",
+    "XDV_F2_MN1.D",
+    "XDV_F2_MN2.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F2_NY": {
+   "connections": [
+    "XDV_F2_MP3.D",
+    "XDV_F2_MN2.D",
+    "XDV_F2_MP4.G",
+    "XDV_F2_MN5.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F2_NB": {
+   "connections": [
+    "XDV_F2_MN2.S",
+    "XDV_F2_MN3.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_X2": {
+   "connections": [
+    "XDV_F2_MP4.D",
+    "XDV_F2_MN4.D",
+    "XDV_F3_MP1.G",
+    "XDV_F3_MN1.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F2_NC": {
+   "connections": [
+    "XDV_F2_MN4.S",
+    "XDV_F2_MN5.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F3_NA": {
+   "connections": [
+    "XDV_F3_MP1.D",
+    "XDV_F3_MP2.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F3_NX": {
+   "connections": [
+    "XDV_F3_MP2.D",
+    "XDV_F3_MN1.D",
+    "XDV_F3_MN2.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F3_NY": {
+   "connections": [
+    "XDV_F3_MP3.D",
+    "XDV_F3_MN2.D",
+    "XDV_F3_MP4.G",
+    "XDV_F3_MN5.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F3_NB": {
+   "connections": [
+    "XDV_F3_MN2.S",
+    "XDV_F3_MN3.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_X3": {
+   "connections": [
+    "XDV_F3_MP4.D",
+    "XDV_F3_MN4.D",
+    "XDV_F4_MP1.G",
+    "XDV_F4_MN1.G",
+    "XDV_IN3_MP.G",
+    "XDV_IN3_MN.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F3_NC": {
+   "connections": [
+    "XDV_F3_MN4.S",
+    "XDV_F3_MN5.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F4_NA": {
+   "connections": [
+    "XDV_F4_MP1.D",
+    "XDV_F4_MP2.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F4_NX": {
+   "connections": [
+    "XDV_F4_MP2.D",
+    "XDV_F4_MN1.D",
+    "XDV_F4_MN2.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F4_NY": {
+   "connections": [
+    "XDV_F4_MP3.D",
+    "XDV_F4_MN2.D",
+    "XDV_F4_MP4.G",
+    "XDV_F4_MN5.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F4_NB": {
+   "connections": [
+    "XDV_F4_MN2.S",
+    "XDV_F4_MN3.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_X4": {
+   "connections": [
+    "XDV_F4_MP4.D",
+    "XDV_F4_MN4.D",
+    "XDV_ND_MPB.G",
+    "XDV_ND_MNB.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_F4_NC": {
+   "connections": [
+    "XDV_F4_MN4.S",
+    "XDV_F4_MN5.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_X3B": {
+   "connections": [
+    "XDV_IN3_MP.D",
+    "XDV_IN3_MN.D",
+    "XDV_ND_MPA.G",
+    "XDV_ND_MNA.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_ND_NS": {
+   "connections": [
+    "XDV_ND_MNA.S",
+    "XDV_ND_MNB.D"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "DV_X1B": {
+   "connections": [
+    "XDV_IO1_MP.D",
+    "XDV_IO1_MN.D",
+    "XDV_IO2_MP.G",
+    "XDV_IO2_MN.G"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "voltage",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "operating_point": {
+  "fout": 350000000.0,
+  "fref": 50000000.0,
+  "ndiv": 7,
+  "vdd": 1.8,
+  "scale": 1.0,
+  "corner": "SKY130A tt 27 C"
+ }
+}

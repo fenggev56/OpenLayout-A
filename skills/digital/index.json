@@ -1,0 +1,1346 @@
+[
+ {
+  "name": "div_int",
+  "file": "templates/div_int.v",
+  "circuit_types": [
+   "pll"
+  ],
+  "replaces": "the fixed divider chain (divide-by-2/3 cells, TSPC counter) after the prescaler",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "out",
+    "dir": "out",
+    "width": 1,
+    "role": "data"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "N",
+    "default": 7,
+    "meaning": "division ratio, any integer >= 2"
+   },
+   {
+    "name": "DUTY50",
+    "default": 1,
+    "meaning": "1: about 50 % duty (high floor(N/2) cycles); 0: one clk cycle high per period"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Fixed-ratio feedback, reference or output divider that runs on the prescaler output or slower. clk = clock to divide, out = divided clock.",
+  "not_for": "The first divider stages at the VCO frequency (prescaler, custom). A ratio that must change (use div_prog). A sampling clock where jitter matters.",
+  "latency_cycles": 1,
+  "latency_note": "out has a period of N clk cycles; the first rising edge comes within N cycles after reset",
+  "no_reset_start": "any state: the down counter reaches its cycle within 2^ceil(log2 N) cycles",
+  "cells_default": 10,
+  "area_um2_default": 133.88
+ },
+ {
+  "name": "div_prog",
+  "file": "templates/div_prog.v",
+  "circuit_types": [
+   "pll"
+  ],
+  "replaces": "the programmable (pulse-swallow or multi-modulus) counter of the feedback divider",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "n",
+    "dir": "in",
+    "width": "WIDTH",
+    "role": "data"
+   },
+   {
+    "name": "dn",
+    "dir": "in",
+    "width": 4,
+    "role": "data",
+    "tie_when_unused": 0
+   },
+   {
+    "name": "out",
+    "dir": "out",
+    "width": 1,
+    "role": "data"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "WIDTH",
+    "default": 6,
+    "meaning": "width of n and of the counter; the ratio in use must be 2 ... 2^WIDTH-1"
+   },
+   {
+    "name": "FRAC",
+    "default": 0,
+    "meaning": "1: ratio = n + dn (dn signed, from sdm_mash111.out); 0: ratio = n, tie dn low"
+   },
+   {
+    "name": "DUTY50",
+    "default": 1,
+    "meaning": "1: about 50 % duty; 0: one clk cycle high per period"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Feedback divider with a ratio set by a bus (channel select from spi_regs). With FRAC = 1 and sdm_mash111 it is a fractional-N divider: connect sdm_mash111.out to dn and clock sdm_mash111 with out.",
+  "not_for": "The prescaler at the VCO frequency. A fixed ratio (div_int is smaller).",
+  "latency_cycles": 1,
+  "latency_note": "n and dn are read at the clock edge at which out rises and set the length of the period that starts there",
+  "no_reset_start": "any state: the counter reaches its cycle within 2^WIDTH cycles; every period has one rising edge",
+  "cells_default": 39,
+  "area_um2_default": 359.09
+ },
+ {
+  "name": "sdm_mash111",
+  "file": "templates/sdm_mash111.v",
+  "circuit_types": [
+   "pll"
+  ],
+  "replaces": "the accumulator chain and noise-cancellation logic of a fractional-N divider control",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "frac",
+    "dir": "in",
+    "width": "ACC_WIDTH",
+    "role": "data"
+   },
+   {
+    "name": "out",
+    "dir": "out",
+    "width": 4,
+    "role": "data"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "ACC_WIDTH",
+    "default": 16,
+    "meaning": "accumulator width; mean(out) = frac / 2^ACC_WIDTH"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Fractional-N PLL. clk = divider output (div_prog.out) or the reference, frac = fraction, out (signed, -3 ... +4) to div_prog.dn with FRAC = 1.",
+  "not_for": "Integer-N PLL. A DAC data path (use dsm2_dig). The integer ratio must leave room for -3 ... +4.",
+  "latency_cycles": 3,
+  "latency_note": "frac sampled at an edge acts on out two edges later; noise shaped by (1 - z^-1)^3",
+  "no_reset_start": "any state: every accumulator value is legal; out obeys the modulator equation from the 4th clock edge on (random start phase)",
+  "cells_default": 320,
+  "area_um2_default": 3042.92
+ },
+ {
+  "name": "afc_cal",
+  "file": "templates/afc_cal.v",
+  "circuit_types": [
+   "pll"
+  ],
+  "replaces": "the frequency counter and binary-search state machine that pick the VCO capacitor-bank code before the loop closes",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "start",
+    "dir": "in",
+    "width": 1,
+    "role": "control",
+    "tie_when_unused": "must be connected"
+   },
+   {
+    "name": "ref",
+    "dir": "in",
+    "width": 1,
+    "role": "data"
+   },
+   {
+    "name": "target",
+    "dir": "in",
+    "width": "COUNT_BITS",
+    "role": "data"
+   },
+   {
+    "name": "band",
+    "dir": "out",
+    "width": "BAND_BITS",
+    "role": "data"
+   },
+   {
+    "name": "done",
+    "dir": "out",
+    "width": 1,
+    "role": "control"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "BAND_BITS",
+    "default": 4,
+    "meaning": "width of the band code = number of search steps"
+   },
+   {
+    "name": "COUNT_BITS",
+    "default": 8,
+    "meaning": "width of the cycle counter (saturating)"
+   },
+   {
+    "name": "WIN_LOG2",
+    "default": 3,
+    "meaning": "counting window = 2^WIN_LOG2 reference periods"
+   },
+   {
+    "name": "TARGET",
+    "default": 0,
+    "meaning": "if not 0: fixed target count, the target port is unused (tie low). target = 2^WIN_LOG2 * f_clk_wanted / f_ref"
+   },
+   {
+    "name": "BAND_UP_FASTER",
+    "default": 1,
+    "meaning": "1: a larger band code raises the VCO frequency; 0: lowers it"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "VCO with a switched capacitor or current bank. clk = divided VCO (prescaler output, at least 4 x f_ref), ref = reference clock as data, band to the bank, done releases the loop. start = synchronous restart (tie low if reset is used).",
+  "not_for": "Fine tuning (that is the loop). A VCO without bands. clk must be the VCO-derived clock, not the reference.",
+  "latency_cycles": null,
+  "latency_note": "BAND_BITS * (2^WIN_LOG2 + 1) reference periods from reset or start to done (36 with the defaults)",
+  "no_reset_start": "WEAKER: needs a pulse on start. A calibration begun with start is correct from any state; without start the machine still ends with done = 1 but the band code is not calibrated",
+  "cells_default": 123,
+  "area_um2_default": 1144.85
+ },
+ {
+  "name": "lock_detect",
+  "file": "templates/lock_detect.v",
+  "circuit_types": [
+   "pll"
+  ],
+  "replaces": "the analog lock detector (RC filter and Schmitt trigger on the PFD outputs)",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "err",
+    "dir": "in",
+    "width": 1,
+    "role": "data"
+   },
+   {
+    "name": "lock",
+    "dir": "out",
+    "width": 1,
+    "role": "control"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "LOCK_COUNT",
+    "default": 16,
+    "meaning": "consecutive cycles with err = 0 before lock goes high"
+   },
+   {
+    "name": "UNLOCK_COUNT",
+    "default": 4,
+    "meaning": "consecutive cycles with err = 1 before lock goes low"
+   },
+   {
+    "name": "SYNC_STAGES",
+    "default": 1,
+    "meaning": "flip-flops on err before use (0, 1 or 2); 2 if err can change at any time"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Lock flag for the system. clk = reference clock, err = 1 when the phase error of this cycle is outside the window (for example UP xor DN looked at a fixed delay after the reference edge).",
+  "not_for": "Measuring the phase error itself (that needs the delay cell or TDC, custom). err must be a level at the clk edge, not a narrow pulse.",
+  "latency_cycles": 17,
+  "latency_note": "LOCK_COUNT + SYNC_STAGES edges to set, UNLOCK_COUNT + SYNC_STAGES edges to clear",
+  "no_reset_start": "any state: lock equals the true condition after max(LOCK_COUNT, UNLOCK_COUNT) + SYNC_STAGES cycles of steady err",
+  "cells_default": 20,
+  "area_um2_default": 251.49
+ },
+ {
+  "name": "dlf_pi",
+  "file": "templates/dlf_pi.v",
+  "circuit_types": [
+   "pll"
+  ],
+  "replaces": "the charge pump and the passive RC loop filter, in an all-digital PLL",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "err",
+    "dir": "in",
+    "width": "IN_WIDTH",
+    "role": "data"
+   },
+   {
+    "name": "out",
+    "dir": "out",
+    "width": "OUT_WIDTH",
+    "role": "data"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "IN_WIDTH",
+    "default": 4,
+    "meaning": "width of the signed phase error"
+   },
+   {
+    "name": "OUT_WIDTH",
+    "default": 10,
+    "meaning": "width of the DCO control word"
+   },
+   {
+    "name": "KP_SHIFT",
+    "default": 0,
+    "meaning": "proportional gain = 2^-KP_SHIFT (0 <= KP_SHIFT <= KI_SHIFT)"
+   },
+   {
+    "name": "KI_SHIFT",
+    "default": 5,
+    "meaning": "integral gain = 2^-KI_SHIFT per sample"
+   },
+   {
+    "name": "SIGNED_OUT",
+    "default": 0,
+    "meaning": "0: out is offset binary (mid code = zero); 1: two's complement"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "ADPLL: err (signed) from the TDC or bang-bang phase detector, out to the DCO. clk = reference clock. Saturates, never wraps.",
+  "not_for": "A charge-pump PLL (the loop filter there is R and C). Gains that are not powers of two.",
+  "latency_cycles": 1,
+  "latency_note": "err sampled at an edge acts on out after that edge",
+  "no_reset_start": "any state: the integrator saturates, so every value is legal; the loop pulls in from a random DCO code",
+  "cells_default": 140,
+  "area_um2_default": 1363.81
+ },
+ {
+  "name": "pipe_dec",
+  "file": "templates/pipe_dec.v",
+  "circuit_types": [
+   "adc"
+  ],
+  "replaces": "the delay flip-flop rows and the overlap adder (digital error correction) behind the stages of a pipeline ADC",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "d",
+    "dir": "in",
+    "width": "2*STAGES",
+    "role": "data"
+   },
+   {
+    "name": "f",
+    "dir": "in",
+    "width": "LAST_BITS",
+    "role": "data"
+   },
+   {
+    "name": "out",
+    "dir": "out",
+    "width": "STAGES+LAST_BITS",
+    "role": "data"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "STAGES",
+    "default": 8,
+    "meaning": "number of 1.5-bit stages; stage i at d[2*i+1:2*i], stage 0 = first stage (MSB), codes 00/01/10"
+   },
+   {
+    "name": "LAST_BITS",
+    "default": 2,
+    "meaning": "resolution of the final flash"
+   },
+   {
+    "name": "SPC",
+    "default": 2,
+    "meaning": "stages per clock cycle: 2 = two-phase pipeline (stage i valid floor(i/2) cycles after stage 0), 1 = one stage per cycle, > STAGES = all codes in the same cycle"
+   },
+   {
+    "name": "PHASE",
+    "default": 0,
+    "meaning": "shifts the grouping: stage i is valid floor((i+PHASE)/SPC) cycles after stage 0"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Pipeline ADC with 1.5-bit stages and a flash at the end; also subranging / two-step. clk = sample clock, d = sub-ADC codes of all stages, f = flash code.",
+  "not_for": "Stages with more than 1.5 bit. Gain or capacitor-mismatch calibration (cal_acc gives the trim loop, not the correction arithmetic).",
+  "latency_cycles": 5,
+  "latency_note": "floor((STAGES+PHASE)/SPC) + 1 cycles from the stage-0 code to out",
+  "no_reset_start": "any state: no feedback, flushed after the latency",
+  "cells_default": 110,
+  "area_um2_default": 1367.56
+ },
+ {
+  "name": "sar_logic",
+  "file": "templates/sar_logic.v",
+  "circuit_types": [
+   "adc"
+  ],
+  "replaces": "the custom shift-register sequencer and code register of a synchronous SAR ADC",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "start",
+    "dir": "in",
+    "width": 1,
+    "role": "control",
+    "tie_when_unused": "must be connected"
+   },
+   {
+    "name": "cmp",
+    "dir": "in",
+    "width": 1,
+    "role": "data"
+   },
+   {
+    "name": "dac",
+    "dir": "out",
+    "width": "BITS",
+    "role": "data"
+   },
+   {
+    "name": "data",
+    "dir": "out",
+    "width": "BITS",
+    "role": "data"
+   },
+   {
+    "name": "done",
+    "dir": "out",
+    "width": 1,
+    "role": "control"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "BITS",
+    "default": 8,
+    "meaning": "resolution (>= 2)"
+   },
+   {
+    "name": "HOLD_DATA",
+    "default": 0,
+    "meaning": "0: data is the dac register, valid while done is high; 1: separate result register that holds during the next conversion"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Synchronous SAR at low or moderate speed with an external bit clock. start = sampling phase (high while sampling), cmp = comparator output (1 = keep the bit), dac = code to the capacitor DAC.",
+  "not_for": "Asynchronous SAR (self-timed loop: custom). Redundant or non-binary search. The switch drivers and bootstrapped sampler.",
+  "latency_cycles": 8,
+  "latency_note": "BITS decision cycles after start; one conversion takes BITS + 1 cycles",
+  "no_reset_start": "WEAKER POINT: done may be high once before the first start. The first conversion begun with start is correct from any state; no lock-up",
+  "cells_default": 38,
+  "area_um2_default": 399.13
+ },
+ {
+  "name": "cic_decim",
+  "file": "templates/cic_decim.v",
+  "circuit_types": [
+   "adc"
+  ],
+  "replaces": "the first decimation filter behind a delta-sigma modulator (otherwise off-chip or hand-written)",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "in",
+    "dir": "in",
+    "width": "IN_WIDTH",
+    "role": "data"
+   },
+   {
+    "name": "out",
+    "dir": "out",
+    "width": "IN_WIDTH+ORDER*clog2(RATE)",
+    "role": "data"
+   },
+   {
+    "name": "valid",
+    "dir": "out",
+    "width": 1,
+    "role": "control"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "ORDER",
+    "default": 3,
+    "meaning": "number of integrator and comb stages (modulator order + 1)"
+   },
+   {
+    "name": "RATE",
+    "default": 16,
+    "meaning": "decimation ratio, any integer >= 2"
+   },
+   {
+    "name": "IN_WIDTH",
+    "default": 1,
+    "meaning": "width of in"
+   },
+   {
+    "name": "SIGNED_IN",
+    "default": 0,
+    "meaning": "0: in is unsigned (bitstream 0/1); 1: two's complement"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Delta-sigma ADC: bitstream or multi-bit quantizer code in, words out. clk = modulator clock; out is new when valid pulses (every RATE cycles).",
+  "not_for": "Sharp channel filtering or droop compensation (needs a FIR after it). Nyquist ADCs.",
+  "latency_cycles": 3,
+  "latency_note": "the newest input in a word was sampled ORDER edges before out is written; one word per RATE cycles; DC gain RATE^ORDER",
+  "no_reset_start": "any state: exact from the (ORDER+1)-th word on; the combs remove any integrator start value",
+  "cells_default": 471,
+  "area_um2_default": 4925.97
+ },
+ {
+  "name": "therm2bin",
+  "file": "templates/therm2bin.v",
+  "circuit_types": [
+   "adc"
+  ],
+  "replaces": "the ROM or wired-OR thermometer encoder behind the comparator bank of a flash ADC",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "t",
+    "dir": "in",
+    "width": "2**BITS-1",
+    "role": "data"
+   },
+   {
+    "name": "bin",
+    "dir": "out",
+    "width": "BITS",
+    "role": "data"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "BITS",
+    "default": 4,
+    "meaning": "output resolution; 2^BITS - 1 comparators"
+   },
+   {
+    "name": "BUBBLE",
+    "default": 1,
+    "meaning": "1: ones counter, removes any bubble pattern; 0: binary-search multiplexer tree, a third to half of the area, bubble error limited to the bubble distance"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Flash ADC or flash sub-ADC (pipeline, SAR, multi-bit delta-sigma quantizer) at modest speed. t[0] = lowest threshold; comparator outputs must be settled latch outputs.",
+  "not_for": "GHz flash ADCs (encoder is custom and pipelined right behind the comparators).",
+  "latency_cycles": 1,
+  "latency_note": "t sampled at an edge, bin valid after it",
+  "no_reset_start": "any state: no feedback, right after the first clock edge",
+  "cells_default": 34,
+  "area_um2_default": 447.93
+ },
+ {
+  "name": "deser",
+  "file": "templates/deser.v",
+  "circuit_types": [
+   "adc",
+   "common"
+  ],
+  "replaces": "the custom demux tree and divided clock at the ADC output (data alignment)",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "sync",
+    "dir": "in",
+    "width": 1,
+    "role": "control",
+    "tie_when_unused": 0
+   },
+   {
+    "name": "din",
+    "dir": "in",
+    "width": "WIDTH",
+    "role": "data"
+   },
+   {
+    "name": "dout",
+    "dir": "out",
+    "width": "M*WIDTH",
+    "role": "data"
+   },
+   {
+    "name": "valid",
+    "dir": "out",
+    "width": 1,
+    "role": "control"
+   },
+   {
+    "name": "wclk",
+    "dir": "out",
+    "width": 1,
+    "role": "control"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "M",
+    "default": 4,
+    "meaning": "samples per word, any integer >= 2"
+   },
+   {
+    "name": "WIDTH",
+    "default": 1,
+    "meaning": "bits per sample"
+   },
+   {
+    "name": "MSB_FIRST",
+    "default": 1,
+    "meaning": "1: first sample of a word at the top of dout; 0: at the bottom"
+   },
+   {
+    "name": "HOLD_OUT",
+    "default": 1,
+    "meaning": "1: dout holds each word for M cycles; 0: dout is the shift register, whole word only while valid is high"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Serial or interleaved samples to parallel words at a lower rate. clk = fast clock, din sampled every edge, capture dout on the rising edge of wclk or with valid. sync (optional, tie low) marks the first sample of a word.",
+  "not_for": "The final high-speed mux or a multi-GHz serial link front end (custom). Clock-domain crossing between unrelated clocks.",
+  "latency_cycles": 1,
+  "latency_note": "from the last sample of a word to dout / valid",
+  "no_reset_start": "any state: counter back in its cycle after one edge; word boundary is random unless sync is used",
+  "cells_default": 19,
+  "area_um2_default": 325.31
+ },
+ {
+  "name": "cal_acc",
+  "file": "templates/cal_acc.v",
+  "circuit_types": [
+   "adc",
+   "dac"
+  ],
+  "replaces": "an analog auto-zero / offset-storage loop or a hand-built up-down counter that drives a trim DAC",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "en",
+    "dir": "in",
+    "width": 1,
+    "role": "control",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "err",
+    "dir": "in",
+    "width": "IN_WIDTH",
+    "role": "data"
+   },
+   {
+    "name": "trim",
+    "dir": "out",
+    "width": "TRIM_BITS",
+    "role": "data"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "IN_WIDTH",
+    "default": 2,
+    "meaning": "width of the signed error; 2 for a comparator decision wired as +1 (01) / -1 (11)"
+   },
+   {
+    "name": "TRIM_BITS",
+    "default": 6,
+    "meaning": "width of the trim code"
+   },
+   {
+    "name": "LOG2N",
+    "default": 6,
+    "meaning": "error summed over 2^LOG2N samples per step"
+   },
+   {
+    "name": "DEADBAND",
+    "default": 0,
+    "meaning": "no step while |sum| <= DEADBAND"
+   },
+   {
+    "name": "INVERT",
+    "default": 0,
+    "meaning": "0: positive sum lowers trim; 1: raises it"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Offset, gain, mismatch or timing-skew trim loops: one instance per trimmed quantity. err = sign of the measured error, trim to the trim DAC or capacitor bank, en = calibration phase (0 freezes).",
+  "not_for": "Calibration that needs multiplication or a coefficient memory (LMS correction arithmetic). Fast loops: one LSB per 2^LOG2N samples.",
+  "latency_cycles": 64,
+  "latency_note": "trim can move one LSB every 2^LOG2N enabled samples",
+  "no_reset_start": "any state: trim saturates; the first window may step the wrong way once, then the loop walks to the same end value",
+  "cells_default": 117,
+  "area_um2_default": 1086.04
+ },
+ {
+  "name": "therm_dec",
+  "file": "templates/therm_dec.v",
+  "circuit_types": [
+   "dac"
+  ],
+  "replaces": "the hand-drawn thermometer decoder of the unary MSB segment",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "bin",
+    "dir": "in",
+    "width": "BITS",
+    "role": "data"
+   },
+   {
+    "name": "t",
+    "dir": "out",
+    "width": "2**BITS-1",
+    "role": "data"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "BITS",
+    "default": 4,
+    "meaning": "input width; 2^BITS - 1 unit elements"
+   },
+   {
+    "name": "REG_OUT",
+    "default": 1,
+    "meaning": "1: t from flip-flops; 0: bin registered, decode after it (smaller; only when retiming latches follow)"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Segmented current-steering or capacitor DAC: MSB segment, in front of the retiming latches. t[i] = 1 when bin > i.",
+  "not_for": "The retiming latches and switch drivers (custom). More than about 7 bits unary (use row/column decoding).",
+  "latency_cycles": 1,
+  "latency_note": "bin sampled at an edge, t valid after it",
+  "no_reset_start": "any state: no feedback, right after the first clock edge",
+  "cells_default": 35,
+  "area_um2_default": 472.95
+ },
+ {
+  "name": "dwa",
+  "file": "templates/dwa.v",
+  "circuit_types": [
+   "dac",
+   "adc"
+  ],
+  "replaces": "the barrel shifter and pointer logic of a dynamic-element-matching (data-weighted averaging) DAC",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "d",
+    "dir": "in",
+    "width": "BITS+1",
+    "role": "data"
+   },
+   {
+    "name": "sel",
+    "dir": "out",
+    "width": "2**BITS",
+    "role": "data"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "BITS",
+    "default": 4,
+    "meaning": "log2 of the number of unit elements"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Multi-bit delta-sigma DAC or the feedback DAC of a discrete-time multi-bit delta-sigma ADC. d = number of elements to switch on (0 ... 2^BITS), sel = one line per unit element.",
+  "not_for": "Continuous-time delta-sigma loops at high speed (the delay eats the excess-loop-delay budget). Nyquist DACs (no oversampling, no benefit).",
+  "latency_cycles": 1,
+  "latency_note": "d sampled at an edge, sel valid after it",
+  "no_reset_start": "any state: every pointer value is legal",
+  "cells_default": 100,
+  "area_um2_default": 1038.5
+ },
+ {
+  "name": "dsm2_dig",
+  "file": "templates/dsm2_dig.v",
+  "circuit_types": [
+   "dac",
+   "pll"
+  ],
+  "replaces": "nothing analog: it shortens the word in front of a DAC so that few unit elements reach the resolution of a long word",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "in",
+    "dir": "in",
+    "width": "IN_WIDTH",
+    "role": "data"
+   },
+   {
+    "name": "out",
+    "dir": "out",
+    "width": "OUT_BITS",
+    "role": "data"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "IN_WIDTH",
+    "default": 12,
+    "meaning": "width of the unsigned input"
+   },
+   {
+    "name": "OUT_BITS",
+    "default": 4,
+    "meaning": "width of the output, 2 <= OUT_BITS < IN_WIDTH"
+   },
+   {
+    "name": "REG_OUT",
+    "default": 1,
+    "meaning": "1: out registered; 0: out straight from the adder (when dwa or therm_dec follows)"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Oversampled DAC: long word in, OUT_BITS out, second-order noise shaping; follow with dwa or therm_dec. Also the fractional bits of a DCO control word. Keep in between 2^F and 2^IN_WIDTH - 2^(F+1), F = IN_WIDTH - OUT_BITS.",
+  "not_for": "1-bit output (needs another loop). Fractional-N divider control (use sdm_mash111). Nyquist-rate DACs.",
+  "latency_cycles": 1,
+  "latency_note": "0 with REG_OUT = 0",
+  "no_reset_start": "any state: state is two truncation errors, all values legal, forgotten after two samples",
+  "cells_default": 95,
+  "area_um2_default": 1068.52
+ },
+ {
+  "name": "nco",
+  "file": "templates/nco.v",
+  "circuit_types": [
+   "dac"
+  ],
+  "replaces": "nothing analog: the digital sine source (direct digital synthesis) in front of a DAC",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "fcw",
+    "dir": "in",
+    "width": "PHASE_WIDTH",
+    "role": "data"
+   },
+   {
+    "name": "out",
+    "dir": "out",
+    "width": "AMP_BITS",
+    "role": "data"
+   },
+   {
+    "name": "msb",
+    "dir": "out",
+    "width": 1,
+    "role": "data"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "PHASE_WIDTH",
+    "default": 16,
+    "meaning": "phase accumulator width; f_out = fcw * f_clk / 2^PHASE_WIDTH"
+   },
+   {
+    "name": "LUT_BITS",
+    "default": 6,
+    "meaning": "phase bits used for the sine; a quarter wave (2^(LUT_BITS-2) words) is built as logic"
+   },
+   {
+    "name": "AMP_BITS",
+    "default": 8,
+    "meaning": "width of the signed sine output (2 ... 16)"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "DDS, test tone, digital LO. out = sine (two's complement, -0.5 LSB offset), msb = square wave at f_out.",
+  "not_for": "High spectral purity (needs a bigger table or CORDIC and dither). Quadrature output (one sine only).",
+  "latency_cycles": 1,
+  "latency_note": "from the phase accumulator to out",
+  "no_reset_start": "any state: every phase is legal",
+  "cells_default": 121,
+  "area_um2_default": 1264.96
+ },
+ {
+  "name": "rstring_dec",
+  "file": "templates/rstring_dec.v",
+  "circuit_types": [
+   "dac",
+   "adc"
+  ],
+  "replaces": "the hand-drawn tap decoder (NAND/NOR tree) of a resistor-string DAC",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "bin",
+    "dir": "in",
+    "width": "BITS",
+    "role": "data"
+   },
+   {
+    "name": "sel",
+    "dir": "out",
+    "width": "2**BITS",
+    "role": "data"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "BITS",
+    "default": 4,
+    "meaning": "input width; 2^BITS tap switches"
+   },
+   {
+    "name": "REG_OUT",
+    "default": 1,
+    "meaning": "1: one-hot sel from flip-flops (exactly one switch on); 0: bin registered, decode after it (much smaller, taps may overlap for a gate delay)"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "R-string DAC, coarse string of a segmented or R-2R DAC, reference-ladder tap select. sel[bin] = 1.",
+  "not_for": "More than about 7 bits in one string (use row/column decoding with two instances). The switches themselves.",
+  "latency_cycles": 1,
+  "latency_note": "bin sampled at an edge, sel valid after it",
+  "no_reset_start": "any state: no feedback, one-hot after the first clock edge",
+  "cells_default": 32,
+  "area_um2_default": 551.78
+ },
+ {
+  "name": "spi_regs",
+  "file": "templates/spi_regs.v",
+  "circuit_types": [
+   "common"
+  ],
+  "replaces": "hand-wired shift register and latches that hold bias, trim and mode bits",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "sclk",
+    "dir": "in",
+    "width": 1,
+    "role": "data"
+   },
+   {
+    "name": "csn",
+    "dir": "in",
+    "width": 1,
+    "role": "control",
+    "tie_when_unused": "must be connected"
+   },
+   {
+    "name": "mosi",
+    "dir": "in",
+    "width": 1,
+    "role": "data"
+   },
+   {
+    "name": "miso",
+    "dir": "out",
+    "width": 1,
+    "role": "data"
+   },
+   {
+    "name": "regs",
+    "dir": "out",
+    "width": "N_REGS*REG_WIDTH",
+    "role": "control"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "N_REGS",
+    "default": 4,
+    "meaning": "number of registers (>= 2)"
+   },
+   {
+    "name": "REG_WIDTH",
+    "default": 8,
+    "meaning": "bits per register (>= 2)"
+   },
+   {
+    "name": "RESET_VALUE",
+    "default": 0,
+    "meaning": "N_REGS*REG_WIDTH bits: register contents after reset"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "Configuration, trim and test registers of any block. SPI mode 0, frame = 1 (write) / 0 (read), ceil(log2 N_REGS) address bits, REG_WIDTH data bits, MSB first. clk = system clock, at least 8 x f_sclk. Register a at regs[a*REG_WIDTH +: REG_WIDTH].",
+  "not_for": "I2C. A design without a free-running clock (sclk is sampled by clk). Non-volatile trim memory.",
+  "latency_cycles": 3,
+  "latency_note": "a written register changes 3 clk cycles after the rising sclk edge of the last data bit",
+  "no_reset_start": "WEAKER POINT: registers hold random values until written. The frame logic is clean once csn has been high for 3 clk cycles",
+  "cells_default": 161,
+  "area_um2_default": 2279.69
+ },
+ {
+  "name": "sync_fifo",
+  "file": "templates/sync_fifo.v",
+  "circuit_types": [
+   "common"
+  ],
+  "replaces": "nothing analog: a small buffer between two digital blocks on the same clock",
+  "ports": [
+   {
+    "name": "clk",
+    "dir": "in",
+    "width": 1,
+    "role": "clock"
+   },
+   {
+    "name": "rst_n",
+    "dir": "in",
+    "width": 1,
+    "role": "reset",
+    "tie_when_unused": 1
+   },
+   {
+    "name": "wr_en",
+    "dir": "in",
+    "width": 1,
+    "role": "control",
+    "tie_when_unused": "must be connected"
+   },
+   {
+    "name": "din",
+    "dir": "in",
+    "width": "WIDTH",
+    "role": "data"
+   },
+   {
+    "name": "full",
+    "dir": "out",
+    "width": 1,
+    "role": "control"
+   },
+   {
+    "name": "rd_en",
+    "dir": "in",
+    "width": 1,
+    "role": "control",
+    "tie_when_unused": "must be connected"
+   },
+   {
+    "name": "dout",
+    "dir": "out",
+    "width": "WIDTH",
+    "role": "data"
+   },
+   {
+    "name": "empty",
+    "dir": "out",
+    "width": 1,
+    "role": "control"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "WIDTH",
+    "default": 8,
+    "meaning": "word width"
+   },
+   {
+    "name": "LOG2_DEPTH",
+    "default": 2,
+    "meaning": "depth = 2^LOG2_DEPTH words, stored in flip-flops"
+   },
+   {
+    "name": "USE_RESET",
+    "default": 1,
+    "meaning": "1: flip-flops with asynchronous reset; 0: no reset logic, tie rst_n high"
+   }
+  ],
+  "when_to_use": "DAC input or ADC output buffer, link-layer glue. dout shows the oldest word without a read request.",
+  "not_for": "Two different clocks (this is not an asynchronous FIFO). More than about 32 words.",
+  "latency_cycles": 1,
+  "latency_note": "a word written into an empty FIFO is on dout after that edge",
+  "no_reset_start": "WEAKER: starts with an unknown number of meaningless words; read until empty (at most 2*DEPTH - 1 reads) before use. No lock-up",
+  "cells_default": 74,
+  "area_um2_default": 1472.66
+ }
+]

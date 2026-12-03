@@ -1,0 +1,379 @@
+{
+ "name": "adc_prefasi2009__cml_dinv",
+ "level": "pll_block",
+ "parent_level": "adc",
+ "category": "prefasi2009",
+ "title": "block cml_dinv of ADC, Prefasi et al. 2009: 3rd-order continuous-time delta-sigma",
+ "description": "[cml_dinv] CML inverter = one delay stage of the loop-2 delay line: NMOS pair MA / MB (1 / 0.5 um), tail MT, load resistors RA / RB (xhigh poly ~20 kohm) and 15 fF MIM loads CA / CB to VDD; ~330 ps per stage.",
+ "sizing": "",
+ "requirement": {
+  "text": "Designer's notes on the device groups: diff_pair (MA, MB, cell cml_dinv): Switching pair: mirror pair, shared source diffusion with the tail. | matched_res (RA, RB, cell cml_dinv): Delay-setting loads (paper: \"the parasitic capacitances of the resistors dominated the effective delay\"). Identical in all five stages and the mux; xhigh 0.35 um strips with nothing above them (no met1 / met2 over the body: each fF on OUT adds ~14 ps = 0.69 x 20 kohm x 1 fF). | matched_cap (CA, CB, cell cml_dinv): Delay caps (2.58 um MIM): equal; met3 bottom plate on VDD if LVS allows (removes the bottom-plate parasitic from OUT), else as drawn. | bias (MT, cell cml_dinv): Tail unit (W 4 / L 0.5) mirrored from BT. Place in the ADC: Loop-2 cluster below the comparator / OA3 (VDDC): folded delay line abutting CNV abutting DA2P / DA2N; BT inside (deviation from arch: VBN short). Minimum wiring C on every net of this cluster. This layout is used 5 times in the ADC (DL_D1, DL_D2, DL_D3, DL_D4, DL_D5), so it must work with any neighbour.\n\nLabels given from outside for this block; they are part of the requirement:\n- DP1 (diff_pair; XMA, XMB): matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: Switching pair: mirror pair, shared source diffusion with the tail.\n- MR1 (group; XRA, XRB): matching: see the note; dummies: -; protection: -; routing: -; description: Delay-setting loads (paper: \"the parasitic capacitances of the resistors dominated the effective delay\"). Identical in all five stages and the mux; xhigh 0.35 um strips with nothing above them (no met1 / met2 over the body: each fF on OUT adds ~14 ps = 0.69 x 20 kohm x 1 fF).\n- MC1 (matched_cap; XCA, XCB): matching: match: unit capacitors, common centroid; dummies: dummy units around the array (they are shorted capacitors in this flow); NOT on a node of the oscillator; protection: p+ ring on ground; routing: top plate (less stray capacitance) on the sensitive node; equal wire to each unit; description: Delay caps (2.58 um MIM): equal; met3 bottom plate on VDD if LVS allows (removes the bottom-plate parasitic from OUT), else as drawn.\n- MB1 (group; XMT): matching: see the note; dummies: -; protection: -; routing: -; description: Tail unit (W 4 / L 0.5) mirrored from BT.",
+  "targets": {}
+ },
+ "pins": [
+  "VDD",
+  "VSS",
+  "INN",
+  "INP",
+  "OUTN",
+  "OUTP",
+  "VBN"
+ ],
+ "netlist": ".subckt adc_prefasi2009__cml_dinv VDD VSS INN INP OUTN OUTP VBN\nXMT S VBN VSS VSS sky130_fd_pr__nfet_01v8 W=4 L=0.5 m=1\nXMA OUTP INP S VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXMB OUTN INN S VSS sky130_fd_pr__nfet_01v8 W=1 L=0.5 m=1\nXRA VDD OUTP VSS sky130_fd_pr__res_xhigh_po_0p35 L=3.39 mult=1 m=1\nXRB VDD OUTN VSS sky130_fd_pr__res_xhigh_po_0p35 L=3.39 mult=1 m=1\nXCA VDD OUTP sky130_fd_pr__cap_mim_m3_1 W=2.58 L=2.58 m=1\nXCB VDD OUTN sky130_fd_pr__cap_mim_m3_1 W=2.58 L=2.58 m=1\n.ends\n",
+ "devices": {
+  "XMT": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "S",
+   "G": "VBN",
+   "S": "VSS",
+   "B": "VSS",
+   "w": 4.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "D1",
+    "MT"
+   ],
+   "cell": "cml_dinv"
+  },
+  "XMA": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUTP",
+   "G": "INP",
+   "S": "S",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "D1",
+    "MA"
+   ],
+   "cell": "cml_dinv"
+  },
+  "XMB": {
+   "type": "nfet",
+   "model": "sky130_fd_pr__nfet_01v8",
+   "D": "OUTN",
+   "G": "INN",
+   "S": "S",
+   "B": "VSS",
+   "w": 1.0,
+   "l": 0.5,
+   "m": 1,
+   "path": [
+    "DL",
+    "D1",
+    "MB"
+   ],
+   "cell": "cml_dinv"
+  },
+  "XRA": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_xhigh_po_0p35",
+   "A": "VDD",
+   "B_": "OUTP",
+   "SUB": "VSS",
+   "l": 3.39,
+   "m": 1,
+   "path": [
+    "DL",
+    "D1",
+    "RA"
+   ],
+   "cell": "cml_dinv"
+  },
+  "XRB": {
+   "type": "res",
+   "model": "sky130_fd_pr__res_xhigh_po_0p35",
+   "A": "VDD",
+   "B_": "OUTN",
+   "SUB": "VSS",
+   "l": 3.39,
+   "m": 1,
+   "path": [
+    "DL",
+    "D1",
+    "RB"
+   ],
+   "cell": "cml_dinv"
+  },
+  "XCA": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "VDD",
+   "BOT": "OUTP",
+   "w": 2.58,
+   "l": 2.58,
+   "m": 1,
+   "path": [
+    "DL",
+    "D1",
+    "CA"
+   ],
+   "cell": "cml_dinv"
+  },
+  "XCB": {
+   "type": "cap",
+   "model": "sky130_fd_pr__cap_mim_m3_1",
+   "TOP": "VDD",
+   "BOT": "OUTN",
+   "w": 2.58,
+   "l": 2.58,
+   "m": 1,
+   "path": [
+    "DL",
+    "D1",
+    "CB"
+   ],
+   "cell": "cml_dinv"
+  }
+ },
+ "notes": {
+  "matching": [
+   {
+    "devices": [
+     "XMA",
+     "XMB"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   },
+   {
+    "devices": [
+     "XCA",
+     "XCB"
+    ],
+    "note": "must match: same unit size, common-centroid or interdigitated, dummies at the row ends",
+    "source": "designer's notes"
+   }
+  ],
+  "matched_net_pairs": [
+   [
+    "INP",
+    "INN"
+   ],
+   [
+    "OUTP",
+    "OUTN"
+   ]
+  ],
+  "sensitive_nets": [],
+  "supply_nets": [
+   "VDD",
+   "VSS"
+  ],
+  "bias_nets": [
+   "VBN"
+  ],
+  "noisy_nets": [
+   "INN",
+   "INP",
+   "OUTN",
+   "OUTP"
+  ],
+  "general": "The netlist is authoritative for W, L and finger count m (one finger = one unit of W x L). Layout dummies are added to the LVS netlist automatically. This is one block of a ADC: every pin must end on a met3 column that runs the full height of the block, so the top level can reach it from above or below.",
+  "outside_groups": [
+   {
+    "tag": "DP1",
+    "kind": "diff_pair",
+    "devices": [
+     "XMA",
+     "XMB"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: common centroid (ABBA / BAAB), same orientation, same finger width; dummies: dummy finger at both ends of every row; protection: own guard ring; own well when the body is tied to the tail; routing: drains and gates routed as mirror images, equal length and layers; nothing switching beside or over them; description: Switching pair: mirror pair, shared source diffusion with the tail.",
+    "shield": false
+   },
+   {
+    "tag": "MR1",
+    "kind": "group",
+    "devices": [
+     "XRA",
+     "XRB"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Delay-setting loads (paper: \"the parasitic capacitances of the resistors dominated the effective delay\"). Identical in all five stages and the mux; xhigh 0.35 um strips with nothing above them (no met1 / met2 over the body: each fF on OUT adds ~14 ps = 0.69 x 20 kohm x 1 fF).",
+    "shield": false
+   },
+   {
+    "tag": "MC1",
+    "kind": "matched_cap",
+    "devices": [
+     "XCA",
+     "XCB"
+    ],
+    "match": true,
+    "dummies": true,
+    "ring": true,
+    "pattern": "common_centroid",
+    "text": "matching: match: unit capacitors, common centroid; dummies: dummy units around the array (they are shorted capacitors in this flow); NOT on a node of the oscillator; protection: p+ ring on ground; routing: top plate (less stray capacitance) on the sensitive node; equal wire to each unit; description: Delay caps (2.58 um MIM): equal; met3 bottom plate on VDD if LVS allows (removes the bottom-plate parasitic from OUT), else as drawn.",
+    "shield": false
+   },
+   {
+    "tag": "MB1",
+    "kind": "group",
+    "devices": [
+     "XMT"
+    ],
+    "match": false,
+    "dummies": false,
+    "ring": false,
+    "pattern": null,
+    "text": "matching: see the note; dummies: -; protection: -; routing: -; description: Tail unit (W 4 / L 0.5) mirrored from BT.",
+    "shield": false
+   }
+  ]
+ },
+ "nets": {
+  "S": {
+   "connections": [
+    "XMT.D",
+    "XMA.S",
+    "XMB.S"
+   ],
+   "type": "signal",
+   "is_pin": false,
+   "carries": "current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "VBN": {
+   "connections": [
+    "XMT.G"
+   ],
+   "type": "bias",
+   "is_pin": true,
+   "carries": "DC bias voltage (keep short, away from switching nets)",
+   "sensitive": false,
+   "matched_with": null,
+   "designer_class": "bias",
+   "designer_rule": "CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded. | Tail bias: shielded. | Pre-amp tails: shielded bias line. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias rail along the delay-line row. | Tail bias. | Tail bias. | One shielded VBN rail along the row from BT. | Tail bias. | VBN line = diode gate / drain: from here to the tails short and shielded (the GHz tail switching kicks this line); from the pin to MB it carries the current and may be long. | Tail bias. | Tail bias. | Tail bias. | CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded. | CML / pre-amp tail bias: current from the pin to BT, voltage from BT to DL / CNV / CMP / CKB short and shielded."
+  },
+  "VSS": {
+   "connections": [
+    "XMT.S",
+    "XMT.B",
+    "XMA.B",
+    "XMB.B",
+    "XRA.SUB",
+    "XRB.SUB"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  },
+  "OUTP": {
+   "connections": [
+    "XMA.D",
+    "XRA.B",
+    "XCA.BOT"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "OUTN",
+   "designer_class": "clock",
+   "designer_rule": "Tap 1: <= 2 fF, equal to TN1. | Tap node TPk: the delay node. Minimum wire C (<= 2 fF, i.e. <= ~20 um of narrow met2), equal to OUTN; the screen: wiring C on these nets moved the DAC2 delay 1659 -> 2258 ps and fc 60.6 -> 51.6 MHz (SNDR -1.9 dB, 2x wiring -4.4 dB). | Previous tap: arrives from the adjacent stage (abutted pitch). | Tap 1. | Tap 1: <= 2 fF, equal to TN1. | Tap 1: <= 2 fF, equal to TN1."
+  },
+  "INP": {
+   "connections": [
+    "XMA.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "INN",
+   "designer_class": "clock",
+   "designer_rule": "Previous tap: arrives from the adjacent stage (abutted pitch). | To DL input and FFP: <= ~3 fF of wire, equal to QB (top-level 11 fF on Q gave +34 % CLK -> Q in the screen). | Output to DL / FFP: see teq_sr. | Previous tap: arrives from the adjacent stage (abutted pitch). | Q from the SR latch: short (the DL sits right under the comparator). | Q / QB from the comparator: short. | SR latch -> DL input and FFP: <= ~30 um, equal to QB (screen: 11 fF on Q = +34 % CLK -> Q; the FFs and the DL sit right at the comparator). | Previous tap: arrives from the adjacent stage (abutted pitch)."
+  },
+  "OUTN": {
+   "connections": [
+    "XMB.D",
+    "XRB.B",
+    "XCB.BOT"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "OUTP",
+   "designer_class": "clock",
+   "designer_rule": "Tap 1. | Mirror of OUTP. | Mirror of INP. | Tap 1 input: short; all ten tap inputs equal length (arch). | Tap 1. | Tap 1."
+  },
+  "INN": {
+   "connections": [
+    "XMB.G"
+   ],
+   "type": "clock",
+   "is_pin": true,
+   "carries": "clock (noisy: keep away from analog signals)",
+   "sensitive": false,
+   "matched_with": "INP",
+   "designer_class": "clock",
+   "designer_rule": "Mirror of INP. | To DL input and FFN: mirror of Q. | Output to DL / FFN: see teq_sr. | Mirror of INP. | QB: mirror of INP. | Q / QB from the comparator: short. | SR latch -> DL and FFN: mirror of Q. | Mirror of INP."
+  },
+  "VDD": {
+   "connections": [
+    "XRA.A",
+    "XRB.A",
+    "XCA.TOP",
+    "XCB.TOP"
+   ],
+   "type": "supply",
+   "is_pin": true,
+   "carries": "supply current",
+   "sensitive": false,
+   "matched_with": null
+  }
+ },
+ "pdk": {
+  "name": "sky130A",
+  "vdd_V": 1.8,
+  "grid_um": 0.005
+ },
+ "block": {
+  "pll": "adc_prefasi2009",
+  "kind_word": "ADC",
+  "template": "cml_dinv",
+  "kind": "cell",
+  "cell": "cml_dinv",
+  "floorplan_tag": "F8",
+  "instances": [
+   "DL_D1",
+   "DL_D2",
+   "DL_D3",
+   "DL_D4",
+   "DL_D5"
+  ]
+ },
+ "images": [
+  {
+   "file": "cml_dinv.png",
+   "kind": "schematic",
+   "cell": "cml_dinv",
+   "title": "adc_prefasi2009: schematic sheet of cell cml_dinv",
+   "how_to_read": "The dataset's own schematic sheet of this cell (xschem): every device with its W / L / m and every net name. No layout labels are drawn on it; the labels are in the task text.",
+   "labels_drawn_on_sheet": false,
+   "size_px": [
+    2000,
+    973
+   ],
+   "path": "/home/USER/Analog_layout/OpenLayout-A/designs/adc_prefasi2009/images/cml_dinv.png"
+  }
+ ]
+}
