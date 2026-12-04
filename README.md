@@ -1,7 +1,7 @@
 # OpenLayout-A
 
-**Status: ongoing research project.** The code, the interfaces and the results change from week to week.
-
+**Status: ongoing research project.** The code, the interfaces and the results change from week to week. With 
+deepseek v4.1 flash model, OpenLayout-A can beat Claude Code(Opus5.5 high).
 [中文说明](README_zh.md)
 
 OpenLayout-A is a system in which a team of LLM agents draws analog and mixed-signal IC layouts on the open-source SKY130A
