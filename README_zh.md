@@ -1,7 +1,7 @@
 # OpenLayout-A
 
-**状态：进行中的研究项目。** 代码、接口和结果都还在持续变化。
-
+**状态：进行中的研究项目。** 代码、接口和结果都还在持续变化。调用
+deepseek v4.1 flash api部署，效果比Claude Code(Opus5.5 high)效果还好。
 [English](README.md)
 
 OpenLayout-A 是一个由多个 LLM 智能体协作完成模拟 / 混合信号芯片版图的系统：在开源工艺 SKY130A 上，从 SPICE 网表出发，
