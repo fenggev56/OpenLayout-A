@@ -4,7 +4,7 @@
 deepseek v4.1 flash model, OpenLayout-A can beat Claude Code(Opus5.5 high).
 [中文说明](README_zh.md)
 
-OpenLayout-A is a system in which a team of LLM agents draws analog and mixed-signal IC layouts on the open-source SKY130A
+OpenLayout-A is a system in which a team of LLM agents draws **analog and mixed-signal IC layouts** on the open-source SKY130A
 process, from a SPICE netlist to a GDS file that is checked by DRC, LVS and post-layout simulation. It uses open tools only:
 Magic, netgen, KLayout, ngspice, and Yosys + OpenROAD for digital sub-blocks.
 
